@@ -1,0 +1,50 @@
+:root {
+  --forest-950: #061b14;
+  --forest-900: #0a271d;
+  --forest-800: #12372a;
+  --forest-700: #1b4d3a;
+  --forest-600: #2d6a4f;
+  --forest-500: #40916c;
+  --forest-300: #95d5b2;
+  --forest-100: #d8f3dc;
+  --cream: #fff8e7;
+  --paper: #f7f0dc;
+  --gold: #f2b84b;
+  --gold-light: #ffd980;
+  --sky: #67d6d0;
+  --sunset: #ec8f5e;
+  --ink: #10231c;
+  --muted: #5f6e66;
+  --line: color-mix(in srgb, var(--forest-800), transparent 82%);
+  --shadow-soft: 0 24px 70px color-mix(in srgb, var(--forest-950), transparent 86%);
+  --shadow-card: 0 24px 54px color-mix(in srgb, var(--forest-950), transparent 72%);
+  --gradient-forest: linear-gradient(135deg, var(--forest-800), var(--forest-500));
+  --gradient-sunrise: linear-gradient(110deg, var(--gold-light), var(--sunset) 52%, var(--forest-300));
+  --gradient-sunset: linear-gradient(180deg, #f7b267 0%, #e26d5c 42%, #3d405b 100%);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --section-space: clamp(5.5rem, 11vw, 10rem);
+  --page-pad: clamp(1.1rem, 4vw, 4.5rem);
+  --radius-sm: 0.8rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2.5rem;
+}
+
+@theme inline {
+  --color-forest-950: var(--forest-950);
+  --color-forest-900: var(--forest-900);
+  --color-forest-800: var(--forest-800);
+  --color-forest-700: var(--forest-700);
+  --color-forest-600: var(--forest-600);
+  --color-forest-500: var(--forest-500);
+  --color-forest-300: var(--forest-300);
+  --color-forest-100: var(--forest-100);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-gold: var(--gold);
+  --color-sky: var(--sky);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
