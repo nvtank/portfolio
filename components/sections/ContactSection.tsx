@@ -1,22 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useState } from "react";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import { useEffect, useRef, useState } from "react";
 import { copy } from "@/content/i18n";
 import { profile } from "@/content/site";
-import { LeafIcon } from "@/components/ui/Icons";
+import {
+  ArrowUpRightIcon,
+  CloudIcon,
+  LeafIcon,
+  MailIcon,
+  ShieldIcon,
+} from "@/components/ui/Icons";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 
-type FormErrors = {
-  name?: string;
-  email?: string;
-  message?: string;
-};
+const content = copy.contact;
 
-function FlyingBird({ flying, ariaLabel }: { flying: boolean; ariaLabel: string }) {
+function FlyingBird({ flying }: { flying: boolean }) {
   return (
-    <svg className={`contact-bird${flying ? " is-flying" : ""}`} viewBox="0 0 130 80" role="img" aria-label={ariaLabel}>
+    <svg
+      className={`contact-bird${flying ? " is-flying" : ""}`}
+      viewBox="0 0 130 80"
+      role="img"
+      aria-label={content.birdAria}
+    >
       <g className="bird-wings">
         <path d="M65 43C48 10 20 9 5 20c21 3 28 17 35 33Z" fill="#fff8e7" />
         <path d="M65 43c19-28 45-27 60-15-21 1-30 13-38 29Z" fill="#d8f3dc" />
@@ -28,47 +34,92 @@ function FlyingBird({ flying, ariaLabel }: { flying: boolean; ariaLabel: string 
   );
 }
 
+const FACTS = [
+  {
+    icon: <ShieldIcon />,
+    label: content.statusLabel,
+    value: content.statusValue,
+    note: content.statusNote,
+    live: true,
+  },
+  {
+    icon: <CloudIcon />,
+    label: content.locationLabel,
+    value: content.locationValue,
+    note: content.locationNote,
+    live: false,
+  },
+  {
+    icon: <LeafIcon />,
+    label: content.focusLabel,
+    value: content.focusValue,
+    note: content.focusNote,
+    live: false,
+  },
+];
+
+/**
+ * Replaces the old mailto form. A form that just hands off to `mailto:` adds friction
+ * without adding a channel, so this surfaces the address itself: one click to copy,
+ * one to open a mail client, plus the logistics people actually ask about.
+ */
 export function ContactSection() {
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState("");
+  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
   const [birdFlying, setBirdFlying] = useState(false);
-  const { language } = useLanguage();
-  const content = copy[language].contact;
+  const resetRef = useRef(0);
+  const birdRef = useRef(0);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    const company = String(data.get("company") ?? "").trim();
-    if (company) return;
+  useEffect(
+    () => () => {
+      window.clearTimeout(resetRef.current);
+      window.clearTimeout(birdRef.current);
+    },
+    [],
+  );
 
-    const nextErrors: FormErrors = {};
-    if (name.length < 2) nextErrors.name = content.nameError;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = content.emailError;
-    if (message.length < 12) nextErrors.message = content.messageError;
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      setStatus(content.invalid);
-      return;
+  async function handleCopy() {
+    window.clearTimeout(resetRef.current);
+    window.clearTimeout(birdRef.current);
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied("done");
+      setBirdFlying(true);
+      birdRef.current = window.setTimeout(() => setBirdFlying(false), 2400);
+    } catch {
+      // Clipboard is blocked without a secure context or permission — tell them, don't fail silently.
+      setCopied("failed");
     }
-
-    const subject = encodeURIComponent(`${content.subject} ${name}`);
-    const body = encodeURIComponent(`${content.greeting}\n\n${message}\n\n— ${name}\n${email}`);
-    setStatus(content.ready);
-    setBirdFlying(true);
-    window.setTimeout(() => setBirdFlying(false), 2400);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    resetRef.current = window.setTimeout(() => setCopied("idle"), 2600);
   }
 
+  const copyLabel =
+    copied === "done"
+      ? content.copiedEmail
+      : copied === "failed"
+        ? content.copyFailed
+        : content.copyEmail;
+
   return (
-    <section id="contact" className="contact-section" aria-labelledby="contact-title">
+    <section
+      id="contact"
+      className="contact-section"
+      aria-labelledby="contact-title"
+    >
       <div className="contact-sun" aria-hidden="true" />
-      <svg className="contact-silhouette" viewBox="0 0 1600 470" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 470V322c142-87 274-80 398-8 122 70 229 67 347-9 165-107 292-81 425 21 125 96 265 79 430-28v172Z" fill="#0a271d" />
-        <path d="M0 470V397c188-43 356 6 524-21 178-29 337 22 521-10 199-35 367 14 555-12v116Z" fill="#061b14" />
+      <svg
+        className="contact-silhouette"
+        viewBox="0 0 1600 470"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 470V322c142-87 274-80 398-8 122 70 229 67 347-9 165-107 292-81 425 21 125 96 265 79 430-28v172Z"
+          fill="#0a271d"
+        />
+        <path
+          d="M0 470V397c188-43 356 6 524-21 178-29 337 22 521-10 199-35 367 14 555-12v116Z"
+          fill="#061b14"
+        />
       </svg>
       <div className="contact-branch" aria-hidden="true">
         <span />
@@ -76,7 +127,8 @@ export function ContactSection() {
         <i />
         <i />
       </div>
-      <FlyingBird flying={birdFlying} ariaLabel={content.birdAria} />
+      <FlyingBird flying={birdFlying} />
+
       <div className="contact-layout section-shell">
         <div className="contact-copy">
           <p className="eyebrow">
@@ -84,37 +136,74 @@ export function ContactSection() {
           </p>
           <h2 id="contact-title">{content.title}</h2>
           <p>{content.intro}</p>
-          <SocialLinks className="social-seeds" ariaLabel={content.channelsAria} labeled />
+          <SocialLinks
+            className="social-seeds"
+            ariaLabel={content.channelsAria}
+            labeled
+          />
         </div>
-        <form className="contact-form" noValidate onSubmit={handleSubmit}>
-          <div className="form-field">
-            <label htmlFor="name">{content.name}</label>
-            <input id="name" name="name" autoComplete="name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />
-            {errors.name ? <span id="name-error" className="field-error">{errors.name}</span> : null}
+
+        <div className="contact-panel">
+          <div className="contact-card">
+            <span className="contact-card-icon" aria-hidden="true">
+              <MailIcon />
+            </span>
+            <p className="contact-card-label">{content.emailLabel}</p>
+            <a className="contact-card-email" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <div className="contact-card-actions">
+              <button
+                type="button"
+                className="button button--sunrise"
+                onClick={handleCopy}
+                data-state={copied}
+              >
+                {copyLabel}
+              </button>
+              <a
+                className="button button--ghost-light"
+                href={`mailto:${profile.email}`}
+              >
+                {content.writeEmail} <ArrowUpRightIcon />
+              </a>
+            </div>
+            <p className="contact-card-status" role="status" aria-live="polite">
+              {copied === "idle" ? "" : copyLabel}
+            </p>
           </div>
-          <div className="form-field">
-            <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />
-            {errors.email ? <span id="email-error" className="field-error">{errors.email}</span> : null}
-          </div>
-          <div className="form-field form-field--full">
-            <label htmlFor="message">{content.message}</label>
-            <textarea id="message" name="message" rows={5} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} />
-            {errors.message ? <span id="message-error" className="field-error">{errors.message}</span> : null}
-          </div>
-          <div className="honeypot" aria-hidden="true">
-            <label htmlFor="company">Company</label>
-            <input id="company" name="company" tabIndex={-1} autoComplete="off" />
-          </div>
-          <button className="button button--sunrise" type="submit">
-            {content.submit} <span aria-hidden="true">↗</span>
-          </button>
-          <p className="form-status" role="status" aria-live="polite">{status}</p>
-        </form>
+
+          <ul className="contact-facts">
+            {FACTS.map((fact) => (
+              <li key={fact.label}>
+                <span className="contact-fact-icon" aria-hidden="true">
+                  {fact.icon}
+                </span>
+                <span className="contact-fact-body">
+                  <small>{fact.label}</small>
+                  <strong>
+                    {fact.live ? (
+                      <span className="contact-fact-dot" aria-hidden="true" />
+                    ) : null}
+                    {fact.value}
+                  </strong>
+                  <em>{fact.note}</em>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
+
       <footer className="site-footer section-shell">
-        <p>© {new Date().getFullYear()} Nguyen Van Tuan Anh · {content.footer}</p>
-        <Link href="#hero" className="back-to-top" aria-label={content.backToTop}>
+        <p>
+          © {new Date().getFullYear()} Nguyen Van Tuan Anh · {content.footer}
+        </p>
+        <Link
+          href="#hero"
+          className="back-to-top"
+          aria-label={content.backToTop}
+        >
           <LeafIcon />
         </Link>
       </footer>

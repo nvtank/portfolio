@@ -2,17 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { copy, translate } from "@/content/i18n";
+import { copy } from "@/content/i18n";
 import { navigation } from "@/content/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 import { LeafIcon } from "./Icons";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
-  const { language, toggleLanguage } = useLanguage();
-  const content = copy[language].nav;
+  const content = copy.nav;
 
   useEffect(() => {
     const close = () => setOpen(false);
@@ -38,13 +36,20 @@ export function Navbar() {
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-      <span className="nav-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      <span
+        className="nav-progress"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
       <nav className="nav-shell" aria-label={content.aria}>
         <Link className="brand" href="/#hero" aria-label={content.home}>
-          <span className="brand-badge">
+          <span className="brand-mark" aria-hidden="true">
             <LeafIcon />
           </span>
-          <span>NVT</span>
+          <span className="brand-meta">
+            <strong>Tuan Anh</strong>
+            <small>Portfolio · 26</small>
+          </span>
         </Link>
         <button
           className="nav-toggle"
@@ -57,18 +62,28 @@ export function Navbar() {
           <span />
           <span />
         </button>
-        <div id="primary-navigation" className={`nav-links${open ? " is-open" : ""}`}>
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-              {translate(item.label, language)}
+        <div
+          id="primary-navigation"
+          className={`nav-links${open ? " is-open" : ""}`}
+        >
+          {navigation.map((item, index) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="nav-link"
+              onClick={() => setOpen(false)}
+            >
+              <span className="nav-link-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="nav-link-label">{item.label}</span>
             </Link>
           ))}
-          <button className="language-switch" type="button" onClick={toggleLanguage} aria-label={content.language}>
-            <span className={language === "vi" ? "is-active" : ""}>VI</span>
-            <span aria-hidden="true">/</span>
-            <span className={language === "en" ? "is-active" : ""}>EN</span>
-          </button>
-          <Link className="nav-cta" href="/#contact" onClick={() => setOpen(false)}>
+          <Link
+            className="nav-cta"
+            href="/#contact"
+            onClick={() => setOpen(false)}
+          >
             {content.connect}
           </Link>
         </div>

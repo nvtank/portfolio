@@ -13,16 +13,36 @@
   --gold-light: #ffd980;
   --sky: #67d6d0;
   --sunset: #ec8f5e;
+  --blossom: #f2a3ad;
+  --blossom-light: #ffd4da;
+  --blossom-deep: #d4737f;
+  --bark: #6b4426;
   --ink: #10231c;
   --muted: #5f6e66;
   --line: color-mix(in srgb, var(--forest-800), transparent 82%);
-  --shadow-soft: 0 24px 70px color-mix(in srgb, var(--forest-950), transparent 86%);
-  --shadow-card: 0 24px 54px color-mix(in srgb, var(--forest-950), transparent 72%);
-  --gradient-forest: linear-gradient(135deg, var(--forest-800), var(--forest-500));
-  --gradient-sunrise: linear-gradient(110deg, var(--gold-light), var(--sunset) 52%, var(--forest-300));
-  --gradient-sunset: linear-gradient(180deg, #f7b267 0%, #e26d5c 42%, #3d405b 100%);
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), Arial, sans-serif;
+  --shadow-soft: 0 24px 70px
+    color-mix(in srgb, var(--forest-950), transparent 86%);
+  --shadow-card: 0 24px 54px
+    color-mix(in srgb, var(--forest-950), transparent 72%);
+  --gradient-forest: linear-gradient(
+    135deg,
+    var(--forest-800),
+    var(--forest-500)
+  );
+  --gradient-sunrise: linear-gradient(
+    110deg,
+    var(--gold-light),
+    var(--sunset) 52%,
+    var(--forest-300)
+  );
+  --gradient-sunset: linear-gradient(
+    180deg,
+    #f7b267 0%,
+    #e26d5c 42%,
+    #3d405b 100%
+  );
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --section-space: clamp(5.5rem, 11vw, 10rem);
   --page-pad: clamp(1.1rem, 4vw, 4.5rem);

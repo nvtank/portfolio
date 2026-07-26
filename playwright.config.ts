@@ -16,7 +16,9 @@ export default defineConfig({
       args: ["--no-sandbox"],
       executablePath:
         process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ??
-        (process.platform === "linux" ? "/run/current-system/sw/bin/google-chrome-stable" : undefined),
+        (process.platform === "linux"
+          ? "/run/current-system/sw/bin/google-chrome-stable"
+          : undefined),
     },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
@@ -24,11 +26,17 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 1000 } },
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1440, height: 1000 },
+      },
     },
     {
       name: "tablet",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 768, height: 1024 } },
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 768, height: 1024 },
+      },
     },
     {
       name: "mobile",

@@ -3,13 +3,32 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { useEcosystem } from "@/components/providers/EcosystemProvider";
 import { copy } from "@/content/i18n";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { ArrowDownIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+  AwsIcon,
+  CloudIcon,
+  CodeIcon,
+  CubeIcon,
+  InfinityIcon,
+  KubernetesIcon,
+  ShieldIcon,
+  TrendIcon,
+} from "@/components/ui/Icons";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
-import { SocialLinks } from "@/components/ui/SocialLinks";
+import { PeachBranch } from "@/components/ui/PeachBranch";
 import { StaticGarden } from "@/components/three/StaticGarden";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
@@ -19,25 +38,102 @@ const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
 
 type NavigatorWithMemory = Navigator & { deviceMemory?: number };
 
-const HERO_STACK = ["AWS", "Kubernetes", "Next.js", "TypeScript", "AI/ML"];
+const STAT_ICONS = [
+  <CloudIcon key="c" />,
+  <CubeIcon key="b" />,
+  <ShieldIcon key="s" />,
+  <TrendIcon key="t" />,
+];
+
+/**
+ * Tech nodes orbiting the canopy. `x`/`y` place them over the canvas; `pull` is where each one
+ * is dragged as the hero scrolls out, so they collapse back into the tree before the handoff.
+ */
+const ORBIT_NODES: Array<{
+  id: string;
+  icon: ReactNode;
+  x: number;
+  y: number;
+  size: number;
+  pullX: number;
+  pullY: number;
+  delay: number;
+}> = [
+  {
+    id: "aws",
+    icon: <AwsIcon />,
+    x: 46,
+    y: 12,
+    size: 4.6,
+    pullX: 2,
+    pullY: 22,
+    delay: 0,
+  },
+  {
+    id: "k8s",
+    icon: <KubernetesIcon />,
+    x: 18,
+    y: 27,
+    size: 3.8,
+    pullX: 20,
+    pullY: 16,
+    delay: 1.4,
+  },
+  {
+    id: "cloud",
+    icon: <CloudIcon />,
+    x: 62,
+    y: 30,
+    size: 4.1,
+    pullX: -22,
+    pullY: 14,
+    delay: 2.6,
+  },
+  {
+    id: "code",
+    icon: <CodeIcon />,
+    x: 6,
+    y: 50,
+    size: 3.5,
+    pullX: 26,
+    pullY: 4,
+    delay: 3.8,
+  },
+  {
+    id: "infinity",
+    icon: <InfinityIcon />,
+    x: 40,
+    y: 64,
+    size: 3.7,
+    pullX: -22,
+    pullY: -6,
+    delay: 5.1,
+  },
+];
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const { language } = useLanguage();
-  const content = copy[language].hero;
+  const content = copy.hero;
   const reducedMotion = useReducedMotion();
+  const { heroProgress } = useEcosystem();
   const [supportsScene, setSupportsScene] = useState(false);
   const [sceneActive, setSceneActive] = useState(true);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const memory = (navigator as NavigatorWithMemory).deviceMemory ?? 8;
     const threads = navigator.hardwareConcurrency ?? 8;
     const canvas = document.createElement("canvas");
-    const hasWebgl = Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-    const allowed = !reducedMotion && window.innerWidth >= 768 && memory >= 4 && threads >= 4 && hasWebgl;
+    const hasWebgl = Boolean(
+      canvas.getContext("webgl2") || canvas.getContext("webgl"),
+    );
+    const allowed =
+      !reducedMotion &&
+      window.innerWidth >= 768 &&
+      memory >= 4 &&
+      threads >= 4 &&
+      hasWebgl;
     setSupportsScene(allowed);
     if (!allowed) {
       const timer = window.setTimeout(() => setReady(true), 160);
@@ -48,31 +144,13 @@ export function HeroSection() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => setSceneActive(entry.isIntersecting), { threshold: 0.02 });
+    const observer = new IntersectionObserver(
+      ([entry]) => setSceneActive(entry.isIntersecting),
+      { threshold: 0.02 },
+    );
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!supportsScene || !sectionRef.current) return;
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-    void import("@/lib/animation").then(({ registerGsap }) => {
-      if (cancelled || !sectionRef.current) return;
-      const { ScrollTrigger } = registerGsap();
-      const trigger = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom top",
-        onUpdate: (self) => setScrollProgress(self.progress),
-      });
-      dispose = () => trigger.kill();
-    });
-    return () => {
-      cancelled = true;
-      dispose?.();
-    };
-  }, [supportsScene]);
 
   useLayoutEffect(() => {
     if (!ready || reducedMotion || !supportsScene || !copyRef.current) return;
@@ -82,7 +160,8 @@ export function HeroSection() {
       if (cancelled || !copyRef.current) return;
       const { gsap, SplitText } = registerGsap();
       const scope = gsap.context(() => {
-        const elements = copyRef.current?.querySelectorAll<HTMLElement>("[data-split]");
+        const elements =
+          copyRef.current?.querySelectorAll<HTMLElement>("[data-split]");
         elements?.forEach((element, index) => {
           SplitText.create(element, {
             type: "words,chars",
@@ -101,6 +180,13 @@ export function HeroSection() {
             },
           });
         });
+        gsap.from("[data-hero-line]", {
+          opacity: 0,
+          yPercent: 108,
+          duration: 0.9,
+          delay: 0.24,
+          ease: "power3.out",
+        });
         gsap.from("[data-hero-reveal]", {
           opacity: 0,
           y: 18,
@@ -116,68 +202,132 @@ export function HeroSection() {
       cancelled = true;
       dispose?.();
     };
-  }, [language, ready, reducedMotion, supportsScene]);
+  }, [ready, reducedMotion, supportsScene]);
 
   const handleReady = useCallback(() => setReady(true), []);
 
   return (
-    <section id="hero" className="hero-section" ref={sectionRef} aria-labelledby="hero-title">
+    <section
+      id="hero"
+      className="hero-section"
+      ref={sectionRef}
+      aria-labelledby="hero-title"
+    >
       <LoadingOverlay ready={ready} />
       <div className="hero-visual">
         {supportsScene ? (
-          <HeroScene active={sceneActive} scrollProgress={scrollProgress} onReady={handleReady} />
+          <HeroScene
+            active={sceneActive}
+            scrollProgress={heroProgress}
+            onReady={handleReady}
+          />
         ) : (
           <StaticGarden />
         )}
       </div>
       <div className="hero-vignette" aria-hidden="true" />
       <div className="hero-aurora" aria-hidden="true" />
-      <div className="hero-grain" aria-hidden="true" />
-      <div className="hero-copy" ref={copyRef}>
-        <span className="hero-badge" data-hero-reveal>
-          <span className="hero-badge-dot" aria-hidden="true" />
-          {content.available}
-        </span>
-        <div className="hero-identity" data-hero-reveal>
-          <span className="hero-portrait-ring">
-            <Image
-              src="/portrait.jpg"
-              width={160}
-              height={160}
-              sizes="(max-width: 767px) 104px, 136px"
-              priority
-              alt={content.portraitAlt}
-            />
-          </span>
-          <span>
-            <strong>Nguyen Van Tuan Anh</strong>
-            <small>{content.role}</small>
-          </span>
-        </div>
-        <h1 id="hero-title" key={language}>
-          <span className="sr-only">{content.title}</span>
-          <span data-split aria-hidden="true">{content.lineOne}</span>
-          <em data-split aria-hidden="true">{content.lineTwo}</em>
-        </h1>
-        <p className="hero-lead" data-hero-reveal>{content.lead}</p>
-        <div className="hero-actions" data-hero-reveal>
-          <Link className="button button--sunrise" href="#projects">
-            {content.projects} <ArrowUpRightIcon />
-          </Link>
-          <Link className="button button--ghost-light" href="#contact">
-            {content.contact}
-          </Link>
-        </div>
-        <ul className="hero-stack" data-hero-reveal aria-label={content.stackLabel}>
-          {HERO_STACK.map((item) => (
-            <li key={item}>{item}</li>
+
+      {supportsScene ? (
+        <div className="hero-orbit" role="img" aria-label={content.orbitLabel}>
+          <svg
+            className="hero-orbit-rings"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <ellipse cx="50" cy="40" rx="42" ry="26" />
+            <ellipse cx="50" cy="42" rx="32" ry="34" />
+          </svg>
+          {ORBIT_NODES.map((node) => (
+            <span
+              key={node.id}
+              className="hero-orbit-node"
+              aria-hidden="true"
+              style={
+                {
+                  "--node-x": `${node.x}%`,
+                  "--node-y": `${node.y}%`,
+                  "--node-size": `${node.size}rem`,
+                  "--node-pull-x": `${node.pullX}%`,
+                  "--node-pull-y": `${node.pullY}%`,
+                  "--node-delay": `-${node.delay}s`,
+                } as CSSProperties
+              }
+            >
+              {node.icon}
+            </span>
           ))}
-        </ul>
-        <SocialLinks
-          className="hero-social-links"
-          ariaLabel={copy[language].contact.channelsAria}
-        />
+        </div>
+      ) : null}
+
+      <PeachBranch />
+
+      <div className="hero-grain" aria-hidden="true" />
+
+      <div className="hero-grid">
+        <div className="hero-copy" ref={copyRef}>
+          <div className="hero-identity" data-hero-reveal>
+            <span className="hero-portrait-ring">
+              <Image
+                src="/portrait.jpg"
+                width={200}
+                height={200}
+                sizes="(max-width: 767px) 84px, 108px"
+                priority
+                alt={content.portraitAlt}
+              />
+            </span>
+            <span className="hero-identity-text">
+              <strong>Nguyen Van Tuan Anh</strong>
+              <small>{content.role}</small>
+            </span>
+          </div>
+
+          <h1 id="hero-title">
+            <span className="sr-only">{content.title}</span>
+            <span data-split aria-hidden="true">
+              {content.lineOne}
+            </span>
+            {/* Not split: SplitText wraps chars in transformed boxes, which breaks the
+                background-clip:text gradient on this line. It gets its own reveal instead. */}
+            <em data-hero-line aria-hidden="true">
+              {content.lineTwo}
+            </em>
+          </h1>
+
+          <p className="hero-lead" data-hero-reveal>
+            {content.lead}
+          </p>
+          <span className="hero-rule" data-hero-reveal aria-hidden="true" />
+
+          <div className="hero-actions" data-hero-reveal>
+            <Link className="button button--sunrise" href="#projects">
+              {content.projects} <ArrowUpRightIcon />
+            </Link>
+            <Link className="button button--ghost-light" href="#contact">
+              {content.contact} <ArrowUpRightIcon />
+            </Link>
+          </div>
+        </div>
+
+        <aside className="hero-stats" aria-label={content.statsLabel}>
+          <ul>
+            {content.stats.map((stat, index) => (
+              <li key={stat.value}>
+                <span className="hero-stat-icon" aria-hidden="true">
+                  {STAT_ICONS[index]}
+                </span>
+                <span className="hero-stat-body">
+                  <strong>{stat.value}</strong>
+                  <small>{stat.label}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
+
       <Link className="scroll-cue" href="#about">
         <span>{content.discover}</span>
         <ArrowDownIcon />

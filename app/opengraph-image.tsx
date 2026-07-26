@@ -20,13 +20,39 @@ export default function OpenGraphImage() {
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "68%", zIndex: 2 }}>
-          <div style={{ display: "flex", fontFamily: "monospace", letterSpacing: "0.18em", color: "#95d5b2", fontSize: 21 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            width: "68%",
+            zIndex: 2,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              fontFamily: "monospace",
+              letterSpacing: "0.18em",
+              color: "#95d5b2",
+              fontSize: 21,
+            }}
+          >
             NGUYEN VAN TUAN ANH · PORTFOLIO
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 74, lineHeight: 1.02 }}>From code to cloud.</div>
-            <div style={{ display: "flex", marginTop: 26, fontFamily: "sans-serif", color: "#d8f3dc", fontSize: 25 }}>
+            <div style={{ display: "flex", fontSize: 74, lineHeight: 1.02 }}>
+              From code to cloud.
+            </div>
+            <div
+              style={{
+                display: "flex",
+                marginTop: 26,
+                fontFamily: "sans-serif",
+                color: "#d8f3dc",
+                fontSize: 25,
+              }}
+            >
               Full-stack · DevOps/CloudOps · Data · AI
             </div>
           </div>
@@ -39,7 +65,8 @@ export default function OpenGraphImage() {
             borderRadius: "50%",
             right: -30,
             top: 90,
-            background: "radial-gradient(circle at 45% 35%, #ffd980, #40916c 34%, #0a271d 72%)",
+            background:
+              "radial-gradient(circle at 45% 35%, #ffd980, #40916c 34%, #0a271d 72%)",
             border: "2px solid rgba(255,248,231,.25)",
             boxShadow: "0 0 100px rgba(242,184,75,.25)",
           }}

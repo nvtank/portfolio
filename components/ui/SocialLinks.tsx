@@ -38,9 +38,16 @@ const channels = [
   },
 ] as const;
 
-export function SocialLinks({ ariaLabel, className = "", labeled = false }: SocialLinksProps) {
+export function SocialLinks({
+  ariaLabel,
+  className = "",
+  labeled = false,
+}: SocialLinksProps) {
   return (
-    <div className={`social-links${labeled ? " social-links--labeled" : ""}${className ? ` ${className}` : ""}`} aria-label={ariaLabel}>
+    <div
+      className={`social-links${labeled ? " social-links--labeled" : ""}${className ? ` ${className}` : ""}`}
+      aria-label={ariaLabel}
+    >
       {channels.map((channel) => {
         const Icon = channel.icon;
         return (

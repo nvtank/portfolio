@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 import { copy } from "@/content/i18n";
 
 type LoadingOverlayProps = {
@@ -10,8 +9,7 @@ type LoadingOverlayProps = {
 
 export function LoadingOverlay({ ready }: LoadingOverlayProps) {
   const [visible, setVisible] = useState(true);
-  const { language } = useLanguage();
-  const content = copy[language].hero;
+  const content = copy.hero;
 
   useEffect(() => {
     if (!ready) return;
@@ -22,10 +20,17 @@ export function LoadingOverlay({ ready }: LoadingOverlayProps) {
   if (!visible) return null;
 
   return (
-    <div className={`loading-overlay${ready ? " is-ready" : ""}`} role="status" aria-label={content.loadingAria}>
+    <div
+      className={`loading-overlay${ready ? " is-ready" : ""}`}
+      role="status"
+      aria-label={content.loadingAria}
+    >
       <div className="loading-leaves" aria-hidden="true">
         {Array.from({ length: 8 }, (_, index) => (
-          <i key={index} style={{ "--leaf-index": index } as React.CSSProperties} />
+          <i
+            key={index}
+            style={{ "--leaf-index": index } as React.CSSProperties}
+          />
         ))}
       </div>
       <p>

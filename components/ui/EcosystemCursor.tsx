@@ -10,8 +10,10 @@ export function EcosystemCursor() {
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const desktopPointerFallback = window.innerWidth >= 1024 && navigator.maxTouchPoints === 0;
-    if (reducedMotion || (!finePointer.matches && !desktopPointerFallback)) return;
+    const desktopPointerFallback =
+      window.innerWidth >= 1024 && navigator.maxTouchPoints === 0;
+    if (reducedMotion || (!finePointer.matches && !desktopPointerFallback))
+      return;
 
     const cursor = cursorRef.current;
     if (!cursor) return;
@@ -42,8 +44,14 @@ export function EcosystemCursor() {
       targetY = event.clientY;
       cursor.classList.add("is-visible");
       const target = event.target instanceof Element ? event.target : null;
-      cursor.classList.toggle("is-interactive", Boolean(target?.closest("a, button, [role='button']")));
-      cursor.classList.toggle("is-text", Boolean(target?.closest("input, textarea")));
+      cursor.classList.toggle(
+        "is-interactive",
+        Boolean(target?.closest("a, button, [role='button']")),
+      );
+      cursor.classList.toggle(
+        "is-text",
+        Boolean(target?.closest("input, textarea")),
+      );
     };
     const onPointerDown = () => cursor.classList.add("is-pressed");
     const onPointerUp = () => cursor.classList.remove("is-pressed");
@@ -60,7 +68,10 @@ export function EcosystemCursor() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
-      document.documentElement.removeEventListener("mouseleave", onPointerLeave);
+      document.documentElement.removeEventListener(
+        "mouseleave",
+        onPointerLeave,
+      );
       document.documentElement.classList.remove("has-ecosystem-cursor");
     };
   }, [reducedMotion]);

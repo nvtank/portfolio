@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 
 const swatches = [
@@ -13,39 +12,22 @@ const swatches = [
   { name: "Sun Gold", value: "#F2B84B", className: "swatch-gold" },
 ] as const;
 
-const designCopy = {
-  vi: {
-    eyebrow: "Nền tảng sống",
-    title: "Design system của một hệ sinh thái số.",
-    intro: "Màu của rừng, nhịp của dòng dữ liệu và typography có chất biên tập — được gom thành một nền tảng có thể kiểm tra, tái sử dụng và mở rộng.",
-    back: "Về portfolio",
-    contrast: "Các cặp màu đã kiểm tra contrast",
-    display: "Ý tưởng cần đủ đất để lớn.",
-    sans: "Rõ ràng trong cấu trúc, ấm áp trong cách kể.",
-    primary: "Hành động chính",
-    forest: "Hành động forest",
-    quiet: "Hành động nhẹ",
-    gradient: "Lớn lên có chủ đích.",
-  },
-  en: {
-    eyebrow: "Living foundations",
-    title: "A design system for a digital ecosystem.",
-    intro: "Forest color, the rhythm of data, and editorial typography come together as a foundation that can be tested, reused, and extended.",
-    back: "Back to portfolio",
-    contrast: "Color pairs checked for contrast",
-    display: "Ideas need room to grow.",
-    sans: "Clear in structure, warm in expression.",
-    primary: "Primary action",
-    forest: "Forest action",
-    quiet: "Quiet action",
-    gradient: "Grow with intention.",
-  },
+const content = {
+  eyebrow: "Living foundations",
+  title: "A design system for a digital ecosystem.",
+  intro:
+    "Forest color, the rhythm of data, and editorial typography come together as a foundation that can be tested, reused, and extended.",
+  back: "Back to portfolio",
+  contrast: "Color pairs checked for contrast",
+  display: "Ideas need room to grow.",
+  sans: "Clear in structure, warm in expression.",
+  primary: "Primary action",
+  forest: "Forest action",
+  quiet: "Quiet action",
+  gradient: "Grow with intention.",
 } as const;
 
 export function DesignSystemContent() {
-  const { language } = useLanguage();
-  const content = designCopy[language];
-
   return (
     <main id="main-content" className="design-system-page">
       <header className="design-system-hero section-shell">
@@ -59,7 +41,10 @@ export function DesignSystemContent() {
         </Link>
       </header>
 
-      <section className="ds-section section-shell" aria-labelledby="palette-title">
+      <section
+        className="ds-section section-shell"
+        aria-labelledby="palette-title"
+      >
         <div className="ds-title">
           <span>01</span>
           <h2 id="palette-title">Color ecology</h2>
@@ -73,13 +58,22 @@ export function DesignSystemContent() {
           ))}
         </div>
         <div className="contrast-grid" aria-label={content.contrast}>
-          <p className="contrast-dark">Forest 950 / Cream <strong>AAA</strong></p>
-          <p className="contrast-light">Cream / Forest 800 <strong>AAA</strong></p>
-          <p className="contrast-gold">Sun Gold / Forest 950 <strong>AA</strong></p>
+          <p className="contrast-dark">
+            Forest 950 / Cream <strong>AAA</strong>
+          </p>
+          <p className="contrast-light">
+            Cream / Forest 800 <strong>AAA</strong>
+          </p>
+          <p className="contrast-gold">
+            Sun Gold / Forest 950 <strong>AA</strong>
+          </p>
         </div>
       </section>
 
-      <section className="ds-section section-shell" aria-labelledby="type-title">
+      <section
+        className="ds-section section-shell"
+        aria-labelledby="type-title"
+      >
         <div className="ds-title">
           <span>02</span>
           <h2 id="type-title">Type canopy</h2>
@@ -100,7 +94,10 @@ export function DesignSystemContent() {
         </div>
       </section>
 
-      <section className="ds-section section-shell" aria-labelledby="component-title">
+      <section
+        className="ds-section section-shell"
+        aria-labelledby="component-title"
+      >
         <div className="ds-title">
           <span>03</span>
           <h2 id="component-title">Interactive seeds</h2>
@@ -109,8 +106,12 @@ export function DesignSystemContent() {
           <button className="button button--sunrise" type="button">
             {content.primary} <ArrowUpRightIcon />
           </button>
-          <button className="button button--forest" type="button">{content.forest}</button>
-          <button className="button button--outline" type="button">{content.quiet}</button>
+          <button className="button button--forest" type="button">
+            {content.forest}
+          </button>
+          <button className="button button--outline" type="button">
+            {content.quiet}
+          </button>
           <p className="gradient-type">{content.gradient}</p>
         </div>
       </section>

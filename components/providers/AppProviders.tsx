@@ -6,22 +6,24 @@ import { Navbar } from "@/components/ui/Navbar";
 import { AutumnLeaves } from "@/components/ui/AutumnLeaves";
 import { EcosystemCursor } from "@/components/ui/EcosystemCursor";
 import { EcosystemRail } from "@/components/ui/EcosystemRail";
-import { LanguageProvider, useLanguage } from "./LanguageProvider";
+import { EcosystemSeeds } from "@/components/ui/EcosystemSeeds";
+import { SparrowCompanion } from "@/components/ui/SparrowCompanion";
+import { EcosystemProvider } from "./EcosystemProvider";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 
 function AppChrome({ children }: { children: ReactNode }) {
-  const { language } = useLanguage();
-
   return (
     <>
       <a className="skip-link" href="#main-content">
-        {copy[language].skip}
+        {copy.skip}
       </a>
       <AutumnLeaves />
       <SmoothScrollProvider>
         <Navbar />
         <EcosystemRail />
         {children}
+        <EcosystemSeeds />
+        <SparrowCompanion />
         <EcosystemCursor />
       </SmoothScrollProvider>
     </>
@@ -30,8 +32,8 @@ function AppChrome({ children }: { children: ReactNode }) {
 
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
-    <LanguageProvider>
+    <EcosystemProvider>
       <AppChrome>{children}</AppChrome>
-    </LanguageProvider>
+    </EcosystemProvider>
   );
 }

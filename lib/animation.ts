@@ -10,7 +10,12 @@ let registered = false;
 
 export function registerGsap() {
   if (!registered && typeof window !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MotionPathPlugin);
+    gsap.registerPlugin(
+      ScrollTrigger,
+      SplitText,
+      DrawSVGPlugin,
+      MotionPathPlugin,
+    );
     registered = true;
   }
 

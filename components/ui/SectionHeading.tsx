@@ -6,9 +6,17 @@ type SectionHeadingProps = {
   light?: boolean;
 };
 
-export function SectionHeading({ id, eyebrow, title, intro, light = false }: SectionHeadingProps) {
+export function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  intro,
+  light = false,
+}: SectionHeadingProps) {
   return (
-    <header className={`section-heading${light ? " section-heading--light" : ""}`}>
+    <header
+      className={`section-heading${light ? " section-heading--light" : ""}`}
+    >
       <p className="eyebrow">
         <span aria-hidden="true">✦</span> {eyebrow}
       </p>

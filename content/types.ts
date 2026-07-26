@@ -1,14 +1,7 @@
-export type Language = "vi" | "en";
-
-export type LocalizedText = {
-  vi: string;
-  en: string;
-};
-
 export type SkillStation = {
   id: string;
   title: string;
-  metaphor: LocalizedText;
+  metaphor: string;
   skills: string[];
   illustration: "cloud" | "pipeline" | "canopy" | "stream";
 };
@@ -21,30 +14,35 @@ export type ProjectLink = {
 export type Project = {
   slug: string;
   title: string;
-  description: LocalizedText;
-  period: LocalizedText;
+  description: string;
+  period: string;
   tags: string[];
   links: ProjectLink[];
-  thumbnail: string;
-  size: "large" | "standard";
   leafVariant: 1 | 2 | 3 | 4;
+};
+
+export type RepoLink = {
+  label: string;
+  href: string;
+  language: string;
+  updatedAt: string;
 };
 
 export type Award = {
   id: string;
-  title: LocalizedText;
+  title: string;
   year: string;
-  level: LocalizedText;
+  level: string;
   highlight: boolean;
   pathPosition: number;
 };
 
 export type AboutChapter = {
   id: string;
-  label: LocalizedText;
-  title: LocalizedText;
-  body: LocalizedText;
-  rootLabel: LocalizedText;
-  period?: LocalizedText;
-  details?: LocalizedText[];
+  label: string;
+  title: string;
+  body: string;
+  rootLabel: string;
+  period?: string;
+  details?: string[];
 };

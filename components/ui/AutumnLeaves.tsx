@@ -4,7 +4,14 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const LEAF_COUNT = 24;
-const LEAF_COLORS = ["#f2b84b", "#ffd980", "#ec8f5e", "#e0a458", "#f7c873", "#d98e3c"];
+const LEAF_COLORS = [
+  "#f2b84b",
+  "#ffd980",
+  "#ec8f5e",
+  "#e0a458",
+  "#f7c873",
+  "#d98e3c",
+];
 
 type Leaf = {
   id: number;
@@ -49,8 +56,14 @@ export function AutumnLeaves() {
       setVisible(false);
       return;
     }
-    const maxLife = leaves.reduce((max, leaf) => Math.max(max, leaf.delay + leaf.duration), 0);
-    const timer = window.setTimeout(() => setVisible(false), (maxLife + 0.6) * 1000);
+    const maxLife = leaves.reduce(
+      (max, leaf) => Math.max(max, leaf.delay + leaf.duration),
+      0,
+    );
+    const timer = window.setTimeout(
+      () => setVisible(false),
+      (maxLife + 0.6) * 1000,
+    );
     return () => window.clearTimeout(timer);
   }, [leaves, reducedMotion]);
 
@@ -79,7 +92,13 @@ export function AutumnLeaves() {
               d="M33.5 6.5C19 6.7 8.5 13.4 8.5 24.6c0 5.4 3.7 8.9 8.9 8.9C28.6 33.5 34 22 33.5 6.5Z"
               fill={leaf.color}
             />
-            <path d="M9 32c4.8-7.1 10.7-12.4 18.3-17" stroke="#7a4a1c" strokeWidth="1.4" strokeLinecap="round" opacity="0.5" />
+            <path
+              d="M9 32c4.8-7.1 10.7-12.4 18.3-17"
+              stroke="#7a4a1c"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              opacity="0.5"
+            />
           </svg>
         </span>
       ))}

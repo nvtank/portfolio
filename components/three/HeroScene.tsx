@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 type HeroSceneProps = {
@@ -14,210 +14,286 @@ function seeded(index: number) {
   return (Math.sin(index * 12.9898) * 43758.5453) % 1;
 }
 
-function BackgroundParticles({ active }: { active: boolean }) {
-  const points = useRef<THREE.Points>(null);
-  const startedAt = useRef<number | null>(null);
-  const { invalidate } = useThree();
-  const positions = useMemo(() => {
-    const values = new Float32Array(240 * 3);
-    for (let index = 0; index < 240; index += 1) {
-      values[index * 3] = seeded(index + 1) * 14;
-      values[index * 3 + 1] = seeded(index + 101) * 8;
-      values[index * 3 + 2] = seeded(index + 211) * 5 - 2;
-    }
-    return values;
-  }, []);
+const FOLIAGE = [
+  { position: [0, 3.05, 0], radius: 1.02, color: "#2d6a4f" },
+  { position: [-0.92, 2.62, 0.28], radius: 0.78, color: "#40916c" },
+  { position: [0.95, 2.5, -0.22], radius: 0.82, color: "#1f5a42" },
+  { position: [0.16, 2.28, 0.86], radius: 0.7, color: "#43a06f" },
+  { position: [-0.34, 2.2, -0.82], radius: 0.66, color: "#1b4d3a" },
+  { position: [0.62, 3.32, 0.42], radius: 0.56, color: "#4fae7b" },
+  { position: [-0.7, 3.36, -0.3], radius: 0.5, color: "#357f5c" },
+] as const;
 
-  useFrame((state) => {
-    if (!active || !points.current) return;
-    startedAt.current ??= state.clock.elapsedTime;
-    if (state.clock.elapsedTime - startedAt.current > 2.1) return;
-    points.current.rotation.y = state.clock.elapsedTime * 0.018;
-    invalidate();
-  });
+const BRANCHES = [
+  { position: [-0.42, 1.9, 0.1], rotation: [0, 0, 0.72], length: 1.1 },
+  { position: [0.46, 2.06, -0.12], rotation: [0, 0, -0.66], length: 1.0 },
+  { position: [0.06, 2.2, 0.44], rotation: [-0.7, 0, 0.1], length: 0.86 },
+] as const;
 
+/** Grass tufts and boulders scattered across the island so the silhouette reads as terrain. */
+const SCATTER = Array.from({ length: 16 }, (_, index) => {
+  const angle = (index / 16) * Math.PI * 2 + seeded(index) * 0.6;
+  const radius = 1.35 + Math.abs(seeded(index + 40)) * 1.5;
+  return {
+    position: [
+      Math.cos(angle) * radius,
+      0.42,
+      Math.sin(angle) * radius * 0.74,
+    ] as [number, number, number],
+    scale: 0.12 + Math.abs(seeded(index + 90)) * 0.2,
+    tall: index % 3 === 0,
+  };
+});
+
+function HeroTree() {
   return (
-    <points ref={points} position={[0, 0, -2]}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <pointsMaterial color="#95d5b2" size={0.025} transparent opacity={0.48} sizeAttenuation />
-    </points>
-  );
-}
-
-function LowPolyTree({ position, scale = 1 }: { position: [number, number, number]; scale?: number }) {
-  return (
-    <group position={position} scale={scale}>
-      <mesh position={[0, 0.6, 0]} castShadow>
-        <cylinderGeometry args={[0.11, 0.18, 1.25, 6]} />
-        <meshStandardMaterial color="#5f3d2b" roughness={0.9} />
+    <group position={[0, 0.34, 0]}>
+      <mesh position={[0, 0.18, 0]}>
+        <coneGeometry args={[0.46, 0.6, 7]} />
+        <meshStandardMaterial color="#4a3122" roughness={0.95} flatShading />
       </mesh>
-      <mesh position={[0, 1.7, 0]} castShadow>
-        <icosahedronGeometry args={[0.75, 1]} />
-        <meshStandardMaterial color="#2d6a4f" roughness={0.82} flatShading />
+      <mesh position={[0, 1.15, 0]} castShadow>
+        <cylinderGeometry args={[0.14, 0.3, 2.1, 7]} />
+        <meshStandardMaterial color="#5f3d2b" roughness={0.92} flatShading />
       </mesh>
-      <mesh position={[-0.4, 1.45, 0.08]} castShadow>
-        <icosahedronGeometry args={[0.48, 1]} />
-        <meshStandardMaterial color="#40916c" roughness={0.86} flatShading />
-      </mesh>
-      <mesh position={[0.45, 1.38, -0.04]} castShadow>
-        <icosahedronGeometry args={[0.52, 1]} />
-        <meshStandardMaterial color="#1b4d3a" roughness={0.86} flatShading />
-      </mesh>
+      {BRANCHES.map((branch, index) => (
+        <mesh
+          key={index}
+          position={branch.position as unknown as [number, number, number]}
+          rotation={branch.rotation as unknown as [number, number, number]}
+        >
+          <cylinderGeometry args={[0.05, 0.1, branch.length, 5]} />
+          <meshStandardMaterial color="#553725" roughness={0.92} flatShading />
+        </mesh>
+      ))}
+      {FOLIAGE.map((leaf, index) => (
+        <mesh
+          key={index}
+          position={leaf.position as unknown as [number, number, number]}
+          castShadow
+        >
+          <icosahedronGeometry args={[leaf.radius, 1]} />
+          <meshStandardMaterial
+            color={leaf.color}
+            roughness={0.84}
+            flatShading
+          />
+        </mesh>
+      ))}
     </group>
   );
 }
 
-function FloatingIsland({ scrollProgress }: { scrollProgress: number }) {
-  const island = useRef<THREE.Group>(null);
-  const { invalidate } = useThree();
-
-  useEffect(() => invalidate(), [invalidate, scrollProgress]);
-
-  useFrame((state) => {
-    if (!island.current) return;
-    island.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.18) * 0.035;
-    island.current.position.y = -1.4 + Math.sin(state.clock.elapsedTime * 0.34) * 0.05 - scrollProgress * 0.45;
-  });
-
+function Island() {
   return (
-    <group ref={island} position={[1.8, -1.4, -0.4]} rotation={[0.04, -0.2, -0.02]}>
-      <mesh receiveShadow castShadow scale={[3.3, 0.8, 2.35]}>
+    <group position={[2.2, -0.2, 0.5]}>
+      <mesh receiveShadow castShadow scale={[3.25, 0.62, 2.45]}>
         <icosahedronGeometry args={[1, 2]} />
-        <meshStandardMaterial color="#1b4d3a" roughness={0.94} flatShading />
+        <meshStandardMaterial color="#2f7a56" roughness={0.9} flatShading />
       </mesh>
-      <mesh position={[0, -0.78, 0]} scale={[2.15, 1.55, 1.45]} rotation={[0, 0.2, Math.PI]}>
-        <coneGeometry args={[1, 2.3, 7]} />
+      <mesh position={[0, -0.36, 0]} scale={[3.05, 0.5, 2.3]}>
+        <icosahedronGeometry args={[1, 1]} />
+        <meshStandardMaterial color="#1b4d3a" roughness={0.96} flatShading />
+      </mesh>
+      <mesh
+        position={[0, -1.72, 0]}
+        scale={[2.05, 1.9, 1.55]}
+        rotation={[0, 0.35, Math.PI]}
+      >
+        <coneGeometry args={[1, 2.4, 7]} />
         <meshStandardMaterial color="#0a271d" roughness={1} flatShading />
       </mesh>
-      <LowPolyTree position={[0.2, 0.4, -0.1]} scale={1.15} />
-      <LowPolyTree position={[-1.18, 0.18, 0.3]} scale={0.62} />
-      <LowPolyTree position={[1.35, 0.12, -0.42]} scale={0.72} />
-      <mesh position={[0.75, 0.56, 0.82]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.22, 2.2]} />
-        <meshBasicMaterial color="#67d6d0" transparent opacity={0.6} />
+      <mesh
+        position={[0.4, -3.05, -0.2]}
+        scale={[0.7, 1.1, 0.6]}
+        rotation={[0, 0.9, Math.PI]}
+      >
+        <coneGeometry args={[1, 2, 6]} />
+        <meshStandardMaterial color="#061b14" roughness={1} flatShading />
       </mesh>
+      {SCATTER.map((item, index) =>
+        item.tall ? (
+          <mesh
+            key={index}
+            position={item.position}
+            scale={[item.scale, item.scale * 2.6, item.scale]}
+          >
+            <coneGeometry args={[1, 2, 5]} />
+            <meshStandardMaterial
+              color="#4fae7b"
+              roughness={0.88}
+              flatShading
+            />
+          </mesh>
+        ) : (
+          <mesh key={index} position={item.position} scale={item.scale}>
+            <dodecahedronGeometry args={[1, 0]} />
+            <meshStandardMaterial
+              color="#26654a"
+              roughness={0.95}
+              flatShading
+            />
+          </mesh>
+        ),
+      )}
+      <HeroTree />
     </group>
   );
 }
 
-function makeMonogramPoints() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 420;
-  canvas.height = 520;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) return new Float32Array();
-  context.fillStyle = "#000";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = "#fff";
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.font = "900 150px sans-serif";
-  context.fillText("NVT", canvas.width / 2, canvas.height / 2);
-  return sampleCanvas(context, canvas.width, canvas.height, true);
+/** Soft cloud bank the island floats above; also the section's visual floor. */
+function CloudSea() {
+  const clouds = useMemo(
+    () =>
+      Array.from({ length: 6 }, (_, index) => ({
+        position: [
+          -3.4 + index * 1.9 + seeded(index + 3) * 0.9,
+          -4.3 + seeded(index + 12) * 0.5,
+          -1.5 + seeded(index + 21) * 2.4,
+        ] as [number, number, number],
+        scale: 1.5 + Math.abs(seeded(index + 33)) * 1.4,
+      })),
+    [],
+  );
+
+  return (
+    <group>
+      {clouds.map((cloud, index) => (
+        <mesh
+          key={index}
+          position={cloud.position}
+          scale={[cloud.scale * 3.2, cloud.scale * 0.42, cloud.scale]}
+        >
+          <icosahedronGeometry args={[1, 1]} />
+          <meshStandardMaterial
+            color="#123c2c"
+            roughness={1}
+            flatShading
+            transparent
+            opacity={0.55}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
 }
 
-function sampleCanvas(context: CanvasRenderingContext2D, width: number, height: number, lightPixels: boolean) {
-  const pixels = context.getImageData(0, 0, width, height).data;
-  const step = window.innerWidth >= 1280 ? 6 : 8;
-  const points: number[] = [];
-
-  for (let y = 0; y < height; y += step) {
-    for (let x = 0; x < width; x += step) {
-      const offset = (y * width + x) * 4;
-      const luminance = pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722;
-      const selected = lightPixels ? luminance > 110 : pixels[offset + 3] > 80 && luminance > 35 && luminance < 230;
-      if (selected && seeded(offset) > -0.25) {
-        points.push((x / width - 0.5) * 3.1, (0.5 - y / height) * 3.8, seeded(offset + 9) * 0.08);
-      }
+/** Drifting motes; gold near the canopy, mint in the deep background. */
+function Fireflies({
+  count,
+  color,
+  size,
+  spread,
+}: {
+  count: number;
+  color: string;
+  size: number;
+  spread: [number, number, number];
+}) {
+  const positions = useMemo(() => {
+    const values = new Float32Array(count * 3);
+    for (let index = 0; index < count; index += 1) {
+      values[index * 3] = seeded(index + 1) * spread[0];
+      values[index * 3 + 1] = seeded(index + 101) * spread[1];
+      values[index * 3 + 2] = seeded(index + 211) * spread[2];
     }
-  }
+    return values;
+  }, [count, spread]);
 
-  return new Float32Array(points);
+  return (
+    <points>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        color={color}
+        size={size}
+        transparent
+        opacity={0.6}
+        sizeAttenuation
+        depthWrite={false}
+      />
+    </points>
+  );
 }
 
-function PortraitCloud({ active, scrollProgress }: { active: boolean; scrollProgress: number }) {
-  const pointsRef = useRef<THREE.Points>(null);
-  const startedAt = useRef<number | null>(null);
-  const lastProgress = useRef(-1);
-  const basePositions = useRef<Float32Array>(new Float32Array());
-  const [positions, setPositions] = useState<Float32Array>(() => new Float32Array());
+/**
+ * The island is the scroll anchor for the whole page: as the hero leaves, it sinks into the
+ * cloud sea, shrinks and spins away, handing the "growth" over to the about section's tree.
+ */
+function FloatingIsland({
+  active,
+  scrollProgress,
+}: {
+  active: boolean;
+  scrollProgress: number;
+}) {
+  const group = useRef<THREE.Group>(null);
+  const motes = useRef<THREE.Group>(null);
   const { invalidate } = useThree();
-
-  useEffect(() => {
-    let cancelled = false;
-    const image = new Image();
-    const fallback = () => {
-      if (cancelled) return;
-      const generated = makeMonogramPoints();
-      basePositions.current = generated.slice();
-      setPositions(generated);
-      invalidate();
-    };
-
-    image.onload = () => {
-      if (cancelled) return;
-      const canvas = document.createElement("canvas");
-      canvas.width = 420;
-      canvas.height = 520;
-      const context = canvas.getContext("2d", { willReadFrequently: true });
-      if (!context) return fallback();
-      const imageRatio = image.width / image.height;
-      const canvasRatio = canvas.width / canvas.height;
-      const width = imageRatio > canvasRatio ? canvas.height * imageRatio : canvas.width;
-      const height = imageRatio > canvasRatio ? canvas.height : canvas.width / imageRatio;
-      context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
-      const generated = sampleCanvas(context, canvas.width, canvas.height, false);
-      if (generated.length < 300) return fallback();
-      basePositions.current = generated.slice();
-      setPositions(generated);
-      invalidate();
-    };
-    image.onerror = fallback;
-    image.src = "/portrait.jpg";
-
-    return () => {
-      cancelled = true;
-      image.onload = null;
-      image.onerror = null;
-    };
-  }, [invalidate]);
 
   useEffect(() => invalidate(), [invalidate, scrollProgress]);
 
   useFrame((state) => {
-    if (!active || !pointsRef.current || positions.length === 0) return;
-    startedAt.current ??= state.clock.elapsedTime;
-    const intro = Math.min(1, (state.clock.elapsedTime - startedAt.current) / 1.8);
-    const eased = 1 - Math.pow(1 - intro, 3);
-    if (intro >= 1 && Math.abs(lastProgress.current - scrollProgress) < 0.001) return;
-    const target = pointsRef.current.geometry.attributes.position.array as Float32Array;
-    const base = basePositions.current;
+    if (!group.current) return;
+    const time = state.clock.elapsedTime;
+    const eased = scrollProgress * scrollProgress * (3 - 2 * scrollProgress);
 
-    for (let index = 0; index < target.length; index += 3) {
-      const seed = seeded(index);
-      const scatter = (1 - eased) * (1.4 + Math.abs(seed)) + scrollProgress * 0.5;
-      target[index] = base[index] + seed * scatter;
-      target[index + 1] = base[index + 1] + seeded(index + 17) * scatter;
-      target[index + 2] = base[index + 2] + seeded(index + 31) * scatter * 1.8;
+    group.current.position.y =
+      -0.85 + Math.sin(time * 0.34) * 0.09 - eased * 3.2;
+    group.current.position.x = 4.35 + eased * 0.6;
+    group.current.rotation.y =
+      -0.18 + Math.sin(time * 0.16) * 0.05 + eased * 0.85;
+    group.current.rotation.z = -0.02 + eased * 0.12;
+    const scale = 1 - eased * 0.28;
+    group.current.scale.setScalar(scale);
+
+    if (motes.current) {
+      motes.current.rotation.y = time * 0.03;
+      motes.current.position.y = eased * -1.4;
     }
-    pointsRef.current.geometry.attributes.position.needsUpdate = true;
-    pointsRef.current.rotation.y = -0.1 + scrollProgress * 0.18;
-    lastProgress.current = scrollProgress;
-    if (intro < 1 || scrollProgress > 0) invalidate();
+
+    if (active) invalidate();
   });
 
-  if (positions.length === 0) return null;
-
   return (
-    <points ref={pointsRef} position={[1.75, 1.15, 0.8]}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <pointsMaterial color="#ffd980" size={0.027} transparent opacity={0.92} sizeAttenuation />
-    </points>
+    <>
+      <group ref={group} position={[4.35, -0.85, -0.4]}>
+        <Island />
+      </group>
+      <group ref={motes} position={[-7, -4.2, -4]}>
+        <Fireflies
+          count={220}
+          color="#95d5b2"
+          size={0.028}
+          spread={[19, 11, 7]}
+        />
+      </group>
+      <group position={[0.9, -2, 0.6]}>
+        <Fireflies
+          count={90}
+          color="#ffd980"
+          size={0.038}
+          spread={[7, 5.6, 3]}
+        />
+      </group>
+    </>
   );
+}
+
+function Rig({ scrollProgress }: { scrollProgress: number }) {
+  const { camera, invalidate } = useThree();
+
+  useFrame(() => {
+    const eased = scrollProgress * scrollProgress * (3 - 2 * scrollProgress);
+    camera.position.z = 11.6 - eased * 2.2;
+    camera.position.y = 0.55 + eased * 1.8;
+    camera.lookAt(2.3, -0.4 - eased * 1.9, 0);
+  });
+
+  useEffect(() => invalidate(), [invalidate, scrollProgress]);
+
+  return null;
 }
 
 function Scene({ active, scrollProgress, onReady }: HeroSceneProps) {
@@ -227,20 +303,37 @@ function Scene({ active, scrollProgress, onReady }: HeroSceneProps) {
     const timer = window.setTimeout(() => {
       onReady();
       invalidate();
-    }, 1250);
+    }, 900);
     return () => window.clearTimeout(timer);
   }, [invalidate, onReady]);
 
   return (
     <>
       <color attach="background" args={["#061b14"]} />
-      <fog attach="fog" args={["#061b14", 6, 16]} />
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[-4, 7, 5]} color="#ffd980" intensity={2.6} castShadow />
-      <pointLight position={[4, 1, 3]} color="#67d6d0" intensity={7} distance={7} />
-      <BackgroundParticles active={active} />
-      <FloatingIsland scrollProgress={scrollProgress} />
-      <PortraitCloud active={active} scrollProgress={scrollProgress} />
+      <fog attach="fog" args={["#061b14", 12, 26]} />
+      <ambientLight intensity={1.05} />
+      <hemisphereLight args={["#bff0d4", "#06231a", 1.1]} />
+      <directionalLight
+        position={[-5, 8, 5]}
+        color="#ffe6ab"
+        intensity={2.4}
+        castShadow
+      />
+      <pointLight
+        position={[4.5, 1.5, 3]}
+        color="#67d6d0"
+        intensity={9}
+        distance={9}
+      />
+      <pointLight
+        position={[1.2, 3.4, 1.6]}
+        color="#f2b84b"
+        intensity={6}
+        distance={7}
+      />
+      <CloudSea />
+      <FloatingIsland active={active} scrollProgress={scrollProgress} />
+      <Rig scrollProgress={scrollProgress} />
     </>
   );
 }
@@ -251,8 +344,12 @@ export default function HeroScene(props: HeroSceneProps) {
       className="hero-canvas"
       frameloop="demand"
       dpr={[1, 1.25]}
-      camera={{ position: [0, 1.1, 7.8], fov: 47 }}
-      gl={{ antialias: false, powerPreference: "high-performance", alpha: false }}
+      camera={{ position: [0, 0.55, 11.6], fov: 45 }}
+      gl={{
+        antialias: false,
+        powerPreference: "high-performance",
+        alpha: false,
+      }}
     >
       <Scene {...props} />
     </Canvas>
