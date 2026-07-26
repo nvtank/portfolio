@@ -20,7 +20,7 @@ test("home and design-system render without runtime errors", async ({
 
   await page.goto("/design-system");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Design system",
+    "design system",
   );
   await expect(page.getByText("#12372A")).toBeVisible();
   expect(pageErrors).toEqual([]);

@@ -6,6 +6,9 @@ export const copy = {
     open: "Open menu",
     close: "Close menu",
     connect: "Contact",
+    status: "Available",
+    statusFull: "Open to new projects",
+    progress: "Reading progress",
   },
   hero: {
     lineOne: "From code to",

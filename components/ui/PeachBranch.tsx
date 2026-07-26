@@ -3,15 +3,15 @@ import type { CSSProperties } from "react";
 /**
  * Hoa đào — peach blossom branches framing the hero.
  *
- * One bough is drawn once and reused at four anchors; each instance gets its own scale,
- * flip and animation offset so the repetition doesn't read. Only the `main` variant carries
- * `.peach-perch`, the marker SparrowCompanion measures to land the bird on the wood.
+ * One bough is drawn once and reused at both bottom corners; each instance gets its own
+ * scale, flip and animation offset so the repetition doesn't read. Only the `main` variant
+ * carries `.peach-perch`, the marker SparrowCompanion measures to land the bird on the wood.
  */
 
 type Variant = {
   id: string;
   /** Corner the bough grows from. */
-  place: "bottom-right" | "top-right" | "bottom-left" | "top-left";
+  place: "bottom-right" | "bottom-left";
   /** Width relative to the viewport, as a CSS clamp() string. */
   width: string;
   /** Seconds of negative delay, so the branches never sway in lockstep. */
@@ -31,25 +31,11 @@ const VARIANTS: Variant[] = [
     perch: true,
   },
   {
-    id: "top",
-    place: "top-right",
-    width: "clamp(13rem, 18vw, 19rem)",
-    offset: -2.6,
-    force: 1.35,
-  },
-  {
     id: "far",
     place: "bottom-left",
     width: "clamp(11rem, 16vw, 17rem)",
     offset: -4.9,
     force: 1.6,
-  },
-  {
-    id: "wisp",
-    place: "top-left",
-    width: "clamp(8rem, 11vw, 12rem)",
-    offset: -1.4,
-    force: 1.9,
   },
 ];
 

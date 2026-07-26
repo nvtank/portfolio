@@ -379,6 +379,21 @@ a {
   backdrop-filter: blur(10px);
 }
 
+/* Hairline reading progress, pinned to the viewport so it survives the bar hiding. */
+.nav-progress {
+  position: fixed;
+  z-index: 1001;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-sunrise);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
 .site-header {
   position: fixed;
   z-index: 1000;
@@ -387,59 +402,55 @@ a {
   width: 100%;
   padding: 1.1rem var(--page-pad) 0;
   pointer-events: none;
+  transition: transform 380ms cubic-bezier(0.22, 0.9, 0.28, 1);
+  will-change: transform;
 }
 
-.nav-progress {
-  position: fixed;
-  z-index: 1001;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2.5px;
-  background: var(--gradient-sunrise);
-  transform: scaleX(0);
-  transform-origin: left;
-  opacity: 0.9;
-  pointer-events: none;
+/* Scrolling down tucks the whole bar away; scrolling up brings it straight back. */
+.site-header.is-hidden {
+  transform: translateY(-135%);
 }
 
+/* Three columns with an auto centre keeps the links optically centred without
+   letting a wide brand or CTA push them off-axis. */
 .nav-shell {
   position: relative;
-  display: flex;
+  display: grid;
   width: min(100%, 1340px);
   min-height: 3.7rem;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  gap: 1rem;
   margin-inline: auto;
   border: 1px solid color-mix(in srgb, var(--cream), transparent 80%);
-  border-radius: 2.4rem 999px 2.4rem 999px;
+  border-radius: 1.6rem;
   background: color-mix(in srgb, var(--forest-950), transparent 26%);
   box-shadow:
     0 8px 30px color-mix(in srgb, var(--forest-950), transparent 72%),
     0 0 0 1px color-mix(in srgb, var(--gold), transparent 88%);
-  padding: 0.45rem 0.5rem 0.45rem 0.5rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.7rem;
   color: var(--cream);
   backdrop-filter: blur(18px) saturate(130%);
   pointer-events: auto;
   transition:
-    border-radius 320ms ease,
     box-shadow 320ms ease,
-    background-color 320ms ease;
+    background-color 320ms ease,
+    border-color 320ms ease;
 }
 
 .is-scrolled .nav-shell {
-  border-radius: 1.3rem;
+  border-color: color-mix(in srgb, var(--cream), transparent 70%);
   box-shadow:
     0 14px 40px color-mix(in srgb, var(--forest-950), transparent 62%),
     0 0 0 1px color-mix(in srgb, var(--gold), transparent 74%);
-  background: color-mix(in srgb, var(--forest-950), transparent 10%);
+  background: color-mix(in srgb, var(--forest-950), transparent 8%);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  padding-left: 0.15rem;
+  justify-self: start;
 }
 
 .brand-mark {
@@ -481,6 +492,7 @@ a {
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .brand-meta small {
@@ -490,11 +502,13 @@ a {
   font-weight: 650;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
+  justify-self: center;
   gap: clamp(0.1rem, 0.4vw, 0.3rem);
   font-size: 0.78rem;
   font-weight: 650;
@@ -505,19 +519,17 @@ a {
   display: inline-flex;
   align-items: baseline;
   gap: 0.4rem;
-  border-right: 1px solid color-mix(in srgb, var(--cream), transparent 88%);
-  padding: 0.55rem 0.9rem;
-  transition: color 220ms ease;
-}
-
-.nav-links > .nav-link:last-of-type {
-  border-right: 0;
+  border-radius: 0.7rem;
+  padding: 0.5rem 0.8rem;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease;
 }
 
 .nav-link-index {
-  color: color-mix(in srgb, var(--gold-light), transparent 35%);
+  color: color-mix(in srgb, var(--gold-light), transparent 45%);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   transition: color 220ms ease;
@@ -530,9 +542,10 @@ a {
 .nav-link-label::before {
   position: absolute;
   right: 0;
-  bottom: -0.3rem;
+  bottom: -0.28rem;
   left: 0;
   height: 1.5px;
+  border-radius: 999px;
   background: var(--gradient-sunrise);
   content: "";
   transform: scaleX(0);
@@ -542,6 +555,7 @@ a {
 
 .nav-link:hover,
 .nav-link:focus-visible {
+  background: color-mix(in srgb, var(--cream), transparent 93%);
   color: var(--gold-light);
 }
 
@@ -555,18 +569,58 @@ a {
   transform: scaleX(1);
 }
 
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.7rem;
+}
+
+.nav-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  border: 1px solid color-mix(in srgb, var(--forest-300), transparent 70%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--forest-300), transparent 90%);
+  padding: 0.34rem 0.7rem;
+  color: var(--forest-300);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-status-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--forest-300);
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
 .nav-cta {
-  position: relative;
-  overflow: hidden;
-  border-radius: 999px 0.6rem 999px 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
   background: var(--gradient-sunrise);
   color: var(--forest-950);
-  padding: 0.75rem 1.25rem;
+  padding: 0.62rem 1.05rem;
+  font-size: 0.78rem;
   font-weight: 800;
+  white-space: nowrap;
   box-shadow: 0 8px 22px color-mix(in srgb, var(--gold), transparent 62%);
   transition:
     transform 220ms ease,
     box-shadow 220ms ease;
+}
+
+.nav-cta svg {
+  width: 0.85rem;
+  height: 0.85rem;
 }
 
 .nav-cta:hover,
@@ -577,6 +631,12 @@ a {
 
 .nav-toggle {
   display: none;
+}
+/* Between the mobile sheet and a roomy desktop there isn't slack for the status pill. */
+@media (max-width: 1099px) {
+  .nav-status {
+    display: none;
+  }
 }
 
 /* Hero */
@@ -1278,28 +1338,16 @@ a {
   width: var(--branch-width);
 }
 
-/* Each corner mirrors/flips the same bough so it always grows inward from its edge. */
+/* Each corner mirrors the same bough so it always grows inward from its edge. */
 .peach-branch--bottom-right {
   right: 0;
   bottom: 0;
   scale: -1 1;
 }
 
-.peach-branch--top-right {
-  top: 0;
-  right: 0;
-  scale: -1 -1;
-}
-
 .peach-branch--bottom-left {
   bottom: 0;
   left: 0;
-}
-
-.peach-branch--top-left {
-  top: 0;
-  left: 0;
-  scale: 1 -1;
 }
 
 .peach-branch svg {
@@ -3484,8 +3532,11 @@ a {
     padding: 0.75rem;
   }
 
+  /* Two columns on small screens: brand left, actions right, links in a sheet below. */
   .nav-shell {
     min-height: 3.25rem;
+    grid-template-columns: 1fr auto;
+    padding-right: 0.45rem;
   }
 
   .nav-toggle {
@@ -3502,11 +3553,28 @@ a {
 
   .nav-toggle > span:not(.sr-only) {
     width: 17px;
-    height: 1px;
+    height: 2px;
+    border-radius: 999px;
     background: currentColor;
   }
 
+  .nav-status {
+    display: none;
+  }
+
+  .nav-cta {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.72rem;
+  }
+
   .nav-links {
+    /* Span every column: an absolutely-positioned grid child with auto placement is
+       otherwise boxed into the cell it would have occupied, so the sheet came out
+       the width of the (empty) centre column. */
+    grid-area: 1 / 1 / -1 / -1;
+    /* The desktop rule centres this cell; centring an abspos box makes it shrink-to-fit
+       and ignore left/right, so hand it back to stretch. */
+    justify-self: stretch;
     position: absolute;
     top: calc(100% + 0.55rem);
     right: 0;
@@ -3518,7 +3586,7 @@ a {
     border: 1px solid color-mix(in srgb, var(--cream), transparent 78%);
     border-radius: 1.4rem;
     background: rgba(6, 27, 20, 0.96);
-    padding: 1rem;
+    padding: 0.6rem;
     opacity: 0;
     transform: translateY(-8px);
     transition: 180ms ease;
@@ -3531,17 +3599,8 @@ a {
   }
 
   .nav-link {
-    border-right: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--cream), transparent 88%);
-    padding: 0.85rem 0.5rem;
-  }
-
-  .nav-links > .nav-link:last-of-type {
-    border-bottom: 0;
-  }
-
-  .nav-cta {
-    text-align: center;
+    border-radius: 0.9rem;
+    padding: 0.85rem 0.75rem;
   }
 
   .hero-section {
@@ -3805,6 +3864,11 @@ a {
      The branch stays — it just scrolls away with the hero like any other element. */
   .sparrow {
     display: none;
+  }
+
+  /* Without a transition the bar would snap in and out; keep it put instead. */
+  .site-header.is-hidden {
+    transform: none;
   }
 
   .hero-orbit-node {
