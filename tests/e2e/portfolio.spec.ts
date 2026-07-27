@@ -52,6 +52,13 @@ test("flowing pathways and opt-in nature audio are interactive", async ({
   ).toHaveAttribute("href", "#focus");
 });
 
+test("organic transitions connect every home section", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".section-transition")).toHaveCount(9);
+  await expect(page.locator(".section-transition--canopy")).toHaveCount(3);
+  await expect(page.locator(".section-transition--sunrise")).toHaveCount(1);
+});
+
 test("anchor navigation and root tooltips work", async ({ page }, testInfo) => {
   await page.goto("/");
   // The gooey link row is a desktop affordance; below 1100px the nav lives in the

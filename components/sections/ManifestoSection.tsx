@@ -51,15 +51,6 @@ export function ManifestoSection() {
       ref={sectionRef}
       aria-labelledby="manifesto-title"
     >
-      <div className="manifesto-canopy" aria-hidden="true">
-        <svg viewBox="0 0 1600 220" preserveAspectRatio="none">
-          <path
-            d="M0 0h1600v96c-214 62-373-24-586 18-197 39-321-30-508 8C304 158 168 96 0 132Z"
-            fill="#fff8e7"
-          />
-        </svg>
-      </div>
-
       <div className="section-shell manifesto-shell">
         <header className="section-heading section-heading--light manifesto-heading">
           <p className="eyebrow">

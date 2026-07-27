@@ -1,0 +1,105 @@
+.section-transition {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  height: clamp(76px, 9vw, 142px);
+  margin-block: -1px;
+  overflow: hidden;
+  background: var(--transition-from);
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.section-transition svg {
+  display: block;
+  width: calc(100% + 4px);
+  height: calc(100% + 2px);
+  margin: -1px -2px;
+  overflow: visible;
+}
+
+.section-transition__from {
+  fill: var(--transition-from);
+}
+
+.section-transition__accent {
+  fill: color-mix(
+    in srgb,
+    var(--transition-accent),
+    var(--transition-to) 52%
+  );
+  opacity: 0.62;
+}
+
+.section-transition__to {
+  fill: var(--transition-to);
+}
+
+.section-transition__line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--transition-accent), transparent 18%);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.section-transition__seeds {
+  fill: var(--transition-accent);
+  opacity: 0.7;
+  transform-origin: center;
+  animation: transition-seed-drift 9s ease-in-out infinite alternate;
+}
+
+.section-transition__sun {
+  fill: color-mix(in srgb, var(--transition-accent), white 22%);
+  opacity: 0.74;
+  filter: drop-shadow(0 0 34px var(--transition-accent));
+}
+
+.section-transition--ridge .section-transition__accent {
+  opacity: 0.48;
+}
+
+.section-transition--river .section-transition__accent {
+  opacity: 0.34;
+}
+
+.section-transition--river .section-transition__line {
+  stroke-dasharray: 10 16;
+  animation: transition-river-flow 12s linear infinite;
+}
+
+.section-transition--dunes .section-transition__line {
+  opacity: 0.48;
+}
+
+@keyframes transition-seed-drift {
+  to {
+    transform: translate3d(24px, -10px, 0);
+    opacity: 0.35;
+  }
+}
+
+@keyframes transition-river-flow {
+  to {
+    stroke-dashoffset: -156;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-transition {
+    height: clamp(58px, 18vw, 86px);
+  }
+
+  .section-transition__line {
+    stroke-width: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-transition__seeds,
+  .section-transition__line {
+    animation: none;
+  }
+}

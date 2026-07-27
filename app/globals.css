@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/reactbits.css";
+@import "../styles/section-transitions.css";
 
 *,
 *::before,
@@ -3904,26 +3905,9 @@ a {
   padding-block: calc(var(--section-space) * 0.9) var(--section-space);
 }
 
-/* The ragged cream edge is the about section spilling over the top. */
-.manifesto-canopy {
-  position: absolute;
-  top: -1px;
-  right: 0;
-  left: 0;
-  height: clamp(70px, 9vw, 150px);
-  pointer-events: none;
-}
-
-.manifesto-canopy svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .manifesto-shell {
   position: relative;
   z-index: 2;
-  padding-top: clamp(2rem, 6vw, 5rem);
 }
 
 .manifesto-heading {
