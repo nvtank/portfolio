@@ -30,6 +30,8 @@ import {
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 import { PeachBranch } from "@/components/ui/PeachBranch";
 import { StaticGarden } from "@/components/three/StaticGarden";
+import { GradualBlur } from "@/components/reactbits/GradualBlur";
+import { SplitText } from "@/components/reactbits/SplitText";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   ssr: false,
@@ -158,28 +160,9 @@ export function HeroSection() {
     let dispose: (() => void) | undefined;
     void import("@/lib/animation").then(({ registerGsap }) => {
       if (cancelled || !copyRef.current) return;
-      const { gsap, SplitText } = registerGsap();
+      const { gsap } = registerGsap();
       const scope = gsap.context(() => {
-        const elements =
-          copyRef.current?.querySelectorAll<HTMLElement>("[data-split]");
-        elements?.forEach((element, index) => {
-          SplitText.create(element, {
-            type: "words,chars",
-            autoSplit: true,
-            aria: "none",
-            onSplit(self) {
-              return gsap.from(self.chars, {
-                opacity: 0,
-                yPercent: 110,
-                rotate: 3,
-                stagger: 0.018,
-                duration: 0.72,
-                delay: index * 0.08,
-                ease: "power3.out",
-              });
-            },
-          });
-        });
+        // The first heading line is handled by the SplitText component below.
         gsap.from("[data-hero-line]", {
           opacity: 0,
           yPercent: 108,
@@ -286,8 +269,22 @@ export function HeroSection() {
 
           <h1 id="hero-title">
             <span className="sr-only">{content.title}</span>
-            <span data-split aria-hidden="true">
-              {content.lineOne}
+            {/* aria-hidden: the accessible copy of the title lives in the sr-only span. */}
+            <span aria-hidden="true" className="hero-line-one-wrap">
+              <SplitText
+                text={content.lineOne}
+                tag="span"
+                className="hero-line-one"
+                splitType="chars"
+                delay={22}
+                duration={0.78}
+                ease="power3.out"
+                from={{ opacity: 0, yPercent: 110, rotate: 3 }}
+                to={{ opacity: 1, yPercent: 0, rotate: 0 }}
+                threshold={0.05}
+                rootMargin="0px"
+                textAlign="left"
+              />
             </span>
             {/* Not split: SplitText wraps chars in transformed boxes, which breaks the
                 background-clip:text gradient on this line. It gets its own reveal instead. */}
@@ -327,6 +324,19 @@ export function HeroSection() {
           </ul>
         </aside>
       </div>
+
+      {/* Softens the seam where the hero canvas meets the about section. */}
+      <GradualBlur
+        position="bottom"
+        height="7rem"
+        strength={2}
+        divCount={6}
+        curve="bezier"
+        exponential
+        opacity={0.9}
+        zIndex={2}
+        className="hero-blur"
+      />
 
       <Link className="scroll-cue" href="#about">
         <span>{content.discover}</span>

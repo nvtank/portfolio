@@ -115,6 +115,7 @@ export function AwardsSection() {
           title={content.title}
           intro={content.intro}
           light
+          float
         />
         <div className="awards-path">
           <svg

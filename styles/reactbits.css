@@ -1,0 +1,572 @@
+/* ============================================================================
+   React Bits components, retuned for the forest palette.
+   Class names match the upstream markup so the component logic stays untouched.
+   ========================================================================== */
+
+/* ── SplitText ────────────────────────────────────────────────────────────── */
+.split-parent {
+  overflow: hidden;
+}
+
+.split-parent .split-char,
+.split-parent .split-word {
+  will-change: transform, opacity;
+}
+
+/* ── ScrollFloat ──────────────────────────────────────────────────────────── */
+.scroll-float {
+  margin: 0;
+  overflow: hidden;
+}
+
+.scroll-float-text {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 5.6vw, 5.8rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.scroll-float .char {
+  display: inline-block;
+}
+
+/* Inside a section heading the floated title has to match the static <h2> exactly. */
+.section-heading .scroll-float,
+.manifesto-heading .scroll-float,
+.focus-section .scroll-float {
+  margin: 0.3rem 0 1.25rem;
+}
+
+/* ── ScrollReveal ─────────────────────────────────────────────────────────── */
+.scroll-reveal {
+  margin: 0;
+}
+
+.scroll-reveal-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.scroll-reveal .word {
+  display: inline-block;
+}
+
+/* ── GradualBlur ──────────────────────────────────────────────────────────── */
+.gradual-blur {
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.gradual-blur-parent {
+  overflow: hidden;
+}
+
+.gradual-blur-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .gradual-blur-inner > div {
+    background: color-mix(in srgb, var(--forest-950), transparent 70%);
+    opacity: 0.5;
+  }
+}
+
+/* ── OptionWheel ──────────────────────────────────────────────────────────── */
+.option-wheel {
+  --ow-text-color: rgba(216, 243, 220, 0.42);
+  --ow-active-color: var(--gold-light);
+  --ow-font-size: 3rem;
+  --ow-inset: 80px;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.option-wheel:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: var(--radius-md);
+}
+
+.option-wheel--dragging {
+  cursor: grabbing;
+}
+
+/* On touch screens the page has priority: a vertical flick scrolls past the section
+   instead of spinning the wheel, which is still selectable by tapping an option. */
+@media (hover: none), (max-width: 767px) {
+  .option-wheel {
+    touch-action: pan-y;
+    --ow-font-size: 2.1rem;
+  }
+}
+
+/* Each option is absolutely centred, then pushed along the arc by the rAF loop
+   through transform/opacity/filter, so everything stays in step. */
+.option-wheel__item {
+  position: absolute;
+  top: 50%;
+  left: var(--ow-inset);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: var(--ow-font-size);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  transform-origin: left center;
+  cursor: pointer;
+  will-change: transform, opacity, filter;
+  /* --ow-p runs 0 → 1 as an option approaches the middle of the wheel. */
+  color: color-mix(
+    in srgb,
+    var(--ow-active-color) calc(var(--ow-p, 0) * 100%),
+    var(--ow-text-color)
+  );
+}
+
+.option-wheel--right .option-wheel__item {
+  left: auto;
+  right: var(--ow-inset);
+  transform-origin: right center;
+}
+
+.option-wheel__item--selected {
+  font-weight: 600;
+}
+
+/* ── GooeyNav ─────────────────────────────────────────────────────────────── */
+.gooey-nav-container {
+  --gooey-1: var(--gold-light);
+  --gooey-2: var(--forest-300);
+  --gooey-3: var(--sky);
+  --gooey-4: var(--sunset);
+
+  position: relative;
+  transform: translate3d(0, 0, 0.01px);
+}
+
+.gooey-nav-container ul {
+  display: flex;
+  gap: clamp(0.1rem, 0.6vw, 0.6rem);
+  list-style: none;
+  padding: 0 0.25rem;
+  margin: 0;
+  position: relative;
+  z-index: 3;
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--forest-950), transparent 60%);
+}
+
+.gooey-nav-container ul li {
+  position: relative;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+  color: var(--cream);
+}
+
+.gooey-nav-container ul li a {
+  display: inline-block;
+  padding: 0.52rem 0.85rem;
+  white-space: nowrap;
+}
+
+.gooey-nav-container ul li:focus-within:has(:focus-visible) {
+  box-shadow: 0 0 0.5px 1.5px var(--gold);
+}
+
+.gooey-nav-container ul li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--cream);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.gooey-nav-container ul li.active {
+  color: var(--forest-950);
+  text-shadow: none;
+}
+
+.gooey-nav-container ul li.active::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gooey-nav-container .effect {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 1;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.gooey-nav-container .effect.text {
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 650;
+  transition: color 0.3s ease;
+}
+
+.gooey-nav-container .effect.text.active {
+  color: var(--forest-950);
+}
+
+.gooey-nav-container .effect.filter {
+  filter: url(#gooey-nav-filter);
+}
+
+.gooey-nav-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.gooey-nav-container .effect.filter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  transform: scale(0);
+  opacity: 0;
+  z-index: -1;
+  border-radius: 999px;
+}
+
+.gooey-nav-container .effect.active::after {
+  animation: gooey-pill 0.3s ease both;
+}
+
+@keyframes gooey-pill {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.gooey-nav-container .particle,
+.gooey-nav-container .point {
+  display: block;
+  opacity: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 100%;
+  transform-origin: center;
+}
+
+.gooey-nav-container .particle {
+  --time: 5s;
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
+  animation: gooey-particle calc(var(--time)) ease 1 -350ms;
+}
+
+.gooey-nav-container .point {
+  background: var(--color);
+  opacity: 1;
+  animation: gooey-point calc(var(--time)) ease 1 -350ms;
+}
+
+@keyframes gooey-particle {
+  0% {
+    transform: rotate(0deg) translate(var(--start-x), var(--start-y));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  70% {
+    transform: rotate(calc(var(--rotate) * 0.5))
+      translate(calc(var(--end-x) * 1.2), calc(var(--end-y) * 1.2));
+    opacity: 1;
+    animation-timing-function: ease;
+  }
+  85% {
+    transform: rotate(calc(var(--rotate) * 0.66))
+      translate(var(--end-x), var(--end-y));
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(calc(var(--rotate) * 1.2))
+      translate(calc(var(--end-x) * 0.5), calc(var(--end-y) * 0.5));
+    opacity: 1;
+  }
+}
+
+@keyframes gooey-point {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  25% {
+    transform: scale(calc(var(--scale) * 0.25));
+  }
+  38% {
+    opacity: 1;
+  }
+  65% {
+    transform: scale(var(--scale));
+    opacity: 1;
+    animation-timing-function: ease;
+  }
+  85% {
+    transform: scale(var(--scale));
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* ── StaggeredMenu ────────────────────────────────────────────────────────── */
+/* Below the header (z-index 1000): the bar keeps floating over the panel so its close
+   button stays reachable while the menu is open. */
+.staggered-menu-wrapper {
+  position: fixed;
+  z-index: 990;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sm-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--forest-950), transparent 35%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.staggered-menu-wrapper[data-open] .sm-scrim {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.sm-prelayers {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 26rem);
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-position="left"] .sm-prelayers {
+  right: auto;
+  left: 0;
+}
+
+.sm-prelayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.staggered-menu-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  width: min(100%, 26rem);
+  height: 100%;
+  flex-direction: column;
+  padding: 6.5rem 2rem 2.5rem;
+  overflow-y: auto;
+  background: var(--forest-950);
+  color: var(--cream);
+  pointer-events: auto;
+  opacity: 0;
+}
+
+.staggered-menu-wrapper[data-open] .staggered-menu-panel {
+  opacity: 1;
+}
+
+[data-position="left"] .staggered-menu-panel {
+  right: auto;
+  left: 0;
+}
+
+.sm-panel-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sm-panel-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.sm-panel-itemWrap {
+  position: relative;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.sm-panel-item {
+  position: relative;
+  /* Block, so every number lands on the same right-hand column. */
+  display: block;
+  padding-right: 1.6em;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 9vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.sm-panel-item:hover {
+  color: var(--gold-light);
+}
+
+.sm-panel-itemLabel {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+.sm-panel-list[data-numbering] {
+  counter-reset: smItem;
+}
+
+.sm-panel-list[data-numbering] .sm-panel-item::after {
+  counter-increment: smItem;
+  content: counter(smItem, decimal-leading-zero);
+  position: absolute;
+  top: 0.35em;
+  right: 0.2em;
+  color: var(--sm-accent, var(--gold));
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--sm-num-opacity, 0);
+}
+
+.sm-socials {
+  display: flex;
+  margin-top: auto;
+  padding-top: 2rem;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sm-socials-title {
+  margin: 0;
+  color: var(--sm-accent, var(--gold));
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sm-socials-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+}
+
+.sm-socials-link {
+  position: relative;
+  display: inline-block;
+  padding: 2px 0;
+  color: var(--forest-100);
+  font-size: 1.05rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.sm-socials-list:hover .sm-socials-link:not(:hover),
+.sm-socials-list:focus-within .sm-socials-link:not(:focus-visible) {
+  opacity: 0.35;
+}
+
+.sm-socials-link:hover,
+.sm-socials-link:focus-visible {
+  color: var(--sm-accent, var(--gold));
+  opacity: 1;
+}
+
+/* ── LightPillar ──────────────────────────────────────────────────────────── */
+.light-pillar-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Lanyard ──────────────────────────────────────────────────────────────── */
+.lanyard-wrapper,
+.lanyard-placeholder {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  /* Kept portrait-ish: on a wide, short canvas the strap leaves the frame sideways
+     instead of hanging from the top. */
+  width: min(100%, 30rem);
+  height: min(84vh, 720px);
+  margin-inline: auto;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+}
+
+.lanyard-wrapper canvas {
+  touch-action: none;
+}

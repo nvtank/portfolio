@@ -37,6 +37,23 @@ export type Award = {
   pathPosition: number;
 };
 
+export type FocusTrack = {
+  id: string;
+  /** Short label shown on the wheel. */
+  label: string;
+  title: string;
+  summary: string;
+  points: string[];
+  stack: string[];
+};
+
+export type PrincipleNote = {
+  id: string;
+  index: string;
+  title: string;
+  body: string;
+};
+
 export type AboutChapter = {
   id: string;
   label: string;

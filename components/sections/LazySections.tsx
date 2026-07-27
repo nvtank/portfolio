@@ -10,12 +10,24 @@ const AboutSection = dynamic(
   () => import("./AboutSection").then((module) => module.AboutSection),
   { loading: SectionFallback },
 );
+const ManifestoSection = dynamic(
+  () => import("./ManifestoSection").then((module) => module.ManifestoSection),
+  { loading: SectionFallback },
+);
 const SkillsSection = dynamic(
   () => import("./SkillsSection").then((module) => module.SkillsSection),
   { loading: SectionFallback },
 );
+const FocusSection = dynamic(
+  () => import("./FocusSection").then((module) => module.FocusSection),
+  { loading: SectionFallback },
+);
 const ProjectsSection = dynamic(
   () => import("./ProjectsSection").then((module) => module.ProjectsSection),
+  { loading: SectionFallback },
+);
+const IdentitySection = dynamic(
+  () => import("./IdentitySection").then((module) => module.IdentitySection),
   { loading: SectionFallback },
 );
 const AwardsSection = dynamic(
@@ -31,8 +43,11 @@ export function LazySections() {
   return (
     <>
       <AboutSection />
+      <ManifestoSection />
       <SkillsSection />
+      <FocusSection />
       <ProjectsSection />
+      <IdentitySection />
       <AwardsSection />
       <ContactSection />
     </>

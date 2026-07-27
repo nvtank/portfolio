@@ -48,6 +48,35 @@ export const copy = {
     intro:
       "Technologies applied across internships and projects, spanning Cloud/DevOps, Full-stack engineering, data, and AI.",
   },
+  manifesto: {
+    eyebrow: "How I work",
+    title: "Working principles",
+    quote:
+      "A platform earns its keep on the worst day, not the best one. So I build for the worst day: every deploy reversible, every failure visible, every fix leaving a trace someone else can follow.",
+    intro:
+      "Four rules I keep coming back to, learned from running things in production rather than from a slide deck.",
+  },
+  focus: {
+    eyebrow: "Focus areas",
+    title: "What I take on",
+    intro:
+      "Scroll or drag the wheel to move between the four tracks — each one describes what a collaboration actually looks like.",
+    wheelHint: "Scroll, drag, or use the arrow keys",
+    stackLabel: "Working stack",
+    trackLabel: "Track",
+  },
+  identity: {
+    eyebrow: "Say hello",
+    title: "Grab the badge.",
+    intro:
+      "A physical-feeling introduction: drag the card, swing it, flip it over. Same details you would find on a business card, minus the paper.",
+    hint: "Drag the card to swing it",
+    fallback:
+      "Interactive badge unavailable on this device — the details below say the same thing.",
+    cardName: "Nguyen Van Tuan Anh",
+    cardRole: "Cloud / DevOps · Full-stack",
+    cardTagline: "Cloud-native platforms, built to stay up.",
+  },
   projects: {
     eyebrow: "Selected work",
     title: "Six engineered systems.",

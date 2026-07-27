@@ -1,9 +1,13 @@
+import { ScrollFloat } from "@/components/reactbits/ScrollFloat";
+
 type SectionHeadingProps = {
   id?: string;
   eyebrow: string;
   title: string;
   intro?: string;
   light?: boolean;
+  /** Reveals the title character by character as the section scrolls in. */
+  float?: boolean;
 };
 
 export function SectionHeading({
@@ -12,6 +16,7 @@ export function SectionHeading({
   title,
   intro,
   light = false,
+  float = false,
 }: SectionHeadingProps) {
   return (
     <header
@@ -20,7 +25,13 @@ export function SectionHeading({
       <p className="eyebrow">
         <span aria-hidden="true">✦</span> {eyebrow}
       </p>
-      <h2 id={id}>{title}</h2>
+      {float ? (
+        <ScrollFloat id={id} containerClassName="section-heading-float">
+          {title}
+        </ScrollFloat>
+      ) : (
+        <h2 id={id}>{title}</h2>
+      )}
       {intro ? <p className="section-intro">{intro}</p> : null}
     </header>
   );

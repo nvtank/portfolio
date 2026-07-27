@@ -152,6 +152,7 @@ export function ProjectsSection() {
             eyebrow={content.eyebrow}
             title={content.title}
             intro={content.intro}
+            float
           />
           <Butterfly ariaLabel={content.butterflyAria} />
         </div>

@@ -1,6 +1,8 @@
 import type {
   AboutChapter,
   Award,
+  FocusTrack,
+  PrincipleNote,
   Project,
   RepoLink,
   SkillStation,
@@ -18,10 +20,98 @@ export const profile = {
 export const navigation = [
   { href: "/#about", label: "About" },
   { href: "/#skills", label: "Skills" },
+  { href: "/#focus", label: "Focus" },
   { href: "/#projects", label: "Projects" },
   { href: "/#awards", label: "Awards" },
   { href: "/#contact", label: "Contact" },
 ] as const;
+
+/** Working principles — read as one continuous paragraph in the manifesto section. */
+export const principles: PrincipleNote[] = [
+  {
+    id: "observable",
+    index: "01",
+    title: "Observable before clever",
+    body: "A system you cannot see is a system you cannot run. Metrics, traces, and logs come first — optimisation comes after the graph proves it is needed.",
+  },
+  {
+    id: "reproducible",
+    index: "02",
+    title: "Reproducible by default",
+    body: "Infrastructure as code, pinned versions, declarative environments. If it only works on one machine, it does not work yet.",
+  },
+  {
+    id: "boring",
+    index: "03",
+    title: "Boring where it counts",
+    body: "Novelty belongs in the product, not in the deployment path. The pipeline should be the least surprising part of the day.",
+  },
+  {
+    id: "ownership",
+    index: "04",
+    title: "Ship it, then own it",
+    body: "Writing the service is half the job. Alert routing, runbooks, rollbacks, and the on-call story are the other half.",
+  },
+];
+
+/**
+ * The four tracks behind the day-to-day work. Deliberately narrower than the skill
+ * stations: these describe what a collaboration would actually look like.
+ */
+export const focusTracks: FocusTrack[] = [
+  {
+    id: "platform",
+    label: "Cloud platform",
+    title: "AWS platforms that survive a bad day",
+    summary:
+      "Designing and running Kubernetes platforms on AWS: network layout, identity boundaries, autoscaling, and the guardrails that keep a cluster boring.",
+    points: [
+      "EKS topology with IRSA-scoped identity per workload",
+      "Terraform modules kept small enough to review",
+      "Cost and capacity visible before the invoice arrives",
+    ],
+    stack: ["AWS", "EKS", "Terraform", "IAM/IRSA", "VPC", "KMS"],
+  },
+  {
+    id: "delivery",
+    label: "Delivery flow",
+    title: "From commit to production without ceremony",
+    summary:
+      "CI/CD that people trust: fast feedback on pull requests, GitOps for anything that touches a cluster, and rollbacks that are one revert away.",
+    points: [
+      "GitHub Actions pipelines with reproducible build stages",
+      "Argo CD as the single source of deployed truth",
+      "Progressive delivery with canaries and automated verification",
+    ],
+    stack: ["GitHub Actions", "Argo CD", "Docker", "GitOps", "Canary"],
+  },
+  {
+    id: "reliability",
+    label: "Reliability",
+    title: "Detect, remediate, and prove it worked",
+    summary:
+      "Closing the loop between an alert and a fix — self-healing workflows that act, verify the result, escalate when unsure, and leave an audit trail behind.",
+    points: [
+      "Prometheus alerting tied to real user-facing symptoms",
+      "Automated remediation with post-action verification",
+      "Immutable audit logging for every action taken",
+    ],
+    stack: ["Prometheus", "Grafana", "Kyverno", "NetworkPolicy", "Chaos tests"],
+  },
+  {
+    id: "product",
+    label: "Product build",
+    title: "Full-stack work that reaches real users",
+    summary:
+      "Building the application itself: typed APIs, a Next.js front end, and the data and AI pieces that make the product worth deploying at all.",
+    points: [
+      "Next.js and TypeScript front ends with real accessibility budgets",
+      "FastAPI and Express services with typed contracts",
+      "Model inference and analytics wired into the product loop",
+    ],
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "PyTorch"],
+  },
+];
 
 export const aboutChapters: AboutChapter[] = [
   {

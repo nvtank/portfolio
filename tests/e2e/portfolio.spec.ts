@@ -35,7 +35,9 @@ test("the site is English-only with no language switcher", async ({ page }) => {
 
 test("anchor navigation and root tooltips work", async ({ page }, testInfo) => {
   await page.goto("/");
-  if (testInfo.project.name === "mobile") {
+  // The gooey link row is a desktop affordance; below 1100px the nav lives in the
+  // staggered menu panel, so it has to be opened first.
+  if (testInfo.project.name !== "desktop") {
     await page.getByRole("button", { name: "Open menu" }).click();
   }
   await page.getByRole("link", { name: "About", exact: true }).click();

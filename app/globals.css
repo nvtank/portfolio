@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/reactbits.css";
 
 *,
 *::before,
@@ -3875,5 +3876,534 @@ a {
     translate: none;
     scale: 1;
     opacity: 1;
+  }
+}
+
+/* ============================================================================
+   Sections built on the React Bits components
+   ========================================================================== */
+
+/* Manifesto — the quiet beat between the biography and the skills ride. */
+.manifesto-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 82% 8%,
+      rgba(242, 184, 75, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(180deg, #0a271d 0%, #061b14 100%);
+  color: var(--cream);
+  padding-block: calc(var(--section-space) * 0.9) var(--section-space);
+}
+
+/* The ragged cream edge is the about section spilling over the top. */
+.manifesto-canopy {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: clamp(70px, 9vw, 150px);
+  pointer-events: none;
+}
+
+.manifesto-canopy svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.manifesto-shell {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(2rem, 6vw, 5rem);
+}
+
+.manifesto-heading {
+  max-width: 720px;
+}
+
+.manifesto-quote {
+  max-width: 60rem;
+  margin-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.manifesto-quote .scroll-reveal-text {
+  color: var(--cream);
+}
+
+.principle-grid {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: clamp(1rem, 2vw, 1.6rem);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  list-style: none;
+}
+
+.principle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--forest-300), transparent 82%);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--forest-800), transparent 42%);
+  padding: 1.6rem 1.5rem 1.8rem;
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    background-color 260ms ease;
+}
+
+.principle-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--gold), transparent 55%);
+  background: color-mix(in srgb, var(--forest-800), transparent 20%);
+}
+
+.principle-index {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.principle-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.principle-card p {
+  margin: 0;
+  color: color-mix(in srgb, var(--forest-100), transparent 22%);
+  font-size: 0.95rem;
+}
+
+/* Focus — the option wheel and the panel it drives. */
+.focus-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      rgba(64, 145, 108, 0.24),
+      transparent 34%
+    ),
+    linear-gradient(180deg, #061b14 0%, #0a271d 60%, #12372a 100%);
+  color: var(--cream);
+  padding-block: var(--section-space);
+}
+
+.focus-glow {
+  position: absolute;
+  top: 18%;
+  left: 8%;
+  width: min(46vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 184, 75, 0.16),
+    transparent 66%
+  );
+  pointer-events: none;
+}
+
+.focus-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(280px, 0.85fr) minmax(340px, 1.15fr);
+  align-items: center;
+}
+
+.focus-wheel-shell {
+  position: relative;
+  height: clamp(320px, 46vh, 460px);
+  border: 1px solid color-mix(in srgb, var(--forest-300), transparent 86%);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--forest-950), transparent 30%);
+  overflow: hidden;
+}
+
+.focus-hint {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1rem;
+  left: 1.2rem;
+  z-index: 4;
+  margin: 0;
+  color: color-mix(in srgb, var(--forest-100), transparent 55%);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.focus-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.focus-detail-label {
+  margin: 0;
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.focus-detail h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.focus-detail-summary {
+  max-width: 44rem;
+  margin: 0;
+  color: color-mix(in srgb, var(--forest-100), transparent 24%);
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+}
+
+.focus-points {
+  display: grid;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.focus-points li {
+  display: grid;
+  grid-template-columns: 1.2rem 1fr;
+  align-items: start;
+  gap: 0.7rem;
+  color: color-mix(in srgb, var(--cream), transparent 12%);
+  font-size: 0.95rem;
+}
+
+.focus-points svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--forest-300);
+}
+
+.focus-stack-label {
+  margin: 0.8rem 0 0;
+  color: color-mix(in srgb, var(--forest-100), transparent 55%);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.focus-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.focus-stack span {
+  border: 1px solid color-mix(in srgb, var(--forest-300), transparent 72%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--forest-700), transparent 55%);
+  padding: 0.34rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+/* Identity — the badge on a rope, lit by a single pillar of light. */
+.identity-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #061b14 0%, #0a271d 55%, #12372a 100%);
+  color: var(--cream);
+  padding-block: var(--section-space);
+}
+
+.identity-pillar {
+  position: absolute;
+  top: 0;
+  right: -6%;
+  bottom: 0;
+  width: min(70vw, 900px);
+  pointer-events: none;
+}
+
+/* The shader fills an opaque rectangle; fading its own edges keeps the canvas
+   boundary from reading as a hard seam across the section. */
+.identity-pillar .light-pillar-container {
+  mask-image: radial-gradient(
+    ellipse 78% 84% at 62% 50%,
+    #000 38%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 84% at 62% 50%,
+    #000 38%,
+    transparent 100%
+  );
+}
+
+.identity-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(320px, 1fr) minmax(320px, 0.95fr);
+  align-items: center;
+}
+
+.identity-copy h2 {
+  margin: 0.3rem 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 5.6vw, 5.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.identity-copy .eyebrow {
+  color: var(--gold-light);
+}
+
+.identity-copy .section-intro {
+  color: color-mix(in srgb, var(--forest-100), transparent 26%);
+}
+
+.identity-facts {
+  display: grid;
+  margin: 2rem 0 1.8rem;
+  padding: 0;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  list-style: none;
+}
+
+.identity-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-left: 2px solid color-mix(in srgb, var(--gold), transparent 55%);
+  padding-left: 0.85rem;
+}
+
+.identity-facts small {
+  color: color-mix(in srgb, var(--forest-100), transparent 55%);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.identity-facts strong {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.identity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.identity-socials {
+  margin-top: 1.6rem;
+}
+
+.identity-stage {
+  position: relative;
+  min-height: min(84vh, 720px);
+}
+
+.identity-hint {
+  position: absolute;
+  right: 0;
+  bottom: 0.5rem;
+  left: 0;
+  margin: 0;
+  color: color-mix(in srgb, var(--forest-100), transparent 55%);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* No WebGL, small screen, or reduced motion — a flat badge with the same details. */
+.identity-card-static {
+  display: flex;
+  width: min(100%, 21rem);
+  margin-inline: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--gold), transparent 62%);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--forest-900), transparent 20%);
+  box-shadow: var(--shadow-card);
+  padding: 2.4rem 1.6rem 2.6rem;
+  text-align: center;
+}
+
+.identity-card-static .identity-card-portrait {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  overflow: hidden;
+  border: 3px solid color-mix(in srgb, var(--gold), transparent 35%);
+  border-radius: 50%;
+}
+
+.identity-card-static img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.identity-card-static strong {
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.identity-card-static small {
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.identity-card-static em {
+  color: color-mix(in srgb, var(--forest-100), transparent 45%);
+  font-size: 0.85rem;
+  font-style: normal;
+}
+
+/* Floated section titles inherit the static heading's colour per section. */
+.section-heading .scroll-float-text {
+  color: inherit;
+}
+
+.identity-title-split,
+.hero-line-one {
+  display: inline-block;
+}
+
+/* Nav — gooey links on desktop, staggered panel on smaller screens. */
+.nav-toggle {
+  display: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--cream), transparent 76%);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--forest-950), transparent 40%);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition:
+    transform 250ms ease,
+    opacity 200ms ease;
+}
+
+.nav-toggle.is-open span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (max-width: 1099px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-shell {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .focus-layout,
+  .identity-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .identity-pillar {
+    right: -20%;
+    width: min(100vw, 720px);
+  }
+}
+
+@media (max-width: 767px) {
+  .manifesto-quote {
+    margin-block: 2.5rem;
+  }
+
+  .focus-wheel-shell {
+    height: 300px;
+  }
+
+  .identity-stage {
+    min-height: auto;
+  }
+
+  .identity-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .identity-actions .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Both of these are decorative motion surfaces; the static markup carries the content. */
+  .identity-pillar,
+  .focus-glow {
+    display: none;
+  }
+
+  .principle-card:hover {
+    transform: none;
   }
 }
