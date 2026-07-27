@@ -21,6 +21,7 @@ export const navigation = [
   { href: "/#about", label: "About" },
   { href: "/#skills", label: "Skills" },
   { href: "/#focus", label: "Focus" },
+  { href: "/#pathways", label: "Paths" },
   { href: "/#projects", label: "Projects" },
   { href: "/#awards", label: "Awards" },
   { href: "/#contact", label: "Contact" },

@@ -56,7 +56,8 @@ export function StaggeredMenu({
   const closeTweenRef = useRef<Tween | null>(null);
   const readyRef = useRef(false);
 
-  const offscreen = position === "left" ? -100 : 100;
+  const closedClip =
+    position === "left" ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
 
   // Park the panel and its colour layers off-screen before the first paint.
   useLayoutEffect(() => {
@@ -74,14 +75,17 @@ export function StaggeredMenu({
         : [];
       preLayerElsRef.current = preLayers;
 
-      gsap.set([panel, ...preLayers], { xPercent: offscreen, opacity: 1 });
-      if (preContainer) gsap.set(preContainer, { xPercent: 0, opacity: 1 });
+      gsap.set([panel, ...preLayers], {
+        clipPath: closedClip,
+        opacity: 1,
+      });
+      if (preContainer) gsap.set(preContainer, { opacity: 1 });
       readyRef.current = true;
     });
     return () => {
       cancelled = true;
     };
-  }, [offscreen]);
+  }, [closedClip]);
 
   const playOpen = useCallback(() => {
     const gsap = gsapRef.current;
@@ -116,8 +120,12 @@ export function StaggeredMenu({
     layers.forEach((layer, i) => {
       tl.fromTo(
         layer,
-        { xPercent: offscreen },
-        { xPercent: 0, duration: 0.5, ease: "power4.out" },
+        { clipPath: closedClip },
+        {
+          clipPath: "inset(0 0% 0 0%)",
+          duration: 0.5,
+          ease: "power4.out",
+        },
         i * 0.07,
       );
     });
@@ -127,8 +135,12 @@ export function StaggeredMenu({
     const panelDuration = 0.65;
     tl.fromTo(
       panel,
-      { xPercent: offscreen },
-      { xPercent: 0, duration: panelDuration, ease: "power4.out" },
+      { clipPath: closedClip },
+      {
+        clipPath: "inset(0 0% 0 0%)",
+        duration: panelDuration,
+        ease: "power4.out",
+      },
       panelInsertTime,
     );
 
@@ -184,7 +196,7 @@ export function StaggeredMenu({
     }
 
     openTlRef.current = tl;
-  }, [offscreen]);
+  }, [closedClip]);
 
   const playClose = useCallback(() => {
     const gsap = gsapRef.current;
@@ -196,12 +208,12 @@ export function StaggeredMenu({
     closeTweenRef.current?.kill();
 
     closeTweenRef.current = gsap.to([...preLayerElsRef.current, panel], {
-      xPercent: offscreen,
+      clipPath: closedClip,
       duration: 0.32,
       ease: "power3.in",
       overwrite: "auto",
     });
-  }, [offscreen]);
+  }, [closedClip]);
 
   useEffect(() => {
     if (!readyRef.current && gsapRef.current === null) {
@@ -266,6 +278,13 @@ export function StaggeredMenu({
         aria-hidden={!open}
       >
         <div className="sm-panel-inner">
+          <div className="sm-panel-top">
+            <p>Explore the ecosystem</p>
+            <span>
+              <i aria-hidden="true" />
+              Available for new work
+            </span>
+          </div>
           <ul
             className="sm-panel-list"
             role="list"

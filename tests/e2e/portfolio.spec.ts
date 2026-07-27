@@ -33,6 +33,25 @@ test("the site is English-only with no language switcher", async ({ page }) => {
   await expect(page.getByText("Six engineered systems.")).toBeAttached();
 });
 
+test("flowing pathways and opt-in nature audio are interactive", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const sound = page.getByRole("button", { name: "Turn nature sounds on" });
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await sound.click();
+  await expect(
+    page.getByRole("button", { name: "Turn nature sounds off" }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/#pathways");
+  const pathways = page.locator("#pathways");
+  await expect(pathways.locator(".flowing-menu__item")).toHaveCount(4);
+  await expect(
+    pathways.getByRole("link", { name: /Platform Engineering/ }),
+  ).toHaveAttribute("href", "#focus");
+});
+
 test("anchor navigation and root tooltips work", async ({ page }, testInfo) => {
   await page.goto("/");
   // The gooey link row is a desktop affordance; below 1100px the nav lives in the

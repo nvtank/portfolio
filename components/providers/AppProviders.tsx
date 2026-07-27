@@ -10,6 +10,7 @@ import { EcosystemSeeds } from "@/components/ui/EcosystemSeeds";
 import { SparrowCompanion } from "@/components/ui/SparrowCompanion";
 import { EcosystemProvider } from "./EcosystemProvider";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
+import { SoundProvider } from "./SoundProvider";
 
 function AppChrome({ children }: { children: ReactNode }) {
   return (
@@ -33,7 +34,9 @@ function AppChrome({ children }: { children: ReactNode }) {
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <EcosystemProvider>
-      <AppChrome>{children}</AppChrome>
+      <SoundProvider>
+        <AppChrome>{children}</AppChrome>
+      </SoundProvider>
     </EcosystemProvider>
   );
 }

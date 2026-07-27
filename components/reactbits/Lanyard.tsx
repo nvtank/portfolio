@@ -60,6 +60,7 @@ type LanyardProps = {
   bandImage?: string | null;
   imageFit?: "cover" | "contain";
   lanyardWidth?: number;
+  cardScale?: number;
 };
 
 /**
@@ -77,6 +78,7 @@ export default function Lanyard({
   bandImage = null,
   imageFit = "cover",
   lanyardWidth = 1,
+  cardScale = 2.25,
 }: LanyardProps) {
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== "undefined" && window.innerWidth < 768,
@@ -107,6 +109,7 @@ export default function Lanyard({
             bandImage={bandImage}
             imageFit={imageFit}
             lanyardWidth={lanyardWidth}
+            cardScale={cardScale}
           />
         </Physics>
         <Environment blur={0.75}>
@@ -153,6 +156,7 @@ type BandProps = {
   bandImage?: string | null;
   imageFit?: "cover" | "contain";
   lanyardWidth?: number;
+  cardScale?: number;
 };
 
 type CardGLTF = {
@@ -171,6 +175,7 @@ function Band({
   bandImage = null,
   imageFit = "cover",
   lanyardWidth = 1,
+  cardScale = 2.25,
 }: BandProps) {
   const band = useRef<THREE.Mesh>(null);
   // The joints below need non-nullable ref types; the bodies are always mounted with
@@ -259,13 +264,14 @@ function Band({
   );
   const [dragged, drag] = useState<THREE.Vector3 | false>(false);
   const [hovered, hover] = useState(false);
+  const cardScaleRatio = cardScale / 2.25;
 
   useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], 1]);
   useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 1]);
   useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], 1]);
   useSphericalJoint(j3, card, [
     [0, 0, 0],
-    [0, 1.5, 0],
+    [0, 1.5 * cardScaleRatio, 0],
   ]);
 
   useEffect(() => {
@@ -351,10 +357,12 @@ function Band({
           {...segmentProps}
           type={dragged ? "kinematicPosition" : "dynamic"}
         >
-          <CuboidCollider args={[0.8, 1.125, 0.01]} />
+          <CuboidCollider
+            args={[0.8 * cardScaleRatio, 1.125 * cardScaleRatio, 0.01]}
+          />
           <group
-            scale={2.25}
-            position={[0, -1.2, -0.05]}
+            scale={cardScale}
+            position={[0, -1.2 * cardScaleRatio, -0.05]}
             onPointerOver={() => hover(true)}
             onPointerOut={() => hover(false)}
             onPointerUp={(e) => {

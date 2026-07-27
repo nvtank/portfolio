@@ -112,20 +112,32 @@ export function IdentitySection() {
               textAlign="left"
             />
           </h2>
-          <p className="section-intro">{content.intro}</p>
+          <SplitText
+            tag="p"
+            text={content.intro}
+            className="section-intro section-intro-split"
+            splitType="words"
+            delay={11}
+            duration={0.62}
+            from={{ opacity: 0, y: 16 }}
+            to={{ opacity: 1, y: 0 }}
+            threshold={0.1}
+            rootMargin="-40px"
+            textAlign="left"
+          />
 
           <ul className="identity-facts">
             <li>
-              <small>Name</small>
-              <strong>{content.cardName}</strong>
+              <small>{content.directionLabel}</small>
+              <strong>{content.directionValue}</strong>
             </li>
             <li>
-              <small>Role</small>
-              <strong>{content.cardRole}</strong>
+              <small>{content.exploringLabel}</small>
+              <strong>{content.exploringValue}</strong>
             </li>
             <li>
-              <small>Based in</small>
-              <strong>{profile.location}</strong>
+              <small>{content.interestsLabel}</small>
+              <strong>{content.interestsValue}</strong>
             </li>
           </ul>
 
@@ -160,6 +172,7 @@ export function IdentitySection() {
                 bandImage={band}
                 imageFit="cover"
                 lanyardWidth={1.1}
+                cardScale={3.5}
               />
               <p className="identity-hint" aria-hidden="true">
                 {content.hint}

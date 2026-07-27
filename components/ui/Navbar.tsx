@@ -6,6 +6,7 @@ import { copy } from "@/content/i18n";
 import { navigation, profile } from "@/content/site";
 import { GooeyNav } from "@/components/reactbits/GooeyNav";
 import { StaggeredMenu } from "@/components/reactbits/StaggeredMenu";
+import { SoundToggle } from "./SoundToggle";
 import { LeafIcon } from "./Icons";
 
 /** Below this the bar always shows — hiding it over the hero would just look broken. */
@@ -158,17 +159,25 @@ export function Navbar() {
             />
           </div>
 
-          <button
-            type="button"
-            className={`nav-toggle${open ? " is-open" : ""}`}
-            aria-expanded={open}
-            aria-controls="staggered-menu-panel"
-            aria-label={open ? content.close : content.open}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-          </button>
+          <div className="nav-tools">
+            <SoundToggle />
+            <button
+              type="button"
+              className={`nav-toggle${open ? " is-open" : ""}`}
+              aria-expanded={open}
+              aria-controls="staggered-menu-panel"
+              aria-label={open ? content.close : content.open}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <span className="nav-toggle-label" aria-hidden="true">
+                {open ? "Close" : "Menu"}
+              </span>
+              <span className="nav-toggle-icon" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+            </button>
+          </div>
         </nav>
       </header>
 

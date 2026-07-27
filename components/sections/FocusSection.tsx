@@ -5,7 +5,7 @@ import { copy } from "@/content/i18n";
 import { focusTracks } from "@/content/site";
 import { GradualBlur } from "@/components/reactbits/GradualBlur";
 import { OptionWheel } from "@/components/reactbits/OptionWheel";
-import { ScrollFloat } from "@/components/reactbits/ScrollFloat";
+import { SplitText } from "@/components/reactbits/SplitText";
 import { LeafIcon } from "@/components/ui/Icons";
 
 /**
@@ -32,15 +32,30 @@ export function FocusSection() {
           <p className="eyebrow">
             <span aria-hidden="true">✦</span> {content.eyebrow}
           </p>
-          <ScrollFloat
+          <SplitText
             id="focus-title"
-            containerClassName="focus-title"
-            scrollStart="center bottom+=30%"
-            scrollEnd="bottom bottom-=30%"
-          >
-            {content.title}
-          </ScrollFloat>
-          <p className="section-intro">{content.intro}</p>
+            tag="h2"
+            text={content.title}
+            className="focus-title"
+            splitType="chars"
+            delay={26}
+            duration={0.86}
+            from={{ opacity: 0, y: 42, rotate: 3 }}
+            to={{ opacity: 1, y: 0, rotate: 0 }}
+            threshold={0.12}
+            textAlign="left"
+          />
+          <SplitText
+            tag="p"
+            text={content.intro}
+            className="section-intro section-intro-split"
+            splitType="words"
+            delay={11}
+            duration={0.62}
+            from={{ opacity: 0, y: 16 }}
+            to={{ opacity: 1, y: 0 }}
+            textAlign="left"
+          />
         </header>
 
         <div className="focus-layout">

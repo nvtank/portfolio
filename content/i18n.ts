@@ -9,6 +9,10 @@ export const copy = {
     status: "Available",
     statusFull: "Open to new projects",
     progress: "Reading progress",
+    soundOn: "Turn nature sounds on",
+    soundOff: "Turn nature sounds off",
+    soundPlaying: "Nature on",
+    soundMuted: "Nature off",
   },
   hero: {
     lineOne: "From code to",
@@ -65,17 +69,29 @@ export const copy = {
     stackLabel: "Working stack",
     trackLabel: "Track",
   },
-  identity: {
-    eyebrow: "Say hello",
-    title: "Grab the badge.",
+  pathways: {
+    eyebrow: "Choose a path",
+    title: "Where should we go next?",
     intro:
-      "A physical-feeling introduction: drag the card, swing it, flip it over. Same details you would find on a business card, minus the paper.",
-    hint: "Drag the card to swing it",
+      "Hover, focus, or tap through the work I care about most — from the platform underneath to the product people actually use.",
+  },
+  identity: {
+    eyebrow: "Beyond the résumé",
+    title: "What I’m growing toward.",
+    intro:
+      "I’m growing toward platform engineering and SRE — building the depth to create systems that are resilient, observable, and easier for people to operate.",
+    directionLabel: "Direction",
+    directionValue: "Platform Engineering · SRE",
+    exploringLabel: "Exploring",
+    exploringValue: "AIOps · Distributed systems",
+    interestsLabel: "I enjoy",
+    interestsValue: "Side projects · Technical storytelling",
+    hint: "Grab · swing · flip",
     fallback:
       "Interactive badge unavailable on this device — the details below say the same thing.",
     cardName: "Nguyen Van Tuan Anh",
     cardRole: "Cloud / DevOps · Full-stack",
-    cardTagline: "Cloud-native platforms, built to stay up.",
+    cardTagline: "Building dependable systems — and growing with every release.",
   },
   projects: {
     eyebrow: "Selected work",

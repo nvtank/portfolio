@@ -1,3 +1,5 @@
+@import "./flowing-menu.css";
+
 /* ============================================================================
    React Bits components, retuned for the forest palette.
    Class names match the upstream markup so the component logic stays untouched.
@@ -11,6 +13,11 @@
 .split-parent .split-char,
 .split-parent .split-word {
   will-change: transform, opacity;
+}
+
+.section-intro-split,
+.contact-intro-split {
+  display: block !important;
 }
 
 /* ── ScrollFloat ──────────────────────────────────────────────────────────── */
@@ -356,8 +363,11 @@
   position: fixed;
   z-index: 990;
   inset: 0;
+  width: 100vw;
+  max-width: 100%;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .sm-scrim {
@@ -382,7 +392,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(100%, 26rem);
+  width: min(92vw, 30rem);
   pointer-events: none;
   z-index: 5;
 }
@@ -405,12 +415,15 @@
   right: 0;
   z-index: 10;
   display: flex;
-  width: min(100%, 26rem);
+  width: min(92vw, 30rem);
   height: 100%;
   flex-direction: column;
-  padding: 6.5rem 2rem 2.5rem;
+  border-left: 1px solid color-mix(in srgb, var(--cream), transparent 78%);
+  border-radius: 2rem 0 0 2rem;
+  padding: 7rem clamp(1.5rem, 4vw, 2.5rem) 2.5rem;
   overflow-y: auto;
   background: var(--forest-950);
+  box-shadow: -30px 0 80px color-mix(in srgb, var(--forest-950), transparent 28%);
   color: var(--cream);
   pointer-events: auto;
   opacity: 0;
@@ -430,6 +443,44 @@
   flex: 1;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+.sm-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--cream), transparent 84%);
+  padding-bottom: 1rem;
+}
+
+.sm-panel-top p,
+.sm-panel-top span {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sm-panel-top p {
+  color: var(--sm-accent, var(--gold));
+}
+
+.sm-panel-top span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--forest-100);
+}
+
+.sm-panel-top i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--forest-300);
+  box-shadow: 0 0 12px var(--forest-300);
 }
 
 .sm-panel-list {
@@ -543,6 +594,33 @@
   opacity: 1;
 }
 
+@media (max-width: 600px) {
+  .sm-prelayers,
+  .staggered-menu-panel {
+    width: 100%;
+  }
+
+  .staggered-menu-panel {
+    border-left: 0;
+    border-radius: 0;
+    padding: 6.3rem 1.25rem 1.5rem;
+  }
+
+  .sm-panel-top span {
+    font-size: 0;
+  }
+
+  .sm-panel-top span i {
+    width: 0.55rem;
+    height: 0.55rem;
+  }
+
+  .sm-panel-item {
+    font-size: clamp(1.85rem, 9.5vw, 2.55rem);
+    line-height: 1.08;
+  }
+}
+
 /* ── LightPillar ──────────────────────────────────────────────────────────── */
 .light-pillar-container {
   position: absolute;
@@ -559,8 +637,8 @@
   display: flex;
   /* Kept portrait-ish: on a wide, short canvas the strap leaves the frame sideways
      instead of hanging from the top. */
-  width: min(100%, 30rem);
-  height: min(84vh, 720px);
+  width: min(100%, 36rem);
+  height: min(88vh, 780px);
   margin-inline: auto;
   align-items: center;
   justify-content: center;

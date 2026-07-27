@@ -14,6 +14,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 type TweenVars = Record<string, unknown>;
 
 type SplitTextProps = {
+  id?: string;
   text: string;
   className?: string;
   /** Stagger between characters, in milliseconds. */
@@ -40,6 +41,7 @@ type SplitHost = HTMLElement & {
  * entirely under `prefers-reduced-motion`, where the text simply renders as-is.
  */
 export function SplitText({
+  id,
   text,
   className = "",
   delay = 50,
@@ -207,6 +209,7 @@ export function SplitText({
   return createElement(
     Tag,
     {
+      id,
       ref,
       style: {
         textAlign,

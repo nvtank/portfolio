@@ -12,6 +12,7 @@ import {
   ShieldIcon,
 } from "@/components/ui/Icons";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { SplitText } from "@/components/reactbits/SplitText";
 
 const content = copy.contact;
 
@@ -134,8 +135,30 @@ export function ContactSection() {
           <p className="eyebrow">
             <span aria-hidden="true">✦</span> {content.eyebrow}
           </p>
-          <h2 id="contact-title">{content.title}</h2>
-          <p>{content.intro}</p>
+          <SplitText
+            id="contact-title"
+            tag="h2"
+            text={content.title}
+            splitType="chars"
+            delay={20}
+            duration={0.82}
+            from={{ opacity: 0, y: 38, rotate: 2 }}
+            to={{ opacity: 1, y: 0, rotate: 0 }}
+            threshold={0.12}
+            textAlign="left"
+          />
+          <SplitText
+            tag="p"
+            text={content.intro}
+            className="contact-intro-split"
+            splitType="words"
+            delay={11}
+            duration={0.62}
+            from={{ opacity: 0, y: 16 }}
+            to={{ opacity: 1, y: 0 }}
+            threshold={0.1}
+            textAlign="left"
+          />
           <SocialLinks
             className="social-seeds"
             ariaLabel={content.channelsAria}

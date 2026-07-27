@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { copy } from "@/content/i18n";
 import { principles } from "@/content/site";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { ScrollFloat } from "@/components/reactbits/ScrollFloat";
+import { SplitText } from "@/components/reactbits/SplitText";
 import { ScrollReveal } from "@/components/reactbits/ScrollReveal";
 import { GradualBlur } from "@/components/reactbits/GradualBlur";
 
@@ -65,15 +65,30 @@ export function ManifestoSection() {
           <p className="eyebrow">
             <span aria-hidden="true">✦</span> {content.eyebrow}
           </p>
-          <ScrollFloat
+          <SplitText
             id="manifesto-title"
-            containerClassName="manifesto-title"
-            scrollStart="center bottom+=32%"
-            scrollEnd="bottom bottom-=28%"
-          >
-            {content.title}
-          </ScrollFloat>
-          <p className="section-intro">{content.intro}</p>
+            tag="h2"
+            text={content.title}
+            className="manifesto-title"
+            splitType="chars"
+            delay={24}
+            duration={0.85}
+            from={{ opacity: 0, y: 42, rotate: 3 }}
+            to={{ opacity: 1, y: 0, rotate: 0 }}
+            threshold={0.12}
+            textAlign="left"
+          />
+          <SplitText
+            tag="p"
+            text={content.intro}
+            className="section-intro section-intro-split"
+            splitType="words"
+            delay={12}
+            duration={0.62}
+            from={{ opacity: 0, y: 16 }}
+            to={{ opacity: 1, y: 0 }}
+            textAlign="left"
+          />
         </header>
 
         <ScrollReveal

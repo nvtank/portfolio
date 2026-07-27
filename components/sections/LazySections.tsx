@@ -22,6 +22,11 @@ const FocusSection = dynamic(
   () => import("./FocusSection").then((module) => module.FocusSection),
   { loading: SectionFallback },
 );
+const FlowingMenuSection = dynamic(
+  () =>
+    import("./FlowingMenuSection").then((module) => module.FlowingMenuSection),
+  { loading: SectionFallback },
+);
 const ProjectsSection = dynamic(
   () => import("./ProjectsSection").then((module) => module.ProjectsSection),
   { loading: SectionFallback },
@@ -46,6 +51,7 @@ export function LazySections() {
       <ManifestoSection />
       <SkillsSection />
       <FocusSection />
+      <FlowingMenuSection />
       <ProjectsSection />
       <IdentitySection />
       <AwardsSection />
