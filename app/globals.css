@@ -11,6 +11,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  overflow-x: clip;
   background: var(--forest-950);
 }
 
@@ -20,7 +21,7 @@ section[id] {
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--cream);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -517,6 +518,7 @@ a {
 
 .nav-tools {
   display: inline-flex;
+  min-width: 0;
   align-items: center;
   justify-self: end;
   gap: 0.5rem;
@@ -4345,7 +4347,7 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .nav-toggle-icon i {
@@ -4360,11 +4362,16 @@ a {
 }
 
 .nav-toggle.is-open .nav-toggle-icon i:first-child {
-  transform: translateY(3.5px) rotate(45deg);
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle.is-open .nav-toggle-icon i:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
 }
 
 .nav-toggle.is-open .nav-toggle-icon i:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 @media (max-width: 1199px) {
@@ -4383,17 +4390,32 @@ a {
 
 @media (max-width: 767px) {
   .site-header {
+    right: 0;
+    width: 100vw;
+    max-width: 100%;
     padding: 0.65rem;
+    overflow: clip;
   }
 
   .nav-shell {
+    width: 100%;
+    max-width: 100%;
     min-height: 3.25rem;
-    border-radius: 1.2rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
+    border-radius: 1.1rem;
     padding: 0.38rem;
+    overflow: hidden;
   }
 
   .brand {
+    min-width: 0;
     gap: 0.5rem;
+  }
+
+  .brand-meta {
+    min-width: 0;
+    overflow: hidden;
   }
 
   .brand-mark {
@@ -4404,6 +4426,17 @@ a {
   .sound-toggle,
   .nav-toggle {
     min-height: 2.5rem;
+  }
+
+  .nav-tools {
+    max-width: 100%;
+    gap: 0.35rem;
+  }
+
+  .skills-section,
+  .skills-viewport {
+    overflow-x: clip;
+    contain: paint;
   }
 }
 

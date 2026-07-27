@@ -72,6 +72,24 @@ test("anchor navigation and root tooltips work", async ({ page }, testInfo) => {
   ).toHaveClass(/is-visible/);
 });
 
+test("mobile navigation stays inside the viewport", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === "desktop", "Desktop uses the full nav row.");
+  await page.goto("/");
+
+  const headerBox = await page.locator(".site-header").boundingBox();
+  const navBox = await page.locator(".nav-shell").boundingBox();
+  const viewport = page.viewportSize();
+
+  expect(headerBox?.x).toBeGreaterThanOrEqual(0);
+  expect(navBox?.x).toBeGreaterThanOrEqual(0);
+  expect((navBox?.x ?? 0) + (navBox?.width ?? 0)).toBeLessThanOrEqual(
+    viewport?.width ?? 0,
+  );
+  await expect(page.locator(".nav-toggle-icon i")).toHaveCount(3);
+});
+
 test("project cards support pointer and keyboard", async ({ page }) => {
   await page.goto("/#projects");
   // The lead project is a case-study showcase — its details and repo link are always visible, no toggle.

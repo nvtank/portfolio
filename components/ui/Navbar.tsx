@@ -175,6 +175,7 @@ export function Navbar() {
               <span className="nav-toggle-icon" aria-hidden="true">
                 <i />
                 <i />
+                <i />
               </span>
             </button>
           </div>
