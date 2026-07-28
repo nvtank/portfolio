@@ -31,12 +31,21 @@ export function DesignSystemContent() {
   return (
     <main id="main-content" className="design-system-page">
       <header className="design-system-hero section-shell">
-        <p className="eyebrow">
+        <p className="eyebrow" data-reveal>
           <span aria-hidden="true">✦</span> {content.eyebrow}
         </p>
-        <h1>{content.title}</h1>
-        <p>{content.intro}</p>
-        <Link className="button button--forest" href="/">
+        <h1 data-reveal data-reveal-order="1">
+          {content.title}
+        </h1>
+        <p data-reveal data-reveal-order="2">
+          {content.intro}
+        </p>
+        <Link
+          className="button button--forest"
+          href="/"
+          data-reveal
+          data-reveal-order="3"
+        >
           {content.back} <ArrowUpRightIcon />
         </Link>
       </header>
@@ -45,19 +54,28 @@ export function DesignSystemContent() {
         className="ds-section section-shell"
         aria-labelledby="palette-title"
       >
-        <div className="ds-title">
+        <div className="ds-title" data-reveal>
           <span>01</span>
           <h2 id="palette-title">Color ecology</h2>
         </div>
         <div className="swatch-grid">
-          {swatches.map((swatch) => (
-            <article key={swatch.name} className={`swatch ${swatch.className}`}>
+          {swatches.map((swatch, index) => (
+            <article
+              key={swatch.name}
+              className={`swatch ${swatch.className}`}
+              data-reveal="scale"
+              data-reveal-order={index % 6}
+            >
               <span>{swatch.name}</span>
               <code>{swatch.value}</code>
             </article>
           ))}
         </div>
-        <div className="contrast-grid" aria-label={content.contrast}>
+        <div
+          className="contrast-grid"
+          aria-label={content.contrast}
+          data-reveal
+        >
           <p className="contrast-dark">
             Forest 950 / Cream <strong>AAA</strong>
           </p>
@@ -74,20 +92,20 @@ export function DesignSystemContent() {
         className="ds-section section-shell"
         aria-labelledby="type-title"
       >
-        <div className="ds-title">
+        <div className="ds-title" data-reveal>
           <span>02</span>
           <h2 id="type-title">Type canopy</h2>
         </div>
         <div className="type-specimens">
-          <article>
+          <article data-reveal data-reveal-order="1">
             <code>Fraunces / Display</code>
             <p className="type-display">{content.display}</p>
           </article>
-          <article>
+          <article data-reveal data-reveal-order="2">
             <code>Inter / Sans</code>
             <p className="type-sans">{content.sans}</p>
           </article>
-          <article>
+          <article data-reveal data-reveal-order="3">
             <code>JetBrains Mono / Data</code>
             <p className="type-mono">status: growing · latency: 24ms</p>
           </article>
@@ -98,11 +116,11 @@ export function DesignSystemContent() {
         className="ds-section section-shell"
         aria-labelledby="component-title"
       >
-        <div className="ds-title">
+        <div className="ds-title" data-reveal>
           <span>03</span>
           <h2 id="component-title">Interactive seeds</h2>
         </div>
-        <div className="component-stage">
+        <div className="component-stage" data-reveal="scale">
           <button className="button button--sunrise" type="button">
             {content.primary} <ArrowUpRightIcon />
           </button>

@@ -1,9 +1,5 @@
-"use client";
-
-import { useLayoutEffect, useRef } from "react";
 import { copy } from "@/content/i18n";
 import { principles } from "@/content/site";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { SplitText } from "@/components/reactbits/SplitText";
 import { ScrollReveal } from "@/components/reactbits/ScrollReveal";
 import { GradualBlur } from "@/components/reactbits/GradualBlur";
@@ -13,47 +9,17 @@ import { GradualBlur } from "@/components/reactbits/GradualBlur";
  * read one word at a time as the section scrolls past.
  */
 export function ManifestoSection() {
-  const sectionRef = useRef<HTMLElement>(null);
   const content = copy.manifesto;
-  const reducedMotion = useReducedMotion();
-
-  useLayoutEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-
-    void import("@/lib/animation").then(({ registerGsap }) => {
-      if (cancelled || !sectionRef.current) return;
-      const { gsap } = registerGsap();
-      const scope = gsap.context(() => {
-        gsap.from(".principle-card", {
-          y: 48,
-          opacity: 0,
-          stagger: 0.08,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".principle-grid", start: "top 84%" },
-        });
-      }, sectionRef);
-      dispose = () => scope.revert();
-    });
-
-    return () => {
-      cancelled = true;
-      dispose?.();
-    };
-  }, [reducedMotion]);
 
   return (
     <section
       id="manifesto"
       className="manifesto-section"
-      ref={sectionRef}
       aria-labelledby="manifesto-title"
     >
       <div className="section-shell manifesto-shell">
         <header className="section-heading section-heading--light manifesto-heading">
-          <p className="eyebrow">
+          <p className="eyebrow" data-reveal>
             <span aria-hidden="true">✦</span> {content.eyebrow}
           </p>
           <SplitText
@@ -92,8 +58,13 @@ export function ManifestoSection() {
         </ScrollReveal>
 
         <ol className="principle-grid">
-          {principles.map((principle) => (
-            <li className="principle-card" key={principle.id}>
+          {principles.map((principle, index) => (
+            <li
+              className="principle-card"
+              key={principle.id}
+              data-reveal
+              data-reveal-order={index}
+            >
               <span className="principle-index">{principle.index}</span>
               <h3>{principle.title}</h3>
               <p>{principle.body}</p>

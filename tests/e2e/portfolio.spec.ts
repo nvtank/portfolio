@@ -59,6 +59,26 @@ test("organic transitions connect every home section", async ({ page }) => {
   await expect(page.locator(".section-transition--sunrise")).toHaveCount(1);
 });
 
+test("content components share the viewport entrance system", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/reveal-ready/);
+
+  const focusWheel = page.locator(".focus-wheel-shell");
+  await focusWheel.scrollIntoViewIfNeeded();
+  await expect(focusWheel).toHaveAttribute("data-revealed", "true");
+  await expect(page.locator(".focus-detail")).toHaveAttribute(
+    "data-revealed",
+    "true",
+  );
+
+  const featuredProject = page.locator(".project-feature");
+  await featuredProject.scrollIntoViewIfNeeded();
+  await expect(featuredProject).toHaveAttribute("data-revealed", "true");
+  await expect(page.locator("[data-reveal]").first()).toBeAttached();
+});
+
 test("anchor navigation and root tooltips work", async ({ page }, testInfo) => {
   await page.goto("/");
   // The gooey link row is a desktop affordance; below 1100px the nav lives in the
@@ -82,7 +102,10 @@ test("anchor navigation and root tooltips work", async ({ page }, testInfo) => {
 test("mobile navigation stays inside the viewport", async ({
   page,
 }, testInfo) => {
-  test.skip(testInfo.project.name === "desktop", "Desktop uses the full nav row.");
+  test.skip(
+    testInfo.project.name === "desktop",
+    "Desktop uses the full nav row.",
+  );
   await page.goto("/");
 
   const headerBox = await page.locator(".site-header").boundingBox();
@@ -114,9 +137,20 @@ test("project cards support pointer and keyboard", async ({ page }) => {
   const secondCard = page.getByRole("button", {
     name: /Cloud-Native Self-Healing Platform/,
   });
+  const detailsId = await secondCard.getAttribute("aria-controls");
+  expect(detailsId).toBeTruthy();
+  await expect(page.locator(`#${detailsId}`)).toBeHidden();
+
   await secondCard.focus();
   await page.keyboard.press("Enter");
   await expect(secondCard).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(`#${detailsId}`)).toBeVisible();
+  await expect(
+    page.locator(`#${detailsId}`).getByRole("link", { name: "View source" }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/nvtank/Cloud-Native-Self-Heal-System",
+  );
 });
 
 test("portrait, contact channels and ecosystem interactions are present", async ({

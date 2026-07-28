@@ -93,7 +93,7 @@ export function IdentitySection() {
 
       <div className="section-shell identity-layout">
         <div className="identity-copy">
-          <p className="eyebrow">
+          <p className="eyebrow" data-reveal>
             <span aria-hidden="true">✦</span> {content.eyebrow}
           </p>
           <h2 id="identity-title">
@@ -127,21 +127,21 @@ export function IdentitySection() {
           />
 
           <ul className="identity-facts">
-            <li>
+            <li data-reveal data-reveal-order="1">
               <small>{content.directionLabel}</small>
               <strong>{content.directionValue}</strong>
             </li>
-            <li>
+            <li data-reveal data-reveal-order="2">
               <small>{content.exploringLabel}</small>
               <strong>{content.exploringValue}</strong>
             </li>
-            <li>
+            <li data-reveal data-reveal-order="3">
               <small>{content.interestsLabel}</small>
               <strong>{content.interestsValue}</strong>
             </li>
           </ul>
 
-          <div className="identity-actions">
+          <div className="identity-actions" data-reveal data-reveal-order="4">
             <a
               className="button button--sunrise"
               href={`mailto:${profile.email}`}
@@ -161,7 +161,7 @@ export function IdentitySection() {
           <SocialLinks className="identity-socials" ariaLabel="Social links" />
         </div>
 
-        <div className="identity-stage">
+        <div className="identity-stage" data-reveal="right">
           {supportsBadge && faces ? (
             <>
               <Lanyard

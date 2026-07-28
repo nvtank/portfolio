@@ -309,7 +309,12 @@ export function SkillsSection() {
             />
           </svg>
           {skillStations.map((station, index) => (
-            <article className="skill-station" key={station.id}>
+            <article
+              className="skill-station"
+              key={station.id}
+              data-reveal="scale"
+              data-reveal-order={index % 6}
+            >
               <div className="station-number">
                 {String(index + 1).padStart(2, "0")}
               </div>

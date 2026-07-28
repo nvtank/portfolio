@@ -1670,18 +1670,135 @@ a {
   place-items: center;
   background:
     radial-gradient(
-      circle at 75% 23%,
-      rgba(242, 184, 75, 0.24),
-      transparent 24%
+      circle at 76% 19%,
+      rgba(242, 184, 75, 0.2),
+      transparent 26%
     ),
-    linear-gradient(145deg, #061b14, #12372a);
+    radial-gradient(
+      ellipse at 78% 82%,
+      rgba(58, 156, 116, 0.18),
+      transparent 38%
+    ),
+    linear-gradient(145deg, #031811, #0a2b20 66%, #12372a);
 }
 
 .static-garden svg {
   position: absolute;
-  right: -4%;
-  width: min(72vw, 920px);
+  top: 50%;
+  right: -2%;
+  width: min(72vw, 980px);
   height: auto;
+  transform: translateY(-48%);
+  overflow: visible;
+}
+
+.static-tree {
+  filter: drop-shadow(0 20px 24px rgba(2, 13, 10, 0.36));
+}
+
+.static-tree-trunk,
+.static-tree-branches path,
+.static-tree-roots path {
+  vector-effect: non-scaling-stroke;
+}
+
+.static-tree-roots {
+  stroke-width: 9;
+}
+
+.static-canopy-lobe {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: static-canopy-wind 5.8s cubic-bezier(0.37, 0, 0.24, 1) infinite;
+  will-change: transform;
+}
+
+.static-canopy-lobe polygon {
+  stroke: rgba(149, 213, 178, 0.035);
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.static-orbit-echo path {
+  stroke: rgba(149, 213, 178, 0.16);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 9;
+  vector-effect: non-scaling-stroke;
+}
+
+.static-terrain-network,
+.static-canopy-network {
+  fill: none;
+  stroke: rgba(255, 217, 128, 0.42);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.static-terrain-network path,
+.static-canopy-network path {
+  vector-effect: non-scaling-stroke;
+}
+
+.static-terrain-network circle,
+.static-canopy-network circle {
+  fill: #ffd980;
+  stroke: none;
+  filter: drop-shadow(0 0 5px #f2b84b);
+}
+
+.static-garden-sun {
+  animation: static-sun-breathe 7s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.static-motes circle {
+  animation: static-mote 4.8s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.static-motes circle:nth-child(3n) {
+  animation-delay: -1.7s;
+}
+
+.static-motes circle:nth-child(3n + 2) {
+  animation-delay: -3.2s;
+}
+
+@keyframes static-canopy-wind {
+  0%,
+  38%,
+  100% {
+    transform: rotate(-0.35deg) translateX(0);
+  }
+  48% {
+    transform: rotate(0.75deg) translateX(0.7px);
+  }
+  55% {
+    transform: rotate(-0.9deg) translateX(-0.7px);
+  }
+  63% {
+    transform: rotate(0.45deg) translateX(0.4px);
+  }
+  76% {
+    transform: rotate(0.1deg) translateX(0);
+  }
+}
+
+@keyframes static-sun-breathe {
+  to {
+    opacity: 0.76;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes static-mote {
+  to {
+    opacity: 0.35;
+    transform: translateY(-5px) scale(0.72);
+  }
 }
 
 .static-garden-note {
@@ -3590,6 +3707,29 @@ a {
     display: none;
   }
 
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-copy {
+    width: min(42rem, 100%);
+  }
+
+  .hero-stats {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    justify-self: stretch;
+  }
+
+  .hero-stats ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    border-top: 1px solid color-mix(in srgb, var(--cream), transparent 84%);
+    border-left: 0;
+    padding: 1.15rem 0 0;
+  }
+
   /* No room for the branch beside the hero copy — and with no perch, no bird.
      SparrowCompanion measures .peach-perch and stays hidden when it collapses. */
   .peach-branch,
@@ -3612,7 +3752,8 @@ a {
   }
 
   .hero-section {
-    min-height: 900px;
+    min-height: 0;
+    align-items: start;
   }
 
   .hero-vignette {
@@ -3627,8 +3768,9 @@ a {
   }
 
   .hero-grid {
-    align-self: end;
-    padding: 7.5rem var(--page-pad) 6.5rem;
+    align-self: stretch;
+    gap: 1.8rem;
+    padding: clamp(24rem, 108vw, 27rem) var(--page-pad) 5.5rem;
   }
 
   .hero-copy {
@@ -3636,8 +3778,8 @@ a {
   }
 
   .hero-copy h1 {
-    font-size: clamp(3.05rem, 14.5vw, 4.7rem);
-    line-height: 0.94;
+    font-size: clamp(3rem, 14.4vw, 4.15rem);
+    line-height: 0.92;
   }
 
   .hero-identity img {
@@ -3681,6 +3823,33 @@ a {
     width: 100%;
   }
 
+  .hero-stats {
+    margin-top: 0.1rem;
+  }
+
+  .hero-stats ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.05rem 0.75rem;
+  }
+
+  .hero-stats li {
+    gap: 0.62rem;
+  }
+
+  .hero-stat-icon {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+
+  .hero-stat-body strong {
+    font-size: 1rem;
+  }
+
+  .hero-stat-body small {
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+  }
+
   .scroll-cue {
     left: var(--page-pad);
     align-items: flex-start;
@@ -3688,16 +3857,14 @@ a {
   }
 
   .static-garden svg {
-    top: 6%;
-    right: -22%;
-    width: 130vw;
+    top: 3.75rem;
+    right: -15%;
+    width: 148vw;
+    transform: none;
   }
 
   .static-garden-note {
-    top: auto;
-    right: var(--page-pad);
-    bottom: 1.1rem;
-    left: auto;
+    display: none;
   }
 
   .loading-overlay {
@@ -4489,6 +4656,1296 @@ a {
   }
 
   .principle-card:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   Projects — Forest Field Atlas
+
+   The original equal-card grid made six very different systems feel like the
+   same project repeated. This atlas keeps the forest language, but gives the
+   work an editorial route: one overlapping case-study stage followed by five
+   asymmetrical field notes connected by a single path.
+   ========================================================================== */
+
+.projects-section {
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 88% 8%,
+      color-mix(in srgb, var(--gold), transparent 86%),
+      transparent 23rem
+    ),
+    radial-gradient(
+      circle at 7% 58%,
+      color-mix(in srgb, var(--forest-300), transparent 88%),
+      transparent 28rem
+    ),
+    linear-gradient(
+      90deg,
+      transparent 49.9%,
+      color-mix(in srgb, var(--forest-800), transparent 96%) 50%,
+      transparent 50.1%
+    ),
+    var(--paper);
+  background-size:
+    auto,
+    auto,
+    86px 100%,
+    auto;
+}
+
+.projects-section::before,
+.projects-section::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--forest-600), transparent 91%);
+  border-radius: 48% 52% 43% 57%;
+  content: "";
+  pointer-events: none;
+}
+
+.projects-section::before {
+  top: 6rem;
+  right: -18rem;
+  width: 45rem;
+  height: 45rem;
+  box-shadow:
+    0 0 0 4rem color-mix(in srgb, var(--forest-600), transparent 96%),
+    0 0 0 9rem color-mix(in srgb, var(--forest-600), transparent 97%);
+  rotate: -14deg;
+}
+
+.projects-section::after {
+  bottom: 18rem;
+  left: -21rem;
+  width: 42rem;
+  height: 34rem;
+  box-shadow:
+    0 0 0 3.5rem color-mix(in srgb, var(--gold), transparent 97%),
+    0 0 0 8rem color-mix(in srgb, var(--forest-600), transparent 97%);
+  rotate: 17deg;
+}
+
+.projects-section > .section-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.projects-heading-row {
+  align-items: center;
+  margin-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+.projects-heading-row::after {
+  position: absolute;
+  right: 0;
+  bottom: -1.25rem;
+  width: min(32vw, 25rem);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--forest-600), transparent 65%)
+  );
+  content: "";
+}
+
+.projects-butterfly {
+  position: relative;
+  z-index: 3;
+}
+
+/* Featured case — two surfaces overlap instead of meeting at a conventional split. */
+.projects-section .project-feature {
+  display: grid;
+  min-height: clamp(34rem, 53vw, 44rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  overflow: visible;
+  border-color: color-mix(in srgb, var(--accent, var(--gold)), transparent 60%);
+  border-radius: 5.5rem 1.5rem 5.5rem 1.5rem;
+  background:
+    radial-gradient(
+      circle at 76% 18%,
+      color-mix(in srgb, var(--accent, var(--gold)), transparent 76%),
+      transparent 30%
+    ),
+    linear-gradient(145deg, #061b14, #12372a 72%, #0a271d);
+  box-shadow:
+    0 2.5rem 6rem color-mix(in srgb, var(--forest-950), transparent 70%),
+    inset 0 0 0 1px color-mix(in srgb, var(--cream), transparent 94%);
+  isolation: isolate;
+}
+
+.projects-section .project-feature::before {
+  position: absolute;
+  z-index: 4;
+  top: 1.15rem;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  left: 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--cream), transparent 91%);
+  border-radius: 4.7rem 1rem 4.7rem 1rem;
+  content: "";
+  pointer-events: none;
+}
+
+.projects-section .project-feature::after {
+  position: absolute;
+  z-index: 5;
+  right: 2.2rem;
+  bottom: 2rem;
+  width: 4.5rem;
+  height: 0.7rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent, var(--gold)) 0 2px,
+    transparent 2px 8px
+  );
+  content: "";
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.projects-section .project-feature-media {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / 9;
+  grid-row: 1;
+  min-height: 100%;
+  overflow: hidden;
+  border-radius: 5.4rem 0 5.4rem 1.4rem;
+  background:
+    radial-gradient(
+      circle at 28% 24%,
+      color-mix(in srgb, var(--accent, var(--gold)), transparent 70%),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 68% 74%,
+      color-mix(in srgb, var(--forest-300), transparent 81%),
+      transparent 42%
+    ),
+    linear-gradient(155deg, var(--forest-700), var(--forest-950) 78%);
+}
+
+.projects-section .project-feature-media::after {
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 45%,
+      color-mix(in srgb, var(--forest-950), transparent 48%) 74%,
+      var(--forest-950)
+    ),
+    linear-gradient(0deg, rgba(6, 27, 20, 0.48), transparent 44%);
+}
+
+.project-feature-contours {
+  position: absolute;
+  z-index: 0;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  opacity: 0.82;
+}
+
+.project-feature-contours > g:first-child {
+  stroke: color-mix(in srgb, var(--forest-300), transparent 72%);
+  stroke-width: 1.15;
+}
+
+.project-feature-route {
+  stroke: color-mix(in srgb, var(--accent, var(--gold)), var(--gold-light) 28%);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 9;
+  animation: project-route-flow 18s linear infinite;
+}
+
+.project-feature-nodes {
+  fill: var(--gold-light);
+  filter: drop-shadow(0 0 7px var(--accent, var(--gold)));
+}
+
+@keyframes project-route-flow {
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+
+.projects-section .project-feature-media .branch-ornament {
+  z-index: 1;
+  opacity: 0.78;
+  scale: 1.22;
+}
+
+.projects-section .project-feature-index {
+  z-index: 4;
+  top: 2.3rem;
+  left: 2.4rem;
+  display: flex;
+  min-width: 5.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08rem;
+  border: 0;
+  border-left: 2px solid var(--accent, var(--gold));
+  border-radius: 0;
+  background: transparent;
+  padding: 0 0 0 0.8rem;
+  backdrop-filter: none;
+}
+
+.project-feature-index span {
+  color: color-mix(in srgb, var(--cream), transparent 42%);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.project-feature-index strong {
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+.project-feature-signal {
+  position: absolute;
+  z-index: 4;
+  bottom: 2.4rem;
+  left: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: color-mix(in srgb, var(--cream), transparent 24%);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.project-feature-signal i {
+  position: relative;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent, var(--gold));
+  box-shadow: 0 0 14px var(--accent, var(--gold));
+}
+
+.project-feature-signal i::after {
+  position: absolute;
+  inset: -0.35rem;
+  border: 1px solid
+    color-mix(in srgb, var(--accent, var(--gold)), transparent 35%);
+  border-radius: inherit;
+  content: "";
+  animation: project-signal-pulse 2.6s ease-out infinite;
+}
+
+@keyframes project-signal-pulse {
+  to {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+
+.projects-section .project-feature-body {
+  position: relative;
+  z-index: 6;
+  grid-column: 7 / 13;
+  grid-row: 1;
+  align-self: center;
+  min-height: min(75%, 31rem);
+  margin: clamp(2rem, 5vw, 4.75rem) clamp(1.4rem, 4vw, 3.8rem)
+    clamp(2rem, 5vw, 4.75rem) 0;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--cream), transparent 84%);
+  border-radius: 1.2rem 4rem 1.2rem 4rem;
+  background: color-mix(in srgb, var(--forest-950), transparent 10%);
+  box-shadow:
+    -1.5rem 1.5rem 4rem rgba(2, 13, 10, 0.28),
+    inset 0 1px 0 color-mix(in srgb, var(--cream), transparent 90%);
+  padding: clamp(1.7rem, 3.3vw, 3.4rem);
+  backdrop-filter: blur(18px);
+}
+
+.projects-section .project-feature-eyebrow {
+  font-size: 0.72rem;
+}
+
+.projects-section .project-feature-body h3 {
+  max-width: 12ch;
+  font-size: clamp(2.35rem, 4.6vw, 5rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.projects-section .project-feature-body .project-description {
+  max-width: 52ch;
+  color: color-mix(in srgb, var(--cream), transparent 18%);
+  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+  line-height: 1.65;
+}
+
+.projects-section .project-feature-links {
+  margin-top: 0.4rem;
+}
+
+/* The remaining cases follow one route instead of becoming another equal grid. */
+.projects-atlas {
+  position: relative;
+  margin-top: clamp(4rem, 8vw, 8rem);
+}
+
+.projects-atlas-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(2rem, 4vw, 3.6rem);
+  border-top: 1px solid color-mix(in srgb, var(--forest-700), transparent 76%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--forest-700), transparent 88%);
+  padding: 1rem 0;
+  color: var(--forest-700);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projects-atlas-head > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.projects-atlas-head i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 0.32rem color-mix(in srgb, var(--gold), transparent 78%);
+}
+
+.projects-atlas-head > span:last-child {
+  color: var(--muted);
+}
+
+.projects-atlas-route {
+  position: absolute;
+  z-index: 0;
+  top: 4.2rem;
+  left: -1.5%;
+  width: 103%;
+  height: calc(100% - 3rem);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.projects-atlas-route-glow,
+.projects-atlas-route-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.projects-atlas-route-glow {
+  stroke: color-mix(in srgb, var(--gold), transparent 78%);
+  stroke-width: 9;
+  filter: blur(7px);
+}
+
+.projects-atlas-route-line {
+  stroke: color-mix(in srgb, var(--forest-600), transparent 42%);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 10;
+  animation: project-atlas-flow 24s linear infinite;
+}
+
+.projects-atlas-route-nodes {
+  fill: var(--paper);
+  stroke: var(--gold);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--gold), transparent 30%));
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes project-atlas-flow {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+.projects-section .projects-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-slot {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.project-slot:nth-child(1) {
+  grid-column: 1 / span 7;
+  --project-height: 29rem;
+}
+
+.project-slot:nth-child(2) {
+  grid-column: 8 / span 5;
+  align-self: start;
+  margin-top: 5.5rem;
+  --project-height: 34rem;
+}
+
+.project-slot:nth-child(3) {
+  grid-column: 1 / span 5;
+  align-self: start;
+  margin-top: -1.5rem;
+  --project-height: 32rem;
+}
+
+.project-slot:nth-child(4) {
+  grid-column: 6 / span 7;
+  align-self: start;
+  margin-top: 3.8rem;
+  --project-height: 27rem;
+}
+
+.project-slot:nth-child(5) {
+  grid-column: 3 / span 8;
+  align-self: start;
+  margin-top: -1rem;
+  --project-height: 25rem;
+}
+
+.projects-section .project-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: var(--project-height, 28rem);
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--accent, var(--gold)), transparent 65%);
+  border-radius: 3.8rem 1.2rem 3.8rem 1.2rem;
+  background:
+    radial-gradient(
+      circle at 17% 15%,
+      color-mix(in srgb, var(--accent, var(--gold)), transparent 69%),
+      transparent 42%
+    ),
+    linear-gradient(155deg, var(--forest-700), var(--forest-950) 78%);
+  box-shadow:
+    0 2rem 4.5rem color-mix(in srgb, var(--forest-950), transparent 77%),
+    inset 0 1px 0 color-mix(in srgb, var(--cream), transparent 92%);
+}
+
+.project-slot:nth-child(even) .project-card {
+  border-radius: 1.2rem 3.8rem 1.2rem 3.8rem;
+  background:
+    radial-gradient(
+      circle at 78% 20%,
+      color-mix(in srgb, var(--accent, var(--gold)), transparent 74%),
+      transparent 46%
+    ),
+    linear-gradient(140deg, #173d2e, var(--forest-950) 76%);
+}
+
+.project-slot:nth-child(3) .project-card {
+  background:
+    radial-gradient(
+      circle at 22% 17%,
+      color-mix(in srgb, var(--forest-300), transparent 69%),
+      transparent 44%
+    ),
+    linear-gradient(145deg, #264b33, #0a271d 68%, #061b14);
+}
+
+.project-slot:nth-child(5) .project-card {
+  border-radius: 1.2rem 4.5rem;
+  background:
+    radial-gradient(
+      ellipse at 80% 18%,
+      color-mix(in srgb, var(--accent, var(--gold)), transparent 70%),
+      transparent 42%
+    ),
+    linear-gradient(105deg, #061b14, #174332 58%, #0a271d);
+}
+
+.projects-section .project-card::before {
+  z-index: 5;
+  top: 1.1rem;
+  right: 4.8rem;
+  left: 4.8rem;
+  width: auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent, var(--gold)), transparent 32%),
+    transparent
+  );
+}
+
+.projects-section .project-card::after {
+  position: absolute;
+  z-index: 3;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-right: 1px solid
+    color-mix(in srgb, var(--accent, var(--gold)), transparent 38%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--accent, var(--gold)), transparent 38%);
+  border-radius: 0 0 1.7rem;
+  content: "";
+  pointer-events: none;
+}
+
+.projects-section .project-card .branch-ornament {
+  z-index: 0;
+  opacity: 0.62;
+  scale: 1.12;
+  filter: saturate(0.82);
+}
+
+.projects-section .project-shade {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 27, 20, 0.02) 5%,
+    rgba(6, 27, 20, 0.15) 38%,
+    rgba(6, 27, 20, 0.92) 100%
+  );
+}
+
+.project-contour {
+  position: absolute;
+  z-index: 1;
+  top: 13%;
+  right: 6%;
+  width: min(56%, 15rem);
+  aspect-ratio: 1;
+  opacity: 0.46;
+  pointer-events: none;
+}
+
+.project-contour i {
+  position: absolute;
+  border: 1px solid
+    color-mix(in srgb, var(--accent, var(--gold)), transparent 63%);
+  border-radius: 47% 53% 59% 41%;
+  rotate: var(--contour-rotate, 0deg);
+}
+
+.project-contour i:nth-child(1) {
+  inset: 0;
+  --contour-rotate: 14deg;
+}
+
+.project-contour i:nth-child(2) {
+  inset: 16%;
+  --contour-rotate: -17deg;
+}
+
+.project-contour i:nth-child(3) {
+  inset: 33%;
+  --contour-rotate: 23deg;
+}
+
+.project-card-watermark {
+  position: absolute;
+  z-index: 1;
+  right: clamp(0.8rem, 2vw, 1.8rem);
+  bottom: -0.25em;
+  color: color-mix(in srgb, var(--cream), transparent 93%);
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.75;
+  pointer-events: none;
+  user-select: none;
+}
+
+.projects-section .project-topline,
+.projects-section .project-summary,
+.projects-section .project-overlay {
+  right: clamp(1.15rem, 2.4vw, 2rem);
+  left: clamp(1.15rem, 2.4vw, 2rem);
+}
+
+.projects-section .project-topline {
+  z-index: 6;
+  top: 1.6rem;
+  right: 5.4rem;
+  align-items: flex-start;
+  color: color-mix(in srgb, var(--cream), transparent 27%);
+  font-size: 0.69rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.projects-section .project-topline-start {
+  flex-wrap: wrap;
+}
+
+.projects-section .project-topline-start > span:last-child {
+  color: color-mix(in srgb, var(--cream), transparent 56%);
+}
+
+.projects-section .project-index {
+  border-color: color-mix(in srgb, var(--accent, var(--gold)), transparent 24%);
+  background: color-mix(in srgb, var(--accent, var(--gold)), transparent 80%);
+  padding: 0.36rem 0.62rem;
+}
+
+.projects-section .project-summary {
+  z-index: 4;
+  bottom: clamp(1.45rem, 2.8vw, 2.4rem);
+  gap: 0.3rem;
+}
+
+.project-summary-kicker {
+  color: var(--accent, var(--gold));
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.projects-section .project-summary h3 {
+  max-width: 17ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.7vw, 4rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.project-slot:nth-child(2) .project-summary h3,
+.project-slot:nth-child(3) .project-summary h3 {
+  font-size: clamp(1.85rem, 3vw, 3rem);
+}
+
+.projects-section .project-tags-preview {
+  margin-top: 0.65rem;
+  color: color-mix(in srgb, var(--forest-100), transparent 20%);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.projects-section .project-card:hover,
+.projects-section .project-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent, var(--gold)), transparent 43%);
+  box-shadow:
+    0 2rem 4.5rem color-mix(in srgb, var(--forest-950), transparent 77%),
+    inset 0 1px 0 color-mix(in srgb, var(--cream), transparent 92%);
+  transform: none;
+}
+
+.projects-section .project-card:hover .project-shade,
+.projects-section .project-card:focus-within .project-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 27, 20, 0.02) 5%,
+    rgba(6, 27, 20, 0.15) 38%,
+    rgba(6, 27, 20, 0.92) 100%
+  );
+}
+
+.projects-section .project-card:hover .project-summary,
+.projects-section .project-card:focus-within .project-summary {
+  opacity: 1;
+  transform: none;
+}
+
+.projects-section .project-card:not(.is-expanded) .project-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+
+.projects-section .project-card.is-expanded .project-summary {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.projects-section .project-overlay {
+  z-index: 7;
+  top: 5.4rem;
+  bottom: 1.6rem;
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+  gap: 1rem;
+  opacity: 1;
+  pointer-events: auto;
+  scrollbar-color: color-mix(
+      in srgb,
+      var(--accent, var(--gold)),
+      transparent 35%
+    )
+    transparent;
+  transform: none;
+}
+
+.projects-section .project-overlay[hidden] {
+  display: none;
+}
+
+.projects-section .project-overlay-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.project-overlay-title {
+  max-width: 22ch;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.projects-section .project-description {
+  margin: 0;
+  color: color-mix(in srgb, var(--cream), transparent 15%);
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.projects-section .project-tags {
+  margin-top: 0;
+}
+
+.projects-section .project-tags > span {
+  border-color: color-mix(
+    in srgb,
+    var(--accent, var(--cream)),
+    transparent 48%
+  );
+  background: color-mix(in srgb, var(--forest-950), transparent 42%);
+  font-size: 0.66rem;
+}
+
+.projects-section .project-links {
+  flex: none;
+}
+
+.projects-section .project-links > a {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.72rem;
+}
+
+.projects-section .project-card-toggle {
+  z-index: 9;
+  top: 1rem;
+  right: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border-color: color-mix(in srgb, var(--cream), transparent 64%);
+  background: color-mix(in srgb, var(--forest-950), transparent 24%);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--accent, var(--gold)), transparent 88%);
+}
+
+.projects-section .project-card-toggle:hover,
+.projects-section .project-card-toggle:focus-visible {
+  background: var(--accent, var(--gold));
+  color: var(--forest-950);
+  transform: none;
+}
+
+.project-toggle-glyph {
+  position: relative;
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  transition: rotate 260ms ease;
+}
+
+.project-toggle-glyph i {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+.project-toggle-glyph i:last-child {
+  rotate: 90deg;
+  transition: rotate 240ms ease;
+}
+
+.project-card.is-expanded .project-toggle-glyph {
+  rotate: 45deg;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .projects-section .project-card:hover {
+    box-shadow:
+      0 2.6rem 5.5rem color-mix(in srgb, var(--forest-950), transparent 67%),
+      0 0 0 1px color-mix(in srgb, var(--accent, var(--gold)), transparent 60%);
+    translate: 0 -0.45rem;
+  }
+
+  .projects-section .project-card:hover .branch-ornament {
+    transform: scale(1.05);
+    filter: saturate(1);
+  }
+
+  .projects-section .project-card:hover .project-contour {
+    opacity: 0.72;
+    rotate: 4deg;
+  }
+}
+
+/* Repository seed bank — a compact ledger, not another block of cards. */
+.projects-section .projects-more {
+  position: relative;
+  margin-top: clamp(5rem, 10vw, 10rem);
+  border-top-color: color-mix(in srgb, var(--forest-700), transparent 78%);
+  padding-top: clamp(2.5rem, 4vw, 4rem);
+}
+
+.projects-section .projects-more::before {
+  position: absolute;
+  top: -0.32rem;
+  left: 0;
+  width: 3.5rem;
+  height: 0.65rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0 3px,
+    transparent 3px 9px
+  );
+  content: "";
+}
+
+.projects-section .projects-more-head {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.projects-section .repo-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--forest-700), transparent 84%);
+}
+
+.projects-section .repo-strip li {
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--forest-700), transparent 84%);
+}
+
+.projects-section .repo-strip a {
+  position: relative;
+  display: grid;
+  min-height: 5.4rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 1rem 0.2rem;
+  box-shadow: none;
+}
+
+.projects-section .repo-strip a::before {
+  position: absolute;
+  top: 50%;
+  left: -0.2rem;
+  width: 0;
+  height: 72%;
+  background: color-mix(in srgb, var(--accent, var(--gold)), transparent 86%);
+  content: "";
+  translate: 0 -50%;
+  transition: width 280ms ease;
+}
+
+.projects-section .repo-strip a:hover,
+.projects-section .repo-strip a:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.projects-section .repo-strip a:hover::before,
+.projects-section .repo-strip a:focus-visible::before {
+  width: calc(100% + 0.4rem);
+}
+
+.projects-section .repo-strip-name,
+.projects-section .repo-strip-meta {
+  position: relative;
+  z-index: 1;
+}
+
+.projects-section .repo-strip-name {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.projects-section .repo-strip-meta {
+  justify-content: flex-end;
+  font-size: 0.64rem;
+}
+
+/* The atlas becomes a regular two-column journal before its cards get narrow. */
+@media (max-width: 1099px) {
+  .projects-section .project-feature {
+    min-height: 0;
+    grid-template-rows: minmax(25rem, 48vw) auto;
+    border-radius: 4rem 1.3rem;
+  }
+
+  .projects-section .project-feature::before {
+    border-radius: 3.3rem 0.8rem;
+  }
+
+  .projects-section .project-feature-media {
+    grid-column: 1 / 13;
+    grid-row: 1;
+    min-height: 25rem;
+    border-radius: 3.9rem 1.2rem 1.2rem;
+  }
+
+  .projects-section .project-feature-media::after {
+    background: linear-gradient(0deg, var(--forest-950), transparent 62%);
+  }
+
+  .projects-section .project-feature-body {
+    grid-column: 2 / 12;
+    grid-row: 2;
+    min-height: 0;
+    margin: -4.5rem 0 2rem;
+  }
+
+  .projects-section .project-feature-body h3 {
+    max-width: 15ch;
+  }
+
+  .projects-atlas-route {
+    display: none;
+  }
+
+  .projects-section .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-slot,
+  .project-slot:nth-child(n) {
+    grid-column: auto;
+    margin-top: 0;
+    --project-height: 29rem;
+  }
+
+  .project-slot:nth-child(5) {
+    grid-column: 1 / -1;
+    --project-height: 25rem;
+  }
+
+  .projects-section .project-summary h3,
+  .project-slot:nth-child(2) .project-summary h3,
+  .project-slot:nth-child(3) .project-summary h3 {
+    font-size: clamp(1.85rem, 4vw, 3rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .projects-section .project-card.is-expanded {
+    min-height: 34rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .projects-section::before {
+    top: 9rem;
+    right: -25rem;
+  }
+
+  .projects-section::after {
+    display: none;
+  }
+
+  .projects-heading-row {
+    margin-bottom: 3rem;
+  }
+
+  .projects-heading-row::after {
+    display: none;
+  }
+
+  .projects-section .project-feature {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    border-radius: 2.8rem 1rem;
+  }
+
+  .projects-section .project-feature::before {
+    inset: 0.7rem;
+    border-radius: 2.25rem 0.7rem;
+  }
+
+  .projects-section .project-feature::after {
+    right: 1.4rem;
+    bottom: 1.3rem;
+  }
+
+  .projects-section .project-feature-media {
+    width: 100%;
+    min-height: 23rem;
+    border-radius: 2.7rem 0.9rem 0.9rem;
+  }
+
+  .projects-section .project-feature-media .branch-ornament {
+    scale: 1.08;
+  }
+
+  .projects-section .project-feature-index {
+    top: 1.7rem;
+    left: 1.6rem;
+  }
+
+  .project-feature-index strong {
+    font-size: 3.4rem;
+  }
+
+  .project-feature-signal {
+    bottom: 4.4rem;
+    left: 1.6rem;
+  }
+
+  .projects-section .project-feature-body {
+    width: calc(100% - 1.5rem);
+    min-height: 0;
+    margin: -3.4rem auto 0.8rem;
+    border-radius: 0.9rem 2.4rem;
+    padding: 1.45rem 1.35rem 1.7rem;
+  }
+
+  .projects-section .project-feature-body h3 {
+    font-size: clamp(2.15rem, 11vw, 3.15rem);
+  }
+
+  .projects-section .project-feature-links {
+    width: 100%;
+  }
+
+  .projects-section .project-feature-links > a {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .projects-atlas {
+    margin-top: 5rem;
+  }
+
+  .projects-atlas::before {
+    position: absolute;
+    z-index: 0;
+    top: 4.5rem;
+    bottom: 0;
+    left: 0.6rem;
+    border-left: 1px dashed
+      color-mix(in srgb, var(--forest-600), transparent 64%);
+    content: "";
+  }
+
+  .projects-atlas-head {
+    padding-left: 0.1rem;
+    font-size: 0.61rem;
+  }
+
+  .projects-section .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+    padding-left: 0;
+  }
+
+  .project-slot,
+  .project-slot:nth-child(n) {
+    grid-column: 1;
+    --project-height: 23rem;
+  }
+
+  .projects-section .project-card {
+    display: flex;
+    height: auto;
+    min-height: var(--project-height);
+    flex-direction: column;
+    border-radius: 2.6rem 1rem;
+    padding: 5.3rem 1.2rem 1.25rem;
+  }
+
+  .project-slot:nth-child(even) .project-card,
+  .project-slot:nth-child(5) .project-card {
+    border-radius: 1rem 2.6rem;
+  }
+
+  .projects-section .project-card::before {
+    right: 4.3rem;
+    left: 3.8rem;
+  }
+
+  .projects-section .project-topline {
+    top: 1.45rem;
+    right: 4.8rem;
+    left: 1.15rem;
+    font-size: 0.61rem;
+  }
+
+  .projects-section .project-topline-start > span:last-child {
+    display: none;
+  }
+
+  .projects-section .project-summary {
+    position: relative;
+    inset: auto;
+    z-index: 4;
+    margin-top: auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  .projects-section .project-summary h3,
+  .project-slot:nth-child(2) .project-summary h3,
+  .project-slot:nth-child(3) .project-summary h3 {
+    max-width: 15ch;
+    font-size: clamp(2rem, 10vw, 3.15rem);
+  }
+
+  .projects-section .project-card.is-expanded .project-summary {
+    opacity: 1;
+    transform: none;
+  }
+
+  .projects-section .project-overlay {
+    position: relative;
+    inset: auto;
+    z-index: 7;
+    min-height: 0;
+    overflow: visible;
+    margin-top: 1.5rem;
+    gap: 1.2rem;
+  }
+
+  .projects-section .project-description {
+    font-size: 0.88rem;
+  }
+
+  .projects-section .project-overlay-title {
+    display: none;
+  }
+
+  .projects-section .project-links > a {
+    min-height: 2.8rem;
+  }
+
+  .projects-section .project-card-watermark {
+    font-size: 8rem;
+  }
+
+  .projects-section .projects-more {
+    margin-top: 6rem;
+  }
+
+  .projects-section .repo-strip {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .projects-section .repo-strip a {
+    min-height: 5.8rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .projects-atlas-head > span:last-child {
+    display: none;
+  }
+
+  .projects-section .project-feature-media {
+    min-height: 20rem;
+  }
+
+  .project-feature-signal {
+    display: none;
+  }
+
+  .projects-section .project-feature-body {
+    margin-top: -2.4rem;
+  }
+
+  .projects-section .project-feature-body h3 {
+    font-size: clamp(2rem, 10.5vw, 2.75rem);
+  }
+
+  .projects-section .project-feature-body .project-description {
+    font-size: 0.86rem;
+  }
+
+  .projects-section .project-summary h3,
+  .project-slot:nth-child(2) .project-summary h3,
+  .project-slot:nth-child(3) .project-summary h3 {
+    font-size: clamp(1.9rem, 9.6vw, 2.65rem);
+  }
+
+  .projects-section .repo-strip a {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .projects-section .repo-strip-meta {
+    justify-content: flex-start;
+  }
+
+  .projects-section .repo-strip-meta span:last-child {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-feature-route,
+  .projects-atlas-route-line,
+  .project-feature-signal i::after {
+    animation: none;
+  }
+
+  .projects-section .project-card:hover,
+  .projects-section .project-card:hover .branch-ornament,
+  .projects-section .project-card:hover .project-contour {
+    filter: none;
+    rotate: 0deg;
+    translate: 0;
     transform: none;
   }
 }

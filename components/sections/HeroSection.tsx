@@ -248,8 +248,8 @@ export function HeroSection() {
 
       <div className="hero-grain" aria-hidden="true" />
 
-      <div className="hero-grid">
-        <div className="hero-copy" ref={copyRef}>
+      <div className="hero-grid" ref={copyRef}>
+        <div className="hero-copy">
           <div className="hero-identity" data-hero-reveal>
             <span className="hero-portrait-ring">
               <Image
@@ -311,7 +311,7 @@ export function HeroSection() {
         <aside className="hero-stats" aria-label={content.statsLabel}>
           <ul>
             {content.stats.map((stat, index) => (
-              <li key={stat.value}>
+              <li key={stat.value} data-hero-reveal>
                 <span className="hero-stat-icon" aria-hidden="true">
                   {STAT_ICONS[index]}
                 </span>

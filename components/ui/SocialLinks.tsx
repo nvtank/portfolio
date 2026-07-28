@@ -47,6 +47,7 @@ export function SocialLinks({
     <div
       className={`social-links${labeled ? " social-links--labeled" : ""}${className ? ` ${className}` : ""}`}
       aria-label={ariaLabel}
+      data-reveal
     >
       {channels.map((channel) => {
         const Icon = channel.icon;

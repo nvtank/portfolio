@@ -132,7 +132,7 @@ export function ContactSection() {
 
       <div className="contact-layout section-shell">
         <div className="contact-copy">
-          <p className="eyebrow">
+          <p className="eyebrow" data-reveal>
             <span aria-hidden="true">✦</span> {content.eyebrow}
           </p>
           <SplitText
@@ -167,7 +167,7 @@ export function ContactSection() {
         </div>
 
         <div className="contact-panel">
-          <div className="contact-card">
+          <div className="contact-card" data-reveal="left">
             <span className="contact-card-icon" aria-hidden="true">
               <MailIcon />
             </span>
@@ -197,8 +197,12 @@ export function ContactSection() {
           </div>
 
           <ul className="contact-facts">
-            {FACTS.map((fact) => (
-              <li key={fact.label}>
+            {FACTS.map((fact, index) => (
+              <li
+                key={fact.label}
+                data-reveal="right"
+                data-reveal-order={index + 1}
+              >
                 <span className="contact-fact-icon" aria-hidden="true">
                   {fact.icon}
                 </span>
@@ -218,7 +222,7 @@ export function ContactSection() {
         </div>
       </div>
 
-      <footer className="site-footer section-shell">
+      <footer className="site-footer section-shell" data-reveal>
         <p>
           © {new Date().getFullYear()} Nguyen Van Tuan Anh · {content.footer}
         </p>

@@ -55,6 +55,66 @@ function Butterfly({ ariaLabel }: { ariaLabel: string }) {
   );
 }
 
+function ProjectContourMap() {
+  return (
+    <svg
+      className="project-feature-contours"
+      viewBox="0 0 760 620"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g fill="none">
+        <path d="M64 380C104 184 290 61 481 104c159 36 258 182 223 329-34 142-191 216-354 166C194 551 31 540 64 380Z" />
+        <path d="M123 373C152 230 294 132 441 156c126 20 219 126 205 247-17 145-160 193-290 153-127-39-260-53-233-183Z" />
+        <path d="M184 367c21-98 119-164 222-154 99 10 174 88 177 179 3 106-96 155-194 130-103-26-227-49-205-155Z" />
+      </g>
+      <path
+        className="project-feature-route"
+        d="M76 478 184 367 294 417 406 296 514 350 652 238"
+        fill="none"
+      />
+      <g className="project-feature-nodes">
+        <circle cx="76" cy="478" r="4" />
+        <circle cx="184" cy="367" r="6" />
+        <circle cx="294" cy="417" r="4" />
+        <circle cx="406" cy="296" r="7" />
+        <circle cx="514" cy="350" r="4" />
+        <circle cx="652" cy="238" r="6" />
+      </g>
+    </svg>
+  );
+}
+
+function ProjectAtlasRoute() {
+  return (
+    <svg
+      className="projects-atlas-route"
+      viewBox="0 0 1200 1620"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        className="projects-atlas-route-glow"
+        d="M112 104C398 52 305 316 582 345s501-70 500 223C1081 801 781 744 642 887c-154 157-488 91-468 332 17 209 307 113 438 283"
+      />
+      <path
+        className="projects-atlas-route-line"
+        d="M112 104C398 52 305 316 582 345s501-70 500 223C1081 801 781 744 642 887c-154 157-488 91-468 332 17 209 307 113 438 283"
+      />
+      <g className="projects-atlas-route-nodes">
+        <circle cx="112" cy="104" r="8" />
+        <circle cx="582" cy="345" r="11" />
+        <circle cx="1082" cy="568" r="8" />
+        <circle cx="642" cy="887" r="11" />
+        <circle cx="174" cy="1219" r="8" />
+        <circle cx="612" cy="1502" r="11" />
+      </g>
+    </svg>
+  );
+}
+
 function formatRepoDate(iso: string) {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -93,30 +153,6 @@ export function ProjectsSection() {
       if (cancelled || !sectionRef.current) return;
       const { gsap } = registerGsap();
       const scope = gsap.context(() => {
-        gsap.from(".project-feature", {
-          y: 50,
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".project-feature", start: "top 82%" },
-        });
-        gsap.from(".project-card", {
-          y: 70,
-          opacity: 0,
-          rotate: 1.2,
-          stagger: 0.09,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".projects-grid", start: "top 82%" },
-        });
-        gsap.from(".repo-strip li", {
-          y: 24,
-          opacity: 0,
-          stagger: 0.05,
-          duration: 0.6,
-          ease: "power2.out",
-          scrollTrigger: { trigger: ".repo-strip", start: "top 88%" },
-        });
         gsap.to(".projects-butterfly", {
           x: "min(62vw, 760px)",
           y: -80,
@@ -161,12 +197,22 @@ export function ProjectsSection() {
         <article
           className="project-feature"
           style={{ "--accent": PROJECT_ACCENTS[0] } as AccentStyle}
+          data-reveal="scale"
         >
           <div
             className={`project-feature-media leaf-mask-${featured.leafVariant}`}
           >
+            <ProjectContourMap />
             <BranchOrnament variant={featured.leafVariant} withBird />
-            <span className="project-feature-index">01</span>
+            <span className="project-feature-index">
+              <span>Case</span>
+              <strong>01</strong>
+              <span>of {String(projects.length).padStart(2, "0")}</span>
+            </span>
+            <span className="project-feature-signal" aria-hidden="true">
+              <i />
+              System in focus
+            </span>
           </div>
           <div className="project-feature-body">
             <span className="project-feature-eyebrow">
@@ -180,8 +226,9 @@ export function ProjectsSection() {
                 <span key={tag}>{tag}</span>
               ))}
             </span>
-            <span
+            <div
               className="project-links project-feature-links"
+              role="group"
               aria-label={content.linksAria}
             >
               {featured.links.map((link) => (
@@ -200,95 +247,142 @@ export function ProjectsSection() {
                   <ArrowUpRightIcon />
                 </a>
               ))}
-            </span>
+            </div>
           </div>
         </article>
 
-        <div className="projects-grid">
-          {rest.map((project, restIndex) => {
-            const index = restIndex + 1;
-            const expanded = activeSlug === project.slug;
-            return (
-              <article
-                key={project.slug}
-                className={`project-card leaf-mask-${project.leafVariant}${expanded ? " is-expanded" : ""}`}
-                style={
-                  {
-                    "--accent": PROJECT_ACCENTS[index % PROJECT_ACCENTS.length],
-                  } as AccentStyle
-                }
-              >
-                <BranchOrnament variant={project.leafVariant} />
-                <span className="project-shade" />
-                <span className="project-topline">
-                  <span className="project-topline-start">
-                    <span className="project-index">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </span>
-                  <span>
-                    {project.period ? project.period : content.caseStudy}
-                  </span>
-                </span>
-                <span className="project-summary">
-                  <strong>{project.title}</strong>
-                  <span className="project-tags-preview">
-                    {project.tags.slice(0, 2).join(" · ")}
-                  </span>
-                </span>
-                <span className="project-overlay">
-                  <span className="project-overlay-copy">
-                    <span className="project-description">
-                      {project.description}
-                    </span>
-                    <span className="project-tags">
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </span>
-                  </span>
-                  <span
-                    className="project-links"
-                    aria-label={content.linksAria}
+        <div className="projects-atlas">
+          <div className="projects-atlas-head" data-reveal>
+            <span>
+              <i aria-hidden="true" />
+              Project field atlas
+            </span>
+            <span>Cases 02—{String(projects.length).padStart(2, "0")}</span>
+          </div>
+          <ProjectAtlasRoute />
+
+          <ol className="projects-grid">
+            {rest.map((project, restIndex) => {
+              const index = restIndex + 1;
+              const displayIndex = String(index + 1).padStart(2, "0");
+              const expanded = activeSlug === project.slug;
+              const panelId = `project-details-${project.slug}`;
+
+              return (
+                <li className="project-slot" key={project.slug}>
+                  <article
+                    className={`project-card leaf-mask-${project.leafVariant}${expanded ? " is-expanded" : ""}`}
+                    data-reveal
+                    data-reveal-order={restIndex % 6}
+                    style={
+                      {
+                        "--accent":
+                          PROJECT_ACCENTS[index % PROJECT_ACCENTS.length],
+                      } as AccentStyle
+                    }
                   >
-                    {project.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {link.kind === "repository" ? <GithubIcon /> : null}
-                        <span>
-                          {link.kind === "repository"
-                            ? content.repository
-                            : content.demo}
+                    <BranchOrnament variant={project.leafVariant} />
+                    <span className="project-shade" aria-hidden="true" />
+                    <span className="project-contour" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span className="project-card-watermark" aria-hidden="true">
+                      {displayIndex}
+                    </span>
+
+                    <span className="project-topline">
+                      <span className="project-topline-start">
+                        <span className="project-index">{displayIndex}</span>
+                        <span>Field note</span>
+                      </span>
+                      <span>
+                        {project.period ? project.period : content.caseStudy}
+                      </span>
+                    </span>
+
+                    <div className="project-summary">
+                      <span className="project-summary-kicker">
+                        Engineered system
+                      </span>
+                      <h3>{project.title}</h3>
+                      <span className="project-tags-preview">
+                        {project.tags.slice(0, 2).join(" · ")}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="project-card-toggle"
+                      aria-label={`${expanded ? "Hide project details" : content.expand}: ${project.title}`}
+                      aria-expanded={expanded}
+                      aria-controls={panelId}
+                      onClick={() =>
+                        setActiveSlug((value) =>
+                          value === project.slug ? null : project.slug,
+                        )
+                      }
+                    >
+                      <span className="project-toggle-glyph" aria-hidden="true">
+                        <i />
+                        <i />
+                      </span>
+                    </button>
+
+                    <div
+                      id={panelId}
+                      className="project-overlay"
+                      hidden={!expanded}
+                    >
+                      <div className="project-overlay-copy">
+                        <span
+                          className="project-overlay-title"
+                          aria-hidden="true"
+                        >
+                          {project.title}
                         </span>
-                        <ArrowUpRightIcon />
-                      </a>
-                    ))}
-                  </span>
-                </span>
-                <button
-                  type="button"
-                  className="project-card-toggle"
-                  aria-label={`${content.expand}: ${project.title}`}
-                  aria-expanded={expanded}
-                  onClick={() =>
-                    setActiveSlug((value) =>
-                      value === project.slug ? null : project.slug,
-                    )
-                  }
-                >
-                  <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-                </button>
-              </article>
-            );
-          })}
+                        <p className="project-description">
+                          {project.description}
+                        </p>
+                        <span className="project-tags">
+                          {project.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </span>
+                      </div>
+                      <div
+                        className="project-links"
+                        role="group"
+                        aria-label={`${project.title}: ${content.linksAria}`}
+                      >
+                        {project.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {link.kind === "repository" ? <GithubIcon /> : null}
+                            <span>
+                              {link.kind === "repository"
+                                ? content.repository
+                                : content.demo}
+                            </span>
+                            <ArrowUpRightIcon />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
         </div>
 
         <div className="projects-more">
-          <div className="projects-more-head">
+          <div className="projects-more-head" data-reveal>
             <div>
               <p className="eyebrow">{content.moreEyebrow}</p>
               <h3>{content.moreTitle}</h3>
@@ -307,6 +401,8 @@ export function ProjectsSection() {
             {moreRepositories.map((repo, index) => (
               <li
                 key={repo.href}
+                data-reveal
+                data-reveal-order={index % 6}
                 style={
                   {
                     "--accent": PROJECT_ACCENTS[index % PROJECT_ACCENTS.length],

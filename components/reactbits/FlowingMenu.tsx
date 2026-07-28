@@ -21,8 +21,7 @@ type FlowingMenuProps = {
   borderColor?: string;
 };
 
-type MenuItemProps = FlowingMenuItem &
-  Required<
+type MenuItemProps = FlowingMenuItem & { revealOrder: number } & Required<
     Pick<
       FlowingMenuProps,
       | "speed"
@@ -43,6 +42,7 @@ function MenuItem({
   marqueeBgColor,
   marqueeTextColor,
   borderColor,
+  revealOrder,
 }: MenuItemProps) {
   const marqueeInnerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<gsap.core.Tween | null>(null);
@@ -55,7 +55,9 @@ function MenuItem({
         ".flowing-marquee__part",
       );
       if (!content?.offsetWidth) return;
-      setRepetitions(Math.max(4, Math.ceil(window.innerWidth / content.offsetWidth) + 2));
+      setRepetitions(
+        Math.max(4, Math.ceil(window.innerWidth / content.offsetWidth) + 2),
+      );
     };
 
     calculateRepetitions();
@@ -86,6 +88,8 @@ function MenuItem({
     <div
       className="flowing-menu__item"
       style={{ borderColor }}
+      data-reveal
+      data-reveal-order={revealOrder}
     >
       <a
         className="flowing-menu__item-link"
@@ -135,10 +139,11 @@ export function FlowingMenu({
   return (
     <div className="flowing-menu-wrap" style={{ backgroundColor: bgColor }}>
       <nav className="flowing-menu" aria-label="Explore portfolio pathways">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <MenuItem
             key={`${item.link}-${item.text}`}
             {...item}
+            revealOrder={index}
             speed={speed}
             textColor={textColor}
             marqueeBgColor={marqueeBgColor}

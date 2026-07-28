@@ -9,6 +9,7 @@ import { EcosystemRail } from "@/components/ui/EcosystemRail";
 import { EcosystemSeeds } from "@/components/ui/EcosystemSeeds";
 import { SparrowCompanion } from "@/components/ui/SparrowCompanion";
 import { EcosystemProvider } from "./EcosystemProvider";
+import { ScrollEntranceProvider } from "./ScrollEntranceProvider";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { SoundProvider } from "./SoundProvider";
 
@@ -20,12 +21,14 @@ function AppChrome({ children }: { children: ReactNode }) {
       </a>
       <AutumnLeaves />
       <SmoothScrollProvider>
-        <Navbar />
-        <EcosystemRail />
-        {children}
-        <EcosystemSeeds />
-        <SparrowCompanion />
-        <EcosystemCursor />
+        <ScrollEntranceProvider>
+          <Navbar />
+          <EcosystemRail />
+          {children}
+          <EcosystemSeeds />
+          <SparrowCompanion />
+          <EcosystemCursor />
+        </ScrollEntranceProvider>
       </SmoothScrollProvider>
     </>
   );

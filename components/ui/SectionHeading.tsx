@@ -22,7 +22,7 @@ export function SectionHeading({
     <header
       className={`section-heading${light ? " section-heading--light" : ""}`}
     >
-      <p className="eyebrow">
+      <p className="eyebrow" data-reveal>
         <span aria-hidden="true">✦</span> {eyebrow}
       </p>
       <SplitText

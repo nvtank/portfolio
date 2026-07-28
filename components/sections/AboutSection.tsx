@@ -195,19 +195,6 @@ export function AboutSection() {
           },
         );
 
-        gsap.utils.toArray<HTMLElement>(".about-chapter").forEach((chapter) => {
-          gsap.from(chapter, {
-            opacity: 0.25,
-            y: 64,
-            scrollTrigger: {
-              trigger: chapter,
-              start: "top 86%",
-              end: "top 54%",
-              scrub: 0.5,
-            },
-          });
-        });
-
         ScrollTrigger.matchMedia({
           "(min-width: 900px)": () => {
             ScrollTrigger.create({
@@ -244,13 +231,17 @@ export function AboutSection() {
           intro={content.intro}
         />
         <div className="about-layout">
-          <div className="about-tree-column">
+          <div className="about-tree-column" data-reveal="left">
             <p className="tree-label">{content.treeLabel}</p>
             <TreeIllustration />
           </div>
           <div className="about-chapters">
             {aboutChapters.map((chapter, index) => (
-              <article className="about-chapter" key={chapter.id}>
+              <article
+                className="about-chapter"
+                key={chapter.id}
+                data-reveal="right"
+              >
                 <span className="chapter-index">
                   {String(index + 1).padStart(2, "0")}
                 </span>

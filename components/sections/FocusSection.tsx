@@ -29,7 +29,7 @@ export function FocusSection() {
 
       <div className="section-shell">
         <header className="section-heading section-heading--light">
-          <p className="eyebrow">
+          <p className="eyebrow" data-reveal>
             <span aria-hidden="true">✦</span> {content.eyebrow}
           </p>
           <SplitText
@@ -59,7 +59,7 @@ export function FocusSection() {
         </header>
 
         <div className="focus-layout">
-          <div className="focus-wheel-shell">
+          <div className="focus-wheel-shell" data-reveal="left">
             <OptionWheel
               items={labels}
               defaultSelected={0}
@@ -96,7 +96,12 @@ export function FocusSection() {
             </p>
           </div>
 
-          <article className="focus-detail" aria-live="polite">
+          <article
+            className="focus-detail"
+            aria-live="polite"
+            data-reveal="right"
+            data-reveal-order="1"
+          >
             <p className="focus-detail-label">
               {content.trackLabel} {String(activeIndex + 1).padStart(2, "0")} ·{" "}
               {active.label}
