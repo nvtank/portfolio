@@ -1,0 +1,289 @@
+{
+  "verifiedAt": "2026-10-26",
+  "corridor": [
+    {
+      "id": "sosflow",
+      "repo": "SOS_flow",
+      "title": "SOSFlow",
+      "category": "DISASTER RESPONSE",
+      "summary": "An offline-first rescue-intake MVP with explainable priorities, a command center, and human-reviewed dispatch.",
+      "stack": ["FastAPI", "React", "Bedrock", "PostgreSQL"],
+      "mark": "SOS",
+      "colors": ["#f45126", "#25241f", "#f6f3eb"],
+      "diagram": "dispatch",
+      "href": "https://github.com/nvtank/SOS_flow",
+      "cover": "/projects/repositories/sosflow.svg",
+      "language": "Python",
+      "updatedAt": "2026-07-14",
+      "source": "https://github.com/nvtank/SOS_flow/blob/main/README.md"
+    },
+    {
+      "id": "driveiq",
+      "repo": "Driver-Intelligence-Platform",
+      "title": "DriveIQ Loop",
+      "category": "DRIVER INTELLIGENCE",
+      "summary": "Trip replay, fleet state, risk timelines, and post-trip coaching in a modular hackathon platform.",
+      "stack": ["Python", "FastAPI", "Streamlit", "WebSocket"],
+      "mark": "IQ",
+      "colors": ["#f6d44b", "#25241f", "#d93128"],
+      "diagram": "radar",
+      "href": "https://github.com/nvtank/Driver-Intelligence-Platform",
+      "cover": "/projects/repositories/driveiq.svg",
+      "language": "Python",
+      "updatedAt": "2026-07-10",
+      "source": "https://github.com/nvtank/Driver-Intelligence-Platform/blob/main/README.md"
+    },
+    {
+      "id": "tixflow",
+      "repo": "ticketflow-aws",
+      "title": "TixFlow",
+      "category": "REAL-TIME TICKETING",
+      "summary": "A local event-ticketing platform with seat holds, real-time updates, PayOS checkout, and QR tickets.",
+      "stack": ["Next.js", "NestJS", "PostgreSQL", "Redis"],
+      "mark": "TIX",
+      "colors": ["#d93128", "#f6f3eb", "#f6d44b"],
+      "diagram": "ticket",
+      "href": "https://github.com/nvtank/ticketflow-aws",
+      "cover": "/projects/repositories/tixflow.svg",
+      "language": "TypeScript",
+      "updatedAt": "2026-10-25",
+      "source": "https://github.com/nvtank/ticketflow-aws/blob/main/README.md"
+    },
+    {
+      "id": "amxstore",
+      "repo": "AMxStore",
+      "title": "AMxStore",
+      "category": "WEB + MOBILE COMMERCE",
+      "summary": "A team-built badminton store. My focus: mobile UX, AI integration, and order and user management.",
+      "stack": ["React Native", "NestJS", "MongoDB", "Gemini"],
+      "mark": "AMX",
+      "colors": ["#f6f3eb", "#25241f", "#f45126"],
+      "diagram": "racket",
+      "href": "https://github.com/nvtank/AMxStore",
+      "cover": "/projects/repositories/amxstore.svg",
+      "language": "TypeScript",
+      "updatedAt": "2026-05-11",
+      "source": "https://github.com/nvtank/AMxStore/blob/main/README.md"
+    }
+  ],
+  "reel": [
+    {
+      "id": "card-lenis",
+      "repo": "Card_Lenis",
+      "title": "Card Lenis",
+      "category": "CREATIVE DEVELOPMENT",
+      "summary": "An interactive 3D homepage with a distorted sphere and responsive motion.",
+      "stack": ["Next.js", "Three.js", "TypeScript"],
+      "mark": "3D",
+      "colors": ["#f45126", "#25241f", "#f6d44b"],
+      "diagram": "sphere",
+      "href": "https://github.com/nvtank/Card_Lenis",
+      "cover": "/projects/repositories/card-lenis.svg",
+      "language": "TypeScript",
+      "updatedAt": "2025-11-20",
+      "source": "https://github.com/nvtank/Card_Lenis/blob/main/README.md"
+    },
+    {
+      "id": "pong-socket",
+      "repo": "PongSocket",
+      "title": "PongSocket",
+      "category": "NETWORKED PLAY",
+      "summary": "A C++ multiplayer Pong game with UDP networking, lobbies, and themed courts.",
+      "stack": ["C++17", "SDL2", "UDP"],
+      "mark": "PONG",
+      "colors": ["#25241f", "#f6f3eb", "#f6d44b"],
+      "diagram": "pong",
+      "href": "https://github.com/nvtank/PongSocket",
+      "cover": "/projects/repositories/pong-socket.svg",
+      "language": "C++",
+      "updatedAt": "2025-10-14",
+      "source": "https://github.com/nvtank/PongSocket/blob/main/README.md"
+    },
+    {
+      "id": "lua-lander",
+      "repo": "AsteroidLandingShip_Game",
+      "title": "LuaLander",
+      "category": "GAME DEVELOPMENT",
+      "summary": "A Unity lander with inertial flight, asteroid hazards, level progression, and an upgrade shop.",
+      "stack": ["Unity", "C#", "URP 2D"],
+      "mark": "LAND",
+      "colors": ["#d93128", "#f6f3eb", "#f6d44b"],
+      "diagram": "lander",
+      "href": "https://github.com/nvtank/AsteroidLandingShip_Game",
+      "cover": "/projects/repositories/lua-lander.svg",
+      "language": "C#",
+      "updatedAt": "2026-06-07",
+      "source": "https://github.com/nvtank/AsteroidLandingShip_Game/blob/main/README.md"
+    },
+    {
+      "id": "autoparts",
+      "repo": "AutoParts_Android",
+      "title": "AutoParts",
+      "category": "NATIVE MOBILE",
+      "summary": "An Android auto-parts catalog and shopping app organized around MVVM.",
+      "stack": ["Kotlin", "MVVM", "Room", "Retrofit"],
+      "mark": "PARTS",
+      "colors": ["#e9e4d8", "#25241f", "#f45126"],
+      "diagram": "gear",
+      "href": "https://github.com/nvtank/AutoParts_Android",
+      "cover": "/projects/repositories/autoparts.svg",
+      "language": "Kotlin",
+      "updatedAt": "2025-06-03",
+      "source": "https://github.com/nvtank/AutoParts_Android/blob/main/README.md"
+    },
+    {
+      "id": "resume-analysis",
+      "repo": "AI_Resume_Analysis",
+      "title": "AI Resume Analysis",
+      "category": "AI + CAREER TOOLS",
+      "summary": "CV feedback, ATS compatibility, and job-description matching with AI-assisted analysis.",
+      "stack": ["React Router", "Puter.js", "Claude"],
+      "mark": "CV",
+      "colors": ["#f6d44b", "#25241f", "#d93128"],
+      "diagram": "document",
+      "href": "https://github.com/nvtank/AI_Resume_Analysis",
+      "cover": "/projects/repositories/resume-analysis.svg",
+      "language": "JavaScript",
+      "updatedAt": "2026-01-07",
+      "source": "https://github.com/nvtank/AI_Resume_Analysis/blob/main/README.md"
+    },
+    {
+      "id": "tourism-hue",
+      "repo": "Tourism_Hue",
+      "title": "Tourism Huế",
+      "category": "DESTINATION EXPERIENCE",
+      "summary": "A destination website covering Huế’s sights, food, hotels, and tours.",
+      "stack": ["Next.js", "TypeScript", "Tailwind CSS"],
+      "mark": "HUẾ",
+      "colors": ["#a93427", "#f6f3eb", "#f6d44b"],
+      "diagram": "gate",
+      "href": "https://github.com/nvtank/Tourism_Hue",
+      "cover": "/projects/repositories/tourism-hue.svg",
+      "language": "TypeScript",
+      "updatedAt": "2025-06-20",
+      "source": "https://github.com/nvtank/Tourism_Hue/blob/main/README.md"
+    }
+  ],
+  "archive": [
+    {
+      "repo": "Tourism_HaNoi",
+      "title": "Tourism Hanoi",
+      "href": "https://github.com/nvtank/Tourism_HaNoi",
+      "language": "TypeScript",
+      "updatedAt": "2026-01-21",
+      "category": "Web"
+    },
+    {
+      "repo": "GSAP",
+      "title": "GSAP Experiments",
+      "href": "https://github.com/nvtank/GSAP",
+      "language": "JavaScript",
+      "updatedAt": "2025-07-20",
+      "category": "Creative"
+    },
+    {
+      "repo": "StudentSystem_SpringBoot",
+      "title": "Student System",
+      "href": "https://github.com/nvtank/StudentSystem_SpringBoot",
+      "language": "Java",
+      "updatedAt": "2025-03-17",
+      "category": "Backend"
+    },
+    {
+      "repo": "WatchStore_SpringBoot",
+      "title": "Watch Store",
+      "href": "https://github.com/nvtank/WatchStore_SpringBoot",
+      "language": "Java",
+      "updatedAt": "2025-03-22",
+      "category": "Backend"
+    },
+    {
+      "repo": "SoccerStore_SpringBoot",
+      "title": "Soccer Store",
+      "href": "https://github.com/nvtank/SoccerStore_SpringBoot",
+      "language": "TypeScript",
+      "updatedAt": "2025-06-12",
+      "category": "Web"
+    },
+    {
+      "repo": "FoodDelivery_Android",
+      "title": "Food Delivery",
+      "href": "https://github.com/nvtank/FoodDelivery_Android",
+      "language": "Kotlin",
+      "updatedAt": "2025-02-21",
+      "category": "Mobile"
+    },
+    {
+      "repo": "Collect_Facial_Data",
+      "title": "Facial Data Collector",
+      "href": "https://github.com/nvtank/Collect_Facial_Data",
+      "language": "Python",
+      "updatedAt": "2026-04-22",
+      "category": "Data / AI"
+    },
+    {
+      "repo": "DataWareHouse_Emotion",
+      "title": "Emotion Data Warehouse",
+      "href": "https://github.com/nvtank/DataWareHouse_Emotion",
+      "language": "HTML",
+      "updatedAt": "2025-12-10",
+      "category": "Data / AI"
+    },
+    {
+      "repo": "QuizzWebsite",
+      "title": "Quiz Website",
+      "href": "https://github.com/nvtank/QuizzWebsite",
+      "language": "TypeScript",
+      "updatedAt": "2025-05-22",
+      "category": "Web"
+    },
+    {
+      "repo": "ManageInternet",
+      "title": "Manage Internet",
+      "href": "https://github.com/nvtank/ManageInternet",
+      "language": "Java",
+      "updatedAt": "2025-12-23",
+      "category": "Backend"
+    },
+    {
+      "repo": "WorkSpace",
+      "title": "WorkSpace",
+      "href": "https://github.com/nvtank/WorkSpace",
+      "language": "TypeScript",
+      "updatedAt": "2026-08-24",
+      "category": "Web"
+    },
+    {
+      "repo": "jira-kanban",
+      "title": "Jira Kanban",
+      "href": "https://github.com/nvtank/jira-kanban",
+      "language": "JavaScript",
+      "updatedAt": "2026-02-24",
+      "category": "Web"
+    },
+    {
+      "repo": "NextJSConfig",
+      "title": "Next.js Configuration",
+      "href": "https://github.com/nvtank/NextJSConfig",
+      "language": "TypeScript",
+      "updatedAt": "2025-06-25",
+      "category": "Web"
+    },
+    {
+      "repo": "lab-ex-aws-w5",
+      "title": "AWS Lab · Week 5",
+      "href": "https://github.com/nvtank/lab-ex-aws-w5",
+      "language": "Go",
+      "updatedAt": "2026-05-15",
+      "category": "Cloud / Systems"
+    },
+    {
+      "repo": "nixos-hyprland-workstation",
+      "title": "NixOS Hyprland Workstation",
+      "href": "https://github.com/nvtank/nixos-hyprland-workstation",
+      "language": "Nix",
+      "updatedAt": "2026-10-26",
+      "category": "Cloud / Systems"
+    }
+  ]
+}
