@@ -1,0 +1,991 @@
+/* Identity-led entrance. The page remains readable without JavaScript. */
+body:has(.intro-screen) {
+  overflow: hidden;
+}
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  color: var(--paper);
+  overflow: clip;
+}
+.intro-curtains {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.intro-curtain {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  margin-right: -1px;
+}
+.intro-content {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  min-height: 560px;
+  padding: 30px 4.5vw;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.intro-content button {
+  pointer-events: auto;
+}
+.intro-topline,
+.intro-bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.intro-topline {
+  border-top: 1px solid #f6f3eb44;
+  padding-top: 15px;
+}
+.intro-topline button {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  border: 1px solid #f6f3eb55;
+  padding: 13px 17px;
+  min-height: 44px;
+  background: none;
+  color: var(--paper);
+}
+.intro-name {
+  font-family: var(--font-heading);
+  font-size: clamp(75px, 14.2vw, 245px);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+  margin-top: 8svh;
+}
+.intro-name-mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.intro-name-mask:nth-child(2) {
+  padding-left: 10vw;
+  color: var(--orange);
+}
+.intro-name-inner {
+  display: block;
+  white-space: nowrap;
+  transform-origin: left bottom;
+}
+.intro-name-inner > span {
+  color: var(--yellow);
+}
+.intro-role-mask {
+  overflow: clip;
+  margin: 22px 0 0 10vw;
+}
+.intro-role-inner {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.7vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.intro-service-cluster {
+  position: absolute;
+  right: 6vw;
+  bottom: 13svh;
+  width: 190px;
+  height: 190px;
+  perspective: 900px;
+}
+.intro-orbit-ring {
+  position: absolute;
+  inset: -20px;
+  width: 230px;
+  height: 230px;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1;
+  opacity: 0.25;
+}
+.intro-service-tile {
+  position: absolute;
+  padding: 9px;
+  background: var(--paper);
+  width: 78px;
+  height: 78px;
+  box-shadow: 0 10px 25px #0003;
+}
+.intro-service-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.intro-service-0 {
+  left: 10px;
+  top: 0;
+  rotate: -12deg;
+}
+.intro-service-1 {
+  right: 0;
+  top: 28px;
+  rotate: 15deg;
+}
+.intro-service-2 {
+  left: 0;
+  bottom: 0;
+  rotate: 8deg;
+}
+.intro-service-3 {
+  right: 13px;
+  bottom: -10px;
+  rotate: -18deg;
+}
+.intro-counter {
+  position: absolute;
+  left: 4.5vw;
+  bottom: 11svh;
+  font-family: var(--font-heading);
+  font-size: clamp(90px, 13vw, 210px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.09em;
+  color: var(--yellow);
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+.intro-counter small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1.3;
+  padding-bottom: 8px;
+  color: var(--paper);
+}
+.intro-bottomline {
+  margin-top: auto;
+  border-top: 1px solid #f6f3eb44;
+  padding-top: 19px;
+}
+.intro-bottomline > span:first-child {
+  min-width: 200px;
+}
+.intro-progress {
+  --intro-progress: 0%;
+  height: 2px;
+  flex: 1;
+  background: #f6f3eb33;
+  max-width: 45%;
+}
+.intro-progress i {
+  display: block;
+  width: var(--intro-progress);
+  height: 100%;
+  background: var(--orange);
+}
+/* The name and profession now own the first spread. */
+.identity-hero {
+  min-height: 100svh;
+}
+.identity-hero .hero-title {
+  font-size: clamp(95px, 14.5vw, 270px);
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  padding: 35px 0 10px;
+  margin-top: 10px;
+}
+.identity-hero .hero-line-one .text-word {
+  color: var(--ink);
+}
+.identity-hero .hero-line-two {
+  padding-left: 10vw;
+}
+.identity-hero .hero-line-two .text-word {
+  color: var(--orange);
+}
+.hero-role-display {
+  font-family: var(--font-heading);
+  font-size: clamp(35px, 5.8vw, 105px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  margin: 8px 0 12px;
+}
+.hero-role-display .text-line {
+  white-space: nowrap;
+}
+.hero-role-display .text-space {
+  width: 0.2em;
+}
+.hero-tagline {
+  font-size: 9px;
+  letter-spacing: 0.01em;
+}
+.identity-hero .hero-bottom {
+  padding: 26px 0 35px;
+}
+.identity-hero .hero-bottom > p {
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: 8vw;
+}
+.identity-hero .hero-orbit {
+  width: 105px;
+  height: 105px;
+  right: 2.8vw;
+  bottom: 19%;
+}
+.identity-hero .hero-star {
+  left: auto;
+  right: 5vw;
+  top: auto;
+  bottom: 35%;
+  width: 5vw;
+  height: 5vw;
+}
+.identity-hero .hero-meta > span:first-child {
+  font-size: 9px;
+}
+/* An isolated layout prevents old display-span positioning from affecting the atlas. */
+.aws-atlas {
+  --atlas-progress: 0;
+  background: #eee7d9;
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+}
+.aws-atlas-viewport {
+  position: relative;
+  overflow: clip;
+  padding: 35px 4.5vw 45px;
+}
+.aws-atlas-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  position: relative;
+  z-index: 3;
+}
+.aws-atlas-reading {
+  height: 2px;
+  width: 120px;
+  background: #25241f33;
+  display: none;
+  overflow: hidden;
+}
+.aws-atlas-reading i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--orange);
+  transform: scaleX(var(--atlas-progress));
+  transform-origin: left;
+}
+.aws-atlas-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  z-index: 2;
+}
+.aws-atlas-intro {
+  position: relative;
+  padding: 70px 0 85px;
+  isolation: isolate;
+}
+.aws-atlas-wordmark {
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  width: 85px;
+  height: 54px;
+  margin-bottom: 35px;
+}
+.aws-atlas-intro h2 {
+  font-size: clamp(70px, 11vw, 150px);
+  line-height: 1.06;
+  letter-spacing: -0.07em;
+  margin: 0;
+}
+.aws-atlas-intro h2 > .text-line {
+  display: block;
+  position: static;
+  inset: auto;
+  float: none;
+  margin: 0;
+  padding: 0 0 0.08em;
+  line-height: 1.06;
+}
+.aws-atlas-intro h2 > .text-line:last-child {
+  color: var(--orange);
+}
+.aws-atlas-intro p {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  margin-top: 30px;
+}
+.aws-atlas-hint {
+  display: block;
+  font-size: 9px;
+  margin-top: 35px;
+}
+.aws-intro-route {
+  position: absolute;
+  right: 0;
+  bottom: 50px;
+  width: 38%;
+  height: 150px;
+  fill: var(--orange);
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 5 7;
+  opacity: 0.5;
+  z-index: -1;
+}
+.aws-atlas-slot {
+  perspective: 1200px;
+  position: relative;
+  width: min(650px, 92%);
+  padding: 35px 0 70px;
+  margin-right: auto;
+  isolation: isolate;
+}
+.aws-atlas-slot:nth-of-type(odd) {
+  margin-left: auto;
+  margin-right: 0;
+}
+.aws-card-motion {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateY(var(--card-offset)) rotate(var(--card-angle));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.aws-pointer-card {
+  perspective: 1300px;
+}
+.aws-skill-card {
+  position: relative;
+  min-height: 550px;
+  padding: 26px 30px 30px;
+  border: 1px solid #25241f4d;
+  background: var(--paper);
+  box-shadow:
+    15px 20px 0 #25241f0a,
+    0 30px 65px #25241f14;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border-radius: 3px;
+}
+.aws-skill-card-0 {
+  background: var(--orange);
+}
+.aws-skill-card-1 {
+  background: var(--paper);
+}
+.aws-skill-card-2 {
+  background: var(--red);
+  color: var(--paper);
+}
+.aws-skill-card-3 {
+  background: var(--yellow);
+}
+.aws-card-eyeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 15px;
+  font-size: 9px;
+  position: relative;
+  z-index: 1;
+}
+.aws-card-visual {
+  position: relative;
+  height: 200px;
+  flex-shrink: 0;
+  margin: 10px 0 10px;
+  perspective: 1000px;
+}
+.aws-card-serial {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-heading);
+  font-size: 190px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.1em;
+  opacity: 0.13;
+}
+.aws-card-wiring {
+  position: absolute;
+  inset: 25px 0 0;
+  width: 95%;
+  height: 160px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  opacity: 0.22;
+}
+.aws-card-wiring path {
+  fill: none;
+  stroke-dasharray: 5 8;
+}
+.aws-logo-float {
+  position: absolute;
+  right: 8px;
+  top: 23px;
+  width: 142px;
+  padding: 14px 14px 12px;
+  background: var(--paper);
+  border: 1px solid #25241f33;
+  box-shadow: 9px 14px 0 #25241f16;
+  transform: rotate(12deg);
+  transform-style: preserve-3d;
+  color: var(--ink);
+  z-index: 2;
+}
+.aws-logo-float img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.aws-logo-float > span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+.aws-card-copy {
+  position: relative;
+  z-index: 1;
+}
+.aws-skill-card h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(35px, 4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  white-space: pre-line;
+  margin: 0;
+}
+.aws-skill-card p {
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 16px;
+}
+.aws-card-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 25px;
+  margin-top: auto;
+}
+.aws-card-skills > span {
+  border: 1px solid currentColor;
+  padding: 5px 10px;
+  border-radius: 50px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.4;
+}
+.aws-atlas-end {
+  display: none;
+}
+.aws-atlas-floor {
+  position: absolute;
+  inset: 25% -30% -50%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#25241f18 1px, transparent 1px),
+    linear-gradient(90deg, #25241f18 1px, transparent 1px);
+  background-size: 70px 70px;
+  opacity: 0.4;
+  transform: perspective(850px) rotateX(66deg);
+  transform-origin: center top;
+  z-index: 0;
+}
+.aws-atlas-bottomline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 9px;
+  z-index: 3;
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .aws-atlas[data-horizontal="true"] .aws-atlas-viewport {
+    height: calc(100svh - 88px);
+    min-height: 650px;
+    padding: 0;
+    perspective: 1800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-topline {
+    position: absolute;
+    top: 24px;
+    left: 4.5vw;
+    right: 4.5vw;
+    font-size: 10px;
+    z-index: 4;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-reading {
+    display: block;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-track {
+    flex-direction: row;
+    width: max-content;
+    height: 100%;
+    align-items: center;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-intro {
+    width: 42vw;
+    flex-shrink: 0;
+    height: 100%;
+    padding: 110px 4.5vw 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-wordmark {
+    margin-bottom: 30px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-intro h2 {
+    font-size: clamp(75px, 8.6vw, 145px);
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-intro p {
+    font-size: clamp(16px, 1.45vw, 24px);
+    margin-top: 24px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-hint {
+    margin-top: 28px;
+    font-size: 9px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-intro-route {
+    width: 70%;
+    right: -8%;
+    bottom: 8%;
+    height: 130px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-slot {
+    width: 56vw;
+    flex-shrink: 0;
+    height: 100%;
+    margin: 0;
+    padding: 80px 4vw 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1500px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-card-motion {
+    width: 100%;
+    max-width: 650px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-skill-card {
+    min-height: 0;
+    height: clamp(530px, 68svh, 650px);
+    padding: 26px 30px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-card-visual {
+    height: clamp(140px, 20svh, 210px);
+  }
+  .aws-atlas[data-horizontal="true"] .aws-card-serial {
+    font-size: clamp(140px, 18svh, 190px);
+  }
+  .aws-atlas[data-horizontal="true"] .aws-logo-float {
+    width: clamp(108px, 12svh, 142px);
+    top: 8px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-logo-float > span {
+    font-size: 8px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-skill-card h3 {
+    font-size: clamp(35px, 3.8vw, 60px);
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-bottomline {
+    position: absolute;
+    bottom: 22px;
+    left: 4.5vw;
+    right: 4.5vw;
+    font-size: 9px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-end {
+    width: 24vw;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5vw 0 1vw;
+  }
+  .aws-atlas-end > span {
+    font-family: var(--font-heading);
+    font-size: 4.7vw;
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 0.95;
+    color: var(--red);
+  }
+}
+@media (max-width: 999px) {
+  .identity-hero .hero-title {
+    font-size: 14.2vw;
+  }
+  .hero-role-display {
+    font-size: 5.7vw;
+  }
+  .identity-hero .hero-bottom > p {
+    margin-right: 0;
+  }
+  .identity-hero .hero-orbit {
+    display: none;
+  }
+  .intro-name {
+    margin-top: 10svh;
+  }
+  .intro-service-cluster {
+    width: 150px;
+    height: 150px;
+  }
+  .intro-service-tile {
+    width: 65px;
+    height: 65px;
+  }
+  .intro-orbit-ring {
+    width: 190px;
+    height: 190px;
+  }
+  .intro-counter {
+    font-size: 18vw;
+  }
+  .aws-atlas-intro h2 {
+    font-size: 13vw;
+  }
+  .aws-atlas-slot {
+    width: 86%;
+  }
+  .aws-skill-card h3 {
+    font-size: 7vw;
+  }
+  .aws-atlas-topline {
+    font-size: 9px;
+  }
+  .aws-skill-card {
+    padding: 25px 30px;
+    min-height: 590px;
+  }
+  .aws-atlas-hint:after {
+    content: " ↓";
+  }
+}
+@media (max-width: 699px) {
+  .intro-content {
+    padding: 22px 5vw;
+    min-height: 540px;
+  }
+  .intro-topline {
+    font-size: 7px;
+    gap: 12px;
+    padding-top: 10px;
+  }
+  .intro-topline button {
+    font-size: 7px;
+    padding: 10px 12px;
+  }
+  .intro-name {
+    font-size: 14vw;
+    margin-top: 14svh;
+    line-height: 1.02;
+  }
+  .intro-name-mask:nth-child(2) {
+    padding-left: 5vw;
+  }
+  .intro-role-mask {
+    margin: 25px 0 0 5vw;
+  }
+  .intro-role-inner {
+    font-size: 4.8vw;
+    letter-spacing: -0.045em;
+  }
+  .intro-counter {
+    left: 5vw;
+    bottom: 18svh;
+    font-size: 28vw;
+    gap: 13px;
+  }
+  .intro-counter small {
+    font-size: 8px;
+    padding-bottom: 2px;
+  }
+  .intro-service-cluster {
+    right: 7vw;
+    bottom: 18svh;
+    width: 105px;
+    height: 105px;
+  }
+  .intro-service-tile {
+    width: 47px;
+    height: 47px;
+    padding: 5px;
+  }
+  .intro-service-1 {
+    top: 10px;
+  }
+  .intro-service-3 {
+    right: 0;
+    bottom: -4px;
+  }
+  .intro-orbit-ring {
+    inset: -14px;
+    width: 135px;
+    height: 135px;
+  }
+  .intro-bottomline {
+    flex-wrap: wrap;
+    font-size: 7px;
+    gap: 14px;
+    padding-top: 15px;
+  }
+  .intro-bottomline > span:first-child {
+    min-width: 0;
+  }
+  .intro-bottomline > span:last-child {
+    margin-left: auto;
+  }
+  .intro-progress {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+  .identity-hero {
+    min-height: 740px;
+    padding-top: 110px;
+  }
+  .identity-hero .hero-title {
+    font-size: 14.6vw;
+    line-height: 1.04;
+    letter-spacing: -0.075em;
+    padding: 65px 0 24px;
+    margin-top: 0;
+  }
+  .identity-hero .hero-line-two {
+    padding-left: 4vw;
+  }
+  .hero-role-display {
+    font-size: 7.1vw;
+    line-height: 1.15;
+    margin: 8px 0 20px;
+    letter-spacing: -0.055em;
+  }
+  .hero-role-display .text-space {
+    width: 0.16em;
+  }
+  .hero-tagline {
+    font-size: 7px;
+    line-height: 1.65;
+    max-width: 250px;
+  }
+  .identity-hero .hero-star {
+    display: none;
+  }
+  .identity-hero .hero-bottom {
+    margin-top: auto;
+    gap: 30px;
+    padding: 65px 0 32px;
+  }
+  .identity-hero .hero-bottom > p {
+    font-size: 14px;
+    max-width: 270px;
+    margin: 0;
+  }
+  .identity-hero .hero-meta > span:first-child {
+    font-size: 7px;
+    max-width: 130px;
+  }
+  .identity-hero .hero-meta > span:nth-child(2) {
+    display: none;
+  }
+  .aws-atlas-viewport {
+    padding: 25px 5vw 35px;
+  }
+  .aws-atlas-topline {
+    font-size: 7px;
+    gap: 15px;
+  }
+  .aws-atlas-topline > span:nth-child(2) {
+    max-width: 100px;
+    text-align: right;
+  }
+  .aws-atlas-intro {
+    padding: 55px 0 60px;
+  }
+  .aws-atlas-wordmark {
+    width: 75px;
+    height: 45px;
+    margin-bottom: 25px;
+  }
+  .aws-atlas-intro h2 {
+    font-size: 20vw;
+    line-height: 1.06;
+  }
+  .aws-atlas-intro p {
+    font-size: 22px;
+    margin-top: 25px;
+  }
+  .aws-atlas-hint {
+    font-size: 8px;
+    margin-top: 30px;
+    max-width: 80%;
+  }
+  .aws-intro-route {
+    right: -5%;
+    width: 58%;
+    height: 95px;
+    bottom: 45px;
+    opacity: 0.3;
+  }
+  .aws-atlas-slot {
+    width: 91%;
+    padding: 22px 0 50px;
+  }
+  .aws-skill-card {
+    min-height: 520px;
+    padding: 22px 22px 26px;
+  }
+  .aws-card-eyeline {
+    font-size: 8px;
+  }
+  .aws-card-visual {
+    height: 165px;
+    margin: 12px 0 15px;
+  }
+  .aws-card-serial {
+    font-size: 155px;
+  }
+  .aws-logo-float {
+    right: 0;
+    top: 15px;
+    width: 108px;
+    padding: 10px;
+  }
+  .aws-logo-float > span {
+    font-size: 7px;
+    margin-top: 8px;
+  }
+  .aws-skill-card h3 {
+    font-size: 10.8vw;
+    line-height: 1.05;
+  }
+  .aws-skill-card p {
+    font-size: 11px;
+    margin-top: 14px;
+  }
+  .aws-card-skills {
+    gap: 6px;
+    padding-top: 25px;
+  }
+  .aws-card-skills > span {
+    font-size: 8px;
+    padding: 5px 8px;
+  }
+  .aws-atlas-bottomline {
+    font-size: 7px;
+    gap: 18px;
+    padding-top: 15px;
+  }
+  .aws-atlas-bottomline > span:last-child {
+    max-width: 150px;
+    text-align: right;
+  }
+}
+@media (max-height: 760px) and (min-width: 1000px) {
+  .intro-name {
+    font-size: 11.8vw;
+    margin-top: 4svh;
+  }
+  .intro-counter {
+    font-size: 10vw;
+    bottom: 12svh;
+  }
+  .intro-service-cluster {
+    width: 135px;
+    height: 135px;
+    bottom: 12svh;
+  }
+  .intro-service-tile {
+    width: 60px;
+    height: 60px;
+  }
+  .intro-orbit-ring {
+    width: 175px;
+    height: 175px;
+  }
+  .identity-hero .hero-title {
+    font-size: 12.8vw;
+  }
+  .hero-role-display {
+    font-size: 5vw;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-viewport {
+    min-height: 600px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-skill-card {
+    height: 490px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-card-visual {
+    height: 135px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-logo-float {
+    width: 95px;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-skill-card h3 {
+    font-size: 3.3vw;
+  }
+  .aws-atlas[data-horizontal="true"] .aws-atlas-intro h2 {
+    font-size: 8vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen {
+    display: none;
+  }
+  .aws-card-motion,
+  .aws-logo-float {
+    transform: none !important;
+  }
+  .aws-atlas-slot {
+    width: min(650px, 100%);
+    margin: 0 auto !important;
+    padding-bottom: 35px;
+  }
+  .aws-atlas-floor {
+    transform: none;
+    opacity: 0.15;
+  }
+  .aws-atlas-intro h2 > .text-line {
+    position: static !important;
+    display: block !important;
+  }
+  .hero-role-display {
+    transform: none !important;
+  }
+}

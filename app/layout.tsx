@@ -2,16 +2,16 @@ import type { Metadata, Viewport } from "next";
 import {
   Be_Vietnam_Pro,
   JetBrains_Mono,
-  Playfair_Display,
+  Space_Grotesk,
 } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
 import "./globals.css";
+import "../styles/experience.css";
+import "../styles/entrance-and-cloud.css";
 
-const playfair = Playfair_Display({
+const display = Space_Grotesk({
   subsets: ["latin", "latin-ext", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
   title: {
-    default: "Nguyen Van Tuan Anh | Cloud/DevOps & Full-Stack Developer",
+    default: "Nguyen Van Tuan Anh | Cloud/DevOps Engineer",
     template: "%s · NVT",
   },
   description:
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a271d",
+  themeColor: "#f6f3eb",
 };
 
 export default function RootLayout({
@@ -75,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${beVietnam.variable} ${jetbrains.variable}`}
+      className={`${display.variable} ${beVietnam.variable} ${jetbrains.variable}`}
     >
       <body>
         <AppProviders>{children}</AppProviders>

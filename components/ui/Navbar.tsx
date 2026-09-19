@@ -1,200 +1,213 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { copy } from "@/content/i18n";
-import { navigation, profile } from "@/content/site";
-import { GooeyNav } from "@/components/reactbits/GooeyNav";
-import { StaggeredMenu } from "@/components/reactbits/StaggeredMenu";
-import { SoundToggle } from "./SoundToggle";
-import { LeafIcon } from "./Icons";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { profile } from "@/content/site";
 
-/** Below this the bar always shows — hiding it over the hero would just look broken. */
-const REVEAL_ZONE = 140;
-/** Travel needed before a direction change counts, so trackpad jitter can't flicker the bar. */
-const DIRECTION_THRESHOLD = 6;
-
-const SOCIALS = [
-  { label: "GitHub", href: profile.github },
-  { label: "LinkedIn", href: profile.linkedin },
-  { label: "Email", href: `mailto:${profile.email}` },
-];
+const links = [
+  ["About", "about"],
+  ["Expertise", "skills"],
+  ["Selected work", "projects"],
+  ["Repositories", "repositories"],
+  ["Field notes", "field-notes"],
+  ["Recognition", "awards"],
+  ["Let's talk", "contact"],
+] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const progressRef = useRef<HTMLSpanElement>(null);
-  const lastYRef = useRef(0);
-  const frameRef = useRef(0);
-  const openRef = useRef(false);
-  const content = copy.nav;
-
-  openRef.current = open;
-
-  const items = useMemo(
-    () =>
-      navigation.map((item) => ({
-        label: item.label,
-        href: item.href,
-        id: item.href.slice(item.href.indexOf("#") + 1),
-      })),
-    [],
-  );
+  const panel = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const currentChapter = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const close = () => setOpen(false);
-    window.addEventListener("resize", close);
-    return () => window.removeEventListener("resize", close);
-  }, []);
-
-  useEffect(() => {
-    lastYRef.current = window.scrollY;
-
-    const measure = () => {
-      const doc = document.documentElement;
-      const y = Math.max(0, window.scrollY);
-      const max = doc.scrollHeight - doc.clientHeight;
-
-      // Progress changes on every tick — write it straight to the node, never through state.
-      if (progressRef.current) {
-        const ratio = max > 0 ? Math.min(1, y / max) : 0;
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
-
-      setScrolled(y > 12);
-
-      const delta = y - lastYRef.current;
-      if (Math.abs(delta) >= DIRECTION_THRESHOLD) {
-        lastYRef.current = y;
-        // Scrolling down hides; up reveals. The open mobile sheet pins it down either way.
-        setHidden(!openRef.current && y > REVEAL_ZONE && delta > 0);
-      } else if (y <= REVEAL_ZONE) {
-        setHidden(false);
-      }
-    };
-
-    const schedule = () => {
-      window.cancelAnimationFrame(frameRef.current);
-      frameRef.current = window.requestAnimationFrame(measure);
-    };
-
-    measure();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    return () => {
-      window.cancelAnimationFrame(frameRef.current);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
-
-  // Scroll spy: the gooey pill follows whichever section is centred.
-  useEffect(() => {
-    const sections = items
-      .map((item) => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => Boolean(section));
-    if (!sections.length) return;
-
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    const context = gsap.context(() => {
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.to(header.current, {
+          "--nav-morph": 1,
+          ease: "none",
+          scrollTrigger: { start: 70, end: 420, scrub: 0.45 },
+        });
+        gsap.to(".nav-reading-line", {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            start: 0,
+            end: "max",
+            scrub: true,
+            onUpdate: (self) => {
+              if (header.current)
+                header.current.dataset.direction =
+                  self.direction > 0 ? "down" : "up";
+            },
+          },
+        });
+      });
+    }, header);
+    const sections = [
+      ...document.querySelectorAll<HTMLElement>(
+        "main section[id], main footer[id]",
+      ),
+    ];
     const observer = new IntersectionObserver(
       (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              Math.abs(a.boundingClientRect.top) -
-              Math.abs(b.boundingClientRect.top),
-          )[0];
-        if (!current) return;
-        const index = items.findIndex((item) => item.id === current.target.id);
-        if (index >= 0) setActiveIndex(index);
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible && currentChapter.current)
+          currentChapter.current.textContent = visible.target.id.replaceAll(
+            "-",
+            " ",
+          );
       },
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
+      { rootMargin: "-15% 0px -65% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [items]);
+    return () => {
+      observer.disconnect();
+      media.revert();
+      context.revert();
+    };
+  }, []);
 
-  // Opening the menu must bring the bar back into view.
   useEffect(() => {
-    if (open) setHidden(false);
+    if (!open || !panel.current) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const root = panel.current;
+    const toggleButton = toggle.current;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        root,
+        { clipPath: "inset(0 0 100% 0)" },
+        {
+          clipPath: "inset(0 0 0% 0)",
+          duration: reduce ? 0 : 0.65,
+          ease: "power4.inOut",
+        },
+      );
+      gsap.fromTo(
+        ".menu-link",
+        { yPercent: 110, rotate: 4 },
+        {
+          yPercent: 0,
+          rotate: 0,
+          stagger: 0.055,
+          duration: reduce ? 0 : 0.7,
+          ease: "power4.out",
+          delay: reduce ? 0 : 0.2,
+        },
+      );
+    }, root);
+    root.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Tab") return;
+      const items = [
+        toggle.current,
+        ...root.querySelectorAll<HTMLAnchorElement>("a"),
+      ].filter(Boolean) as HTMLElement[];
+      const first = items[0],
+        last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      }
+      if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      context.revert();
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+      toggleButton?.focus({ preventScroll: true });
+    };
   }, [open]);
 
   return (
     <>
-      {/* Kept outside <header>: the header is transformed when hidden, and a transformed
-          ancestor would break this element's position: fixed. */}
-      <span
-        ref={progressRef}
-        className="nav-progress"
-        role="progressbar"
-        aria-label={content.progress}
-        aria-hidden="true"
-      />
       <header
-        className={`site-header${scrolled ? " is-scrolled" : ""}${
-          hidden ? " is-hidden" : ""
-        }`}
+        ref={header}
+        className={`site-header ${open ? "menu-is-open" : ""}`}
       >
-        <nav className="nav-shell" aria-label={content.aria}>
-          <Link className="brand" href="/#hero" aria-label={content.home}>
-            <span className="brand-mark" aria-hidden="true">
-              <LeafIcon />
-            </span>
-            <span className="brand-meta">
-              <strong>nvtank</strong>
-            </span>
-          </Link>
-
-          <div id="primary-navigation" className="nav-links">
-            <GooeyNav
-              items={items}
-              activeIndex={activeIndex}
-              particleCount={13}
-              particleDistances={[78, 10]}
-              particleR={90}
-              animationTime={560}
-              colors={[1, 2, 3, 1, 2, 4, 1, 3]}
-            />
-          </div>
-
-          <div className="nav-tools">
-            <SoundToggle />
-            <button
-              type="button"
-              className={`nav-toggle${open ? " is-open" : ""}`}
-              aria-expanded={open}
-              aria-controls="staggered-menu-panel"
-              aria-label={open ? content.close : content.open}
-              onClick={() => setOpen((value) => !value)}
-            >
-              <span className="nav-toggle-label" aria-hidden="true">
-                {open ? "Close" : "Menu"}
-              </span>
-              <span className="nav-toggle-icon" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-            </button>
-          </div>
-        </nav>
+        <span className="nav-reading-line" aria-hidden="true" />
+        <Link
+          href="/#home"
+          className="wordmark"
+          aria-label="NVT — back to top"
+          onClick={() => setOpen(false)}
+        >
+          nvt<span>®</span>
+        </Link>
+        <span className="header-role">
+          CLOUD/DEVOPS ENGINEER
+          <br />
+          XBRAIN · DA NANG
+        </span>
+        <span className="header-chapter">
+          <span aria-hidden="true">↘</span>
+          <span ref={currentChapter}>home</span>
+        </span>
+        <a className="header-contact" href={`mailto:${profile.email}`}>
+          LET’S TALK <span>↗</span>
+        </a>
+        <button
+          ref={toggle}
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls={open ? "site-menu" : undefined}
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+        >
+          <span>{open ? "CLOSE" : "MENU"}</span>
+          <span className="menu-symbol" aria-hidden="true">
+            {open ? "−" : "+"}
+          </span>
+        </button>
       </header>
-
-      <StaggeredMenu
-        open={open}
-        onClose={() => setOpen(false)}
-        items={items.map((item) => ({
-          label: item.label,
-          href: item.href,
-          ariaLabel: item.label,
-        }))}
-        socialItems={SOCIALS}
-        position="right"
-        colors={["#12372a", "#2d6a4f"]}
-        accentColor="#f2b84b"
-      />
+      {open && (
+        <div
+          className="menu-panel"
+          id="site-menu"
+          ref={panel}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation"
+          data-lenis-prevent
+        >
+          <nav aria-label="Primary navigation">
+            {links.map(([label, id], i) => (
+              <div className="menu-line" key={id}>
+                <Link
+                  className="menu-link"
+                  href={`/#${id}`}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="menu-index">0{i + 1}</span>
+                  {label}
+                  <span className="menu-arrow">↗</span>
+                </Link>
+              </div>
+            ))}
+          </nav>
+          <div className="menu-bottom">
+            <span>DA NANG, VIET NAM · UTC+7</span>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              GITHUB ↗
+            </a>
+            <a href={`mailto:${profile.email}`}>{profile.email} ↗</a>
+          </div>
+        </div>
+      )}
     </>
   );
 }

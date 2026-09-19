@@ -1,11 +1,4 @@
-import { HeroSection } from "@/components/sections/HeroSection";
-import { LazySections } from "@/components/sections/LazySections";
-
+import { Portfolio } from "@/components/sections/Portfolio";
 export default function HomePage() {
-  return (
-    <main id="main-content">
-      <HeroSection />
-      <LazySections />
-    </main>
-  );
+  return <Portfolio />;
 }

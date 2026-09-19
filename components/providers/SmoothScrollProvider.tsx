@@ -1,71 +1,51 @@
 "use client";
-
 import { type ReactNode, useEffect } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "lenis/dist/lenis.css";
 
-type SmoothScrollProviderProps = {
-  children: ReactNode;
-};
-
-export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const compactViewport = window.matchMedia("(max-width: 767px)");
-    if (media.matches || compactViewport.matches) return;
-
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-
-    void Promise.all([import("lenis"), import("@/lib/animation")]).then(
-      ([lenisModule, animationModule]) => {
-        if (cancelled) return;
-        const { gsap, ScrollTrigger } = animationModule.registerGsap();
-        const lenis = new lenisModule.default({
-          duration: 1.05,
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    media.add(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const lenis = new Lenis({
+          duration: 1.1,
           smoothWheel: true,
           syncTouch: false,
+          anchors: { offset: -88 },
           wheelMultiplier: 0.9,
         });
-
         const update = (time: number) => lenis.raf(time * 1000);
-        const refresh = () => lenis.resize();
-
         lenis.on("scroll", ScrollTrigger.update);
+        const wrap = (event: Event) =>
+          lenis.scrollTo((event as CustomEvent<{ top: number }>).detail.top, {
+            immediate: true,
+          });
+        window.addEventListener("portfolio:wrap", wrap);
         gsap.ticker.add(update);
         gsap.ticker.lagSmoothing(0);
-
-        ScrollTrigger.scrollerProxy(document.documentElement, {
-          scrollTop(value?: number) {
-            if (typeof value === "number") {
-              lenis.scrollTo(value, { immediate: true });
-            }
-            return lenis.scroll;
-          },
-          getBoundingClientRect() {
-            return {
-              top: 0,
-              left: 0,
-              width: window.innerWidth,
-              height: window.innerHeight,
-            };
-          },
-          pinType: "fixed",
+        const modalObserver = new MutationObserver(() => {
+          if (document.body.style.overflow === "hidden") lenis.stop();
+          else lenis.start();
         });
-
-        ScrollTrigger.addEventListener("refresh", refresh);
-        ScrollTrigger.refresh();
-        dispose = () => {
-          ScrollTrigger.removeEventListener("refresh", refresh);
+        modalObserver.observe(document.body, {
+          attributes: true,
+          attributeFilter: ["style"],
+        });
+        if (document.body.style.overflow === "hidden") lenis.stop();
+        return () => {
+          modalObserver.disconnect();
           gsap.ticker.remove(update);
+          window.removeEventListener("portfolio:wrap", wrap);
           lenis.destroy();
         };
       },
     );
-
-    return () => {
-      cancelled = true;
-      dispose?.();
-    };
+    return () => media.revert();
   }, []);
-
   return children;
 }
