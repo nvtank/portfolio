@@ -1,9 +1,7 @@
 import { ImageResponse } from "next/og";
-
 export const alt = "Nguyen Van Tuan Anh — From code to cloud";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -12,77 +10,53 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          position: "relative",
-          overflow: "hidden",
-          background: "linear-gradient(135deg, #061b14, #12372a 58%, #2d6a4f)",
-          color: "#fff8e7",
-          padding: "74px 82px",
-          fontFamily: "serif",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          background: "#f6f3eb",
+          color: "#25241f",
+          padding: "45px 55px",
+          fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
             justifyContent: "space-between",
-            width: "68%",
-            zIndex: 2,
+            fontSize: 18,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              fontFamily: "monospace",
-              letterSpacing: "0.18em",
-              color: "#95d5b2",
-              fontSize: 21,
-            }}
-          >
-            NGUYEN VAN TUAN ANH · PORTFOLIO
+          <span>NGUYEN VAN TUAN ANH</span>
+          <span>FULL-STACK / DEVOPS / CLOUD</span>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 135,
+            fontWeight: 900,
+            letterSpacing: -9,
+            lineHeight: 0.95,
+          }}
+        >
+          <div style={{ display: "flex" }}>
+            FROM <span style={{ color: "#f45126", marginLeft: 25 }}>CODE</span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 74, lineHeight: 1.02 }}>
-              From code to cloud.
-            </div>
-            <div
-              style={{
-                display: "flex",
-                marginTop: 26,
-                fontFamily: "sans-serif",
-                color: "#d8f3dc",
-                fontSize: 25,
-              }}
-            >
-              Full-stack · DevOps/CloudOps · Data · AI
-            </div>
+          <div style={{ display: "flex", color: "#d93128", marginLeft: 115 }}>
+            TO CLOUD.
           </div>
         </div>
         <div
           style={{
-            position: "absolute",
-            width: 430,
-            height: 430,
-            borderRadius: "50%",
-            right: -30,
-            top: 90,
-            background:
-              "radial-gradient(circle at 45% 35%, #ffd980, #40916c 34%, #0a271d 72%)",
-            border: "2px solid rgba(255,248,231,.25)",
-            boxShadow: "0 0 100px rgba(242,184,75,.25)",
+            display: "flex",
+            justifyContent: "space-between",
+            borderTop: "1px solid #25241f",
+            paddingTop: 20,
+            fontSize: 18,
           }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            width: 360,
-            height: 120,
-            borderRadius: "50%",
-            right: 5,
-            bottom: 34,
-            background: "#061b14",
-            transform: "rotate(-5deg)",
-          }}
-        />
+        >
+          <span>FROM THE FIRST COMMIT TO THE BIGGER PICTURE.</span>
+          <span>NVT®</span>
+        </div>
       </div>
     ),
     size,
