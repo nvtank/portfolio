@@ -1,4 +1,9 @@
-import { Portfolio } from "@/components/sections/Portfolio";
+import { Exhibition } from "@/components/showcase/Exhibition";
+import { Screening } from "@/components/showcase/Film";
 export default function HomePage() {
-  return <Portfolio />;
+  return (
+    <Screening>
+      <Exhibition />
+    </Screening>
+  );
 }

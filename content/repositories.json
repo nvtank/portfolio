@@ -215,7 +215,7 @@
     },
     {
       "repo": "Collect_Facial_Data",
-      "title": "Facial Data Collector",
+      "title": "VKU Facial Expression Collector",
       "href": "https://github.com/nvtank/Collect_Facial_Data",
       "language": "Python",
       "updatedAt": "2026-04-22",
@@ -223,7 +223,7 @@
     },
     {
       "repo": "DataWareHouse_Emotion",
-      "title": "Emotion Data Warehouse",
+      "title": "CelebA Emotion Data Warehouse",
       "href": "https://github.com/nvtank/DataWareHouse_Emotion",
       "language": "HTML",
       "updatedAt": "2025-12-10",
@@ -231,7 +231,7 @@
     },
     {
       "repo": "QuizzWebsite",
-      "title": "Quiz Website",
+      "title": "Quiz Learning Platform",
       "href": "https://github.com/nvtank/QuizzWebsite",
       "language": "TypeScript",
       "updatedAt": "2025-05-22",
@@ -239,7 +239,7 @@
     },
     {
       "repo": "ManageInternet",
-      "title": "Manage Internet",
+      "title": "Internet Café Manager",
       "href": "https://github.com/nvtank/ManageInternet",
       "language": "Java",
       "updatedAt": "2025-12-23",
@@ -271,7 +271,7 @@
     },
     {
       "repo": "lab-ex-aws-w5",
-      "title": "AWS Lab · Week 5",
+      "title": "AWS Lab · Go & Gin",
       "href": "https://github.com/nvtank/lab-ex-aws-w5",
       "language": "Go",
       "updatedAt": "2026-05-15",

@@ -4,6 +4,9 @@ if (process.platform === "linux") {
   process.env.PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS ??= "1";
 }
 
+const localPort = process.env.PORTFOLIO_TEST_PORT === "3101" ? 3101 : 3100;
+const baseURL = `http://127.0.0.1:${localPort}`;
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: false,
@@ -11,7 +14,7 @@ export default defineConfig({
   expect: { timeout: 8_000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:3100",
+    baseURL,
     launchOptions: {
       args: ["--no-sandbox"],
       executablePath:
@@ -50,8 +53,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm start --hostname 127.0.0.1 --port 3100",
-    url: "http://127.0.0.1:3100",
+    command: `pnpm start --hostname 127.0.0.1 --port ${localPort}`,
+    url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,
   },

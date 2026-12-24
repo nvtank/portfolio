@@ -17,6 +17,11 @@ export const profile = {
   facebook: "https://www.facebook.com/tuan.anh.871341/",
 } as const;
 
+export const saa = {
+  title: "AWS Certified Solutions Architect – Associate",
+  href: "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+} as const;
+
 export const navigation = [
   { href: "/#about", label: "About" },
   { href: "/#skills", label: "Skills" },
@@ -279,21 +284,24 @@ export const projects: Project[] = [
   },
   {
     slug: "nixos-config",
-    title: "NixOS Configuration",
+    title: "NixOS Hyprland Workstation",
     description:
-      "A modular NixOS configuration managed with Flakes, providing a reproducible development environment for web, mobile, and systems programming.",
+      "A reproducible NixOS developer workstation with Hyprland and Quickshell, managed with Nix Flakes. GNOME remains available as a fallback.",
     period: "System Engineering",
-    tags: ["NixOS", "Nix Flakes", "Zsh", "Docker", "GNOME"],
+    tags: ["NixOS", "Hyprland", "Quickshell", "Nix Flakes", "GNOME"],
     links: [
-      { kind: "repository", href: "https://github.com/nvtank/NixOSConfig" },
+      {
+        kind: "repository",
+        href: "https://github.com/nvtank/nixos-hyprland-workstation",
+      },
     ],
     leafVariant: 1,
   },
   {
     slug: "keyhub",
-    title: "KeyHub",
+    title: "KeyHub Mechanical Keyboard Store",
     description:
-      "A full-stack platform built with Next.js 15 and MongoDB, integrating authentication, PayOS payments, Cloudinary media management, analytics dashboards, and 3D experiences.",
+      "A mechanical keyboard storefront with 3D product views, PayOS checkout and an analytics dashboard. The application uses Next.js, MongoDB and Cloudinary.",
     period: "Full-Stack Product",
     tags: ["Next.js", "MongoDB", "NextAuth", "PayOS", "Three.js"],
     links: [{ kind: "repository", href: "https://github.com/nvtank/KeyHub" }],

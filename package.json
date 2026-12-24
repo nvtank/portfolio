@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "test:e2e": "playwright test",
+    "test:gallery": "node --test tests/ribbon.test.mjs",
+    "build:films": "node scripts/films/build.mjs",
     "lighthouse": "lighthouse http://127.0.0.1:3100 --only-categories=performance,accessibility --chrome-flags='--headless --no-sandbox' --output=html --output-path=./lighthouse-report.html"
   },
   "dependencies": {
