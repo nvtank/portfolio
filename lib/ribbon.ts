@@ -99,13 +99,13 @@ export function hitContour(f: Frame, w: number, speed: number, look: number) {
     upper.push(
       Math.round(24 + x + skew) +
         "px " +
-        (16 - (amplitude - 0.022) * y * 100) / 1.32 +
+        ((16 - (amplitude - 0.022) * y * 100) / 1.32).toFixed(2) +
         "%",
     );
     lower.push(
       Math.round(24 + x - skew) +
         "px " +
-        (116 + (amplitude + 0.022) * y * 100) / 1.32 +
+        ((116 + (amplitude + 0.022) * y * 100) / 1.32).toFixed(2) +
         "%",
     );
   }

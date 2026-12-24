@@ -1,0 +1,326 @@
+{
+  "amxstore": {
+    "title": "Choosing a racket",
+    "base": "https://github.com/nvtank/AMxStore/blob/8a3dd85433fdf2369a2311a1186420e3af17d243/",
+    "steps": [
+      {
+        "name": "Compare models",
+        "path": "apps/mobile/src/screens/CompareScreen.tsx"
+      },
+      {
+        "name": "Ask the assistant",
+        "path": "apps/mobile/src/screens/AiConsultantScreen.tsx"
+      },
+      {
+        "name": "Review the order",
+        "path": "apps/mobile/src/screens/CheckoutScreen.tsx"
+      }
+    ]
+  },
+  "card-lenis": {
+    "title": "Layers of the scene",
+    "base": "https://github.com/nvtank/Card_Lenis/blob/29051ab53fbd09da7244ab80ca0c231b05e7d52e/",
+    "steps": [
+      {
+        "name": "Scroll controller",
+        "path": "src/hooks/useLenis.ts"
+      },
+      {
+        "name": "Depth and particles",
+        "path": "src/components/ScrollParticles.tsx"
+      },
+      {
+        "name": "Floating geometry",
+        "path": "src/components/FloatingThreeScene.tsx"
+      }
+    ]
+  },
+  "autoparts-android": {
+    "title": "From catalog to cart",
+    "base": "https://github.com/nvtank/AutoParts_Android/blob/5f73a1274ff77bcc8f05d20378da0c41fd9e1c67/",
+    "steps": [
+      {
+        "name": "Product list",
+        "path": "FrontEnd/app/src/main/java/com/example/frontend/ViewModel/ProductListViewModel.kt"
+      },
+      {
+        "name": "Part details",
+        "path": "FrontEnd/app/src/main/java/com/example/frontend/ViewModel/ProductDetailViewModel.kt"
+      },
+      {
+        "name": "Cart state",
+        "path": "FrontEnd/app/src/main/java/com/example/frontend/ViewModel/CartViewModel.kt"
+      }
+    ]
+  },
+  "ai-resume-analysis": {
+    "title": "Inside a review",
+    "base": "https://github.com/nvtank/AI_Resume_Analysis/blob/30a2a868b842613df7e6f1888d4a652cbfb0a385/",
+    "steps": [
+      {
+        "name": "ATS feedback",
+        "path": "app/components/resume/ATS.tsx"
+      },
+      {
+        "name": "Match a job",
+        "path": "app/components/resume/JobMatchAnalysis.tsx"
+      },
+      {
+        "name": "Follow-up questions",
+        "path": "app/components/features/ResumeChat.tsx"
+      }
+    ]
+  },
+  "tourism-hue": {
+    "title": "Three stops in Huế",
+    "base": "https://github.com/nvtank/Tourism_Hue/blob/cb6917889a5eda5881d5b909709a16b8c1b54ec0/",
+    "steps": [
+      {
+        "name": "Local history",
+        "path": "app/history/page.tsx"
+      },
+      {
+        "name": "Regional food",
+        "path": "app/food/page.tsx"
+      },
+      {
+        "name": "Tour details",
+        "path": "app/tours/[id]/page.tsx"
+      }
+    ]
+  },
+  "tourism-hanoi": {
+    "title": "Planning the visit",
+    "base": "https://github.com/nvtank/Tourism_HaNoi/blob/ccab3a96923f03b1655050309a24d2caef12a53a/",
+    "steps": [
+      {
+        "name": "Read the guide",
+        "path": "src/app/guide/page.tsx"
+      },
+      {
+        "name": "Explore a story",
+        "path": "src/app/blog/[slug]/page.tsx"
+      },
+      {
+        "name": "Book a tour",
+        "path": "src/app/booking/page.tsx"
+      }
+    ]
+  },
+  "studentsystem-springboot": {
+    "title": "Following the student record",
+    "base": "https://github.com/nvtank/StudentSystem_SpringBoot/blob/b8d490e37effd6822d0034e6fda7f2fccdca6151/",
+    "steps": [
+      {
+        "name": "Request mapping",
+        "path": "studentSystem/src/main/java/com/HA/studentSystem/controller/studentContro.java"
+      },
+      {
+        "name": "Service implementation",
+        "path": "studentSystem/src/main/java/com/HA/studentSystem/service/studentServiceImpl.java"
+      },
+      {
+        "name": "Repository",
+        "path": "studentSystem/src/main/java/com/HA/studentSystem/repo/studentRepo.java"
+      }
+    ]
+  },
+  "watchstore-springboot": {
+    "title": "Inside sign-in",
+    "base": "https://github.com/nvtank/WatchStore_SpringBoot/blob/6bb000026a7104e3d0bff68926b5c4032b7cda12/",
+    "steps": [
+      {
+        "name": "Controller",
+        "path": "src/main/java/com/Watch_Shop/controller/LoginController.java"
+      },
+      {
+        "name": "Service",
+        "path": "src/main/java/com/Watch_Shop/service/LoginService.java"
+      },
+      {
+        "name": "User lookup",
+        "path": "src/main/java/com/Watch_Shop/repository/LoginRepository.java"
+      }
+    ]
+  },
+  "soccerstore-springboot": {
+    "title": "An order across the API",
+    "base": "https://github.com/nvtank/SoccerStore_SpringBoot/blob/2d3708756a98e09021f025474a26b363e320ca4b/",
+    "steps": [
+      {
+        "name": "Cart actions",
+        "path": "BackEnd/src/main/java/com/BackEnd/controller/CartItemController.java"
+      },
+      {
+        "name": "Order actions",
+        "path": "BackEnd/src/main/java/com/BackEnd/controller/OrderController.java"
+      },
+      {
+        "name": "Payment actions",
+        "path": "BackEnd/src/main/java/com/BackEnd/controller/PaymentController.java"
+      }
+    ]
+  },
+  "fooddelivery-android": {
+    "title": "Assembling the detail screen",
+    "base": "https://github.com/nvtank/FoodDelivery_Android/blob/952ef973a3a9a12ce3882ba71fde22d77880722a/",
+    "steps": [
+      {
+        "name": "Flavor picker",
+        "path": "app/src/main/java/com/example/fooddelivery/ui/screen/components/FlavorSection.kt"
+      },
+      {
+        "name": "Nutrition panel",
+        "path": "app/src/main/java/com/example/fooddelivery/ui/screen/components/ProductNutritionSection.kt"
+      },
+      {
+        "name": "Order action",
+        "path": "app/src/main/java/com/example/fooddelivery/ui/screen/components/OrderAcitonBar.kt"
+      }
+    ]
+  },
+  "collect-facial-data": {
+    "title": "Dataset preparation",
+    "base": "https://github.com/nvtank/Collect_Facial_Data/blob/fe7f327f7cde1a51baee6777542593b8f288821c/",
+    "steps": [
+      {
+        "name": "Consent and capture",
+        "path": "CollectApp.py"
+      },
+      {
+        "name": "Remove identifiers",
+        "path": "Anonymize.py"
+      },
+      {
+        "name": "Quality checks",
+        "path": "CheckDataset.py"
+      }
+    ]
+  },
+  "datawarehouse-emotion": {
+    "title": "Through the dbt models",
+    "base": "https://github.com/nvtank/DataWareHouse_Emotion/blob/3e73c809dada5934ef090c1f1629c432e9c23a57/",
+    "steps": [
+      {
+        "name": "Combine sources",
+        "path": "emotion_dw/models/staging/stg_celeba_combined.sql"
+      },
+      {
+        "name": "Analysis fact",
+        "path": "emotion_dw/models/facts/fact_emotion_analysis.sql"
+      },
+      {
+        "name": "Analytics view",
+        "path": "emotion_dw/models/analytics/vw_celeba_analytics.sql"
+      }
+    ]
+  },
+  "quizzwebsite": {
+    "title": "One practice session",
+    "base": "https://github.com/nvtank/QuizzWebsite/blob/481fdeb0a7cb3545e067f84127a7c134967de729/",
+    "steps": [
+      {
+        "name": "Write the quiz",
+        "path": "src/pages/CreateQuiz.tsx"
+      },
+      {
+        "name": "Answer questions",
+        "path": "src/pages/Quiz.tsx"
+      },
+      {
+        "name": "Inspect results",
+        "path": "src/pages/Result.tsx"
+      }
+    ]
+  },
+  "manageinternet": {
+    "title": "At the service desk",
+    "base": "https://github.com/nvtank/ManageInternet/blob/92ba8474b5ec420af49d8c2459c7cb54658ea7e3/",
+    "steps": [
+      {
+        "name": "Usage session",
+        "path": "User/src/Model/UsageSession.java"
+      },
+      {
+        "name": "Order data",
+        "path": "User/src/Model/Order.java"
+      },
+      {
+        "name": "SQL schema",
+        "path": "manage_internet.sql"
+      }
+    ]
+  },
+  "workspace": {
+    "title": "The daily planner",
+    "base": "https://github.com/nvtank/WorkSpace/blob/0bf6f3369ae3dfd1f8d8d0f33244dfe01c5dabdb/",
+    "steps": [
+      {
+        "name": "Unscheduled tasks",
+        "path": "components/calendar/backlog-panel.tsx"
+      },
+      {
+        "name": "Calendar grid",
+        "path": "components/calendar/hourly-grid.tsx"
+      },
+      {
+        "name": "Copy a day",
+        "path": "app/api/tasks/copy-day/route.ts"
+      }
+    ]
+  },
+  "jira-kanban": {
+    "title": "Three starter modules",
+    "base": "https://github.com/nvtank/jira-kanban/blob/2e95f72a962cc4387d0c7b1826b0e66bf213a6d9/",
+    "steps": [
+      {
+        "name": "Client",
+        "path": "frontend/src/App.jsx"
+      },
+      {
+        "name": "Service",
+        "path": "backend/src/main/java/com/example/backend/JiraminiApplication.java"
+      },
+      {
+        "name": "Local stack",
+        "path": "deploy/docker-compose.yml"
+      }
+    ]
+  },
+  "nextjsconfig": {
+    "title": "First render",
+    "base": "https://github.com/nvtank/NextJSConfig/blob/e102edc695d945c61d685d5c1a0a0011abe2144d/",
+    "steps": [
+      {
+        "name": "Application shell",
+        "path": "src/app/layout.tsx"
+      },
+      {
+        "name": "Page content",
+        "path": "src/app/page.tsx"
+      },
+      {
+        "name": "Global styles",
+        "path": "src/app/globals.css"
+      }
+    ]
+  },
+  "lab-ex-aws-w5": {
+    "title": "From main to a handler",
+    "base": "https://github.com/nvtank/lab-ex-aws-w5/blob/aad6b60bc39b12ac9a92e9dbeadb2037ad55f227/",
+    "steps": [
+      {
+        "name": "Local command",
+        "path": "xbrain-w5-byol-go-gin/cmd/local/main.go"
+      },
+      {
+        "name": "Gin server",
+        "path": "xbrain-w5-byol-go-gin/server/server.go"
+      },
+      {
+        "name": "Lab entry point",
+        "path": "xbrain-w5-byol-go-gin/main.go"
+      }
+    ]
+  }
+}

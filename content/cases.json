@@ -1,0 +1,1494 @@
+{
+  "cloud-native-self-healing": {
+    "hue": "#81caff",
+    "headline": "When an alert fires, what happens next?",
+    "pitch": "A recovery system for services on Amazon EKS. It checks whether a workload recovered after an intervention and escalates incidents that still need an engineer.",
+    "flow": "From a failing pod to a verified recovery",
+    "decision": "A restart is only an attempted fix. A second check distinguishes a healthy workload from one still caught in a crash loop. The worker records the outcome through Firehose and S3 so the operator can reconstruct what happened.",
+    "kind": "System architecture",
+    "nodes": [
+      {
+        "name": "Alertmanager",
+        "tech": "Prometheus",
+        "role": "Detect failure",
+        "body": "Prometheus observes the workload. Alertmanager sends a webhook when a rule fires, for example after a container runs out of memory."
+      },
+      {
+        "name": "Receiver",
+        "tech": "FastAPI",
+        "role": "Validate alert",
+        "body": "The receiver checks the incoming payload and consults DynamoDB for idempotency. Repeated notifications for the same incident should not trigger multiple repairs."
+      },
+      {
+        "name": "Incident queue",
+        "tech": "Amazon SQS",
+        "role": "Buffer work",
+        "body": "The receiver hands the accepted incident to SQS. Remediation can now run independently of the HTTP request."
+      },
+      {
+        "name": "Recovery worker",
+        "tech": "EKS · AI Engine",
+        "role": "Assess action",
+        "body": "The worker requests a decision from the AI Engine. Cooldowns and circuit breaker state in DynamoDB constrain repeated interventions."
+      },
+      {
+        "name": "Workload",
+        "tech": "Kubernetes",
+        "role": "Act and verify",
+        "body": "An eligible workload receives a bounded corrective action. The worker asks for a fresh verification before resolving the incident."
+      },
+      {
+        "name": "Escalation",
+        "tech": "Amazon SNS",
+        "role": "Notify operator",
+        "body": "An unsafe decision or an unsuccessful verification calls for human review. SNS carries the escalation to an operator."
+      }
+    ],
+    "arrows": [
+      "Webhook",
+      "Enqueue",
+      "Deliver",
+      "Remediate",
+      "If unresolved"
+    ]
+  },
+  "ai-image-detection-platform": {
+    "hue": "#ff926e",
+    "headline": "What led the model to that verdict?",
+    "pitch": "Inspect an image for signs of AI generation, then review the regions that influenced the classifier. A browser extension and web dashboard support different review workflows.",
+    "flow": "An image, a prediction and its evidence",
+    "decision": "A Grad-CAM highlight shows which regions influenced a prediction. It cannot establish an image’s provenance. The interface keeps the score, visual evidence and optional second assessment distinct.",
+    "kind": "Inference architecture",
+    "nodes": [
+      {
+        "name": "Image input",
+        "tech": "Web · Extension",
+        "role": "Select image",
+        "body": "A reviewer submits an image from the dashboard or starts a check in the browser extension."
+      },
+      {
+        "name": "Detection API",
+        "tech": "FastAPI",
+        "role": "Prepare input",
+        "body": "The API receives the image and prepares it for the selected local model."
+      },
+      {
+        "name": "Classifier",
+        "tech": "PyTorch",
+        "role": "Estimate class",
+        "body": "The project compares EfficientNetV2, ConvNeXt and ResNet50 for the real versus generated classification task."
+      },
+      {
+        "name": "Heat map",
+        "tech": "Grad-CAM",
+        "role": "Locate evidence",
+        "body": "Gradients from the predicted class weight the feature maps. The resulting overlay highlights influential regions."
+      },
+      {
+        "name": "Second opinion",
+        "tech": "Gemini",
+        "role": "Explain context",
+        "body": "In dual-check mode, a multimodal model adds a separate interpretation of the image. Local inference can be inspected independently."
+      },
+      {
+        "name": "Review",
+        "tech": "Next.js",
+        "role": "Compare results",
+        "body": "The reviewer can compare the source, overlay and prediction before deciding what further verification is necessary."
+      }
+    ],
+    "arrows": [
+      "Submit",
+      "Tensor",
+      "Gradients",
+      "Overlay",
+      "Explanation",
+      "Optional check"
+    ]
+  },
+  "driveiq": {
+    "hue": "#dafa67",
+    "headline": "Replay the moment behind a risk score.",
+    "pitch": "A driver intelligence prototype that turns vehicle telemetry into risk events, in-car feedback and post-trip coaching. A simulator makes a route repeatable for a demo.",
+    "flow": "From vehicle events to trip review",
+    "decision": "A live intervention needs the current driving context. A trip report needs the sequence leading up to it. Retaining events alongside trip records lets both views describe the same journey.",
+    "kind": "Telemetry architecture",
+    "nodes": [
+      {
+        "name": "Simulator",
+        "tech": "Python",
+        "role": "Replay a drive",
+        "body": "A simulator replays a trip so the same driving conditions can be examined more than once."
+      },
+      {
+        "name": "Telemetry API",
+        "tech": "FastAPI",
+        "role": "Accept samples",
+        "body": "The API maps incoming samples to the telemetry contract before the risk engine evaluates them."
+      },
+      {
+        "name": "Risk engine",
+        "tech": "Python",
+        "role": "Classify events",
+        "body": "The service evaluates the stream for changing risk and creates events that can be associated with the trip."
+      },
+      {
+        "name": "In-car display",
+        "tech": "WebSocket",
+        "role": "Deliver feedback",
+        "body": "The intervention service supplies feedback to the simulated vehicle display while the trip is in progress."
+      },
+      {
+        "name": "Trip records",
+        "tech": "Event store",
+        "role": "Retain context",
+        "body": "Trip and event storage preserve a timeline. A report can recover the events associated with a particular drive."
+      },
+      {
+        "name": "Fleet dashboard",
+        "tech": "Streamlit",
+        "role": "Review trip",
+        "body": "The operator can inspect fleet state or open a completed trip to relate driving risk to a point in the replay."
+      }
+    ],
+    "arrows": [
+      "Samples",
+      "Validate",
+      "Intervene",
+      "Record",
+      "Replay"
+    ]
+  },
+  "ai-assistant-da-nang": {
+    "hue": "#f6bf7e",
+    "headline": "Plan a visit around what’s happening now.",
+    "pitch": "A travel assistant for Đà Nẵng combines trip planning with local weather and a map of reported incidents. Visitors can open a ride request from a destination.",
+    "flow": "Planning and incident reporting",
+    "decision": "A generated itinerary can go stale. The incident map stays separate from the recommendation flow so a local report can reach visitors without generating an entire itinerary again.",
+    "kind": "Application architecture",
+    "nodes": [
+      {
+        "name": "Visitor",
+        "tech": "Next.js",
+        "role": "Choose a place",
+        "body": "A visitor asks for an itinerary or checks a location before travelling."
+      },
+      {
+        "name": "Travel routes",
+        "tech": "Next.js API",
+        "role": "Gather context",
+        "body": "Server routes handle geocoding, weather and trip generation. The client can request the information it needs for a destination."
+      },
+      {
+        "name": "Itinerary",
+        "tech": "Gemini",
+        "role": "Suggest a plan",
+        "body": "The assistant uses trip context and location information to propose a plan. A Grab deep link hands the selected destination to a ride app."
+      },
+      {
+        "name": "Local reports",
+        "tech": "Firebase",
+        "role": "Store reports",
+        "body": "Separate incident records hold community reports for review. These reports are distinct from generated travel suggestions."
+      },
+      {
+        "name": "Broadcast",
+        "tech": "Socket.IO",
+        "role": "Publish updates",
+        "body": "After moderation, an approved incident can be broadcast to connected clients."
+      },
+      {
+        "name": "City map",
+        "tech": "Web client",
+        "role": "Show incidents",
+        "body": "The map displays relevant updates so visitors can reconsider their route."
+      }
+    ],
+    "arrows": [
+      "Request",
+      "Generate",
+      "Submit report",
+      "Approved",
+      "Map update"
+    ]
+  },
+  "keyhub": {
+    "hue": "#f6ca9b",
+    "headline": "Explore the keyboard before checkout.",
+    "pitch": "A mechanical keyboard storefront with interactive product views, a persistent order record and a checkout flow that supports PayOS and cash on delivery.",
+    "flow": "From product variants to order history",
+    "decision": "An interactive model helps explain the product. Checkout needs a stable record of the selected items. Separating the product presentation from order handling lets a payment return to the correct purchase.",
+    "kind": "Commerce architecture",
+    "nodes": [
+      {
+        "name": "Showroom",
+        "tech": "Next.js · 3D",
+        "role": "Inspect keyboard",
+        "body": "The Swarm presentation lets customers examine the design, switch options and layout before buying."
+      },
+      {
+        "name": "Basket",
+        "tech": "Cart state",
+        "role": "Choose items",
+        "body": "A cart list and summary collect the selected items. A checkout form gathers the information needed for the order."
+      },
+      {
+        "name": "Order API",
+        "tech": "Next.js routes",
+        "role": "Create order",
+        "body": "Authenticated routes process orders and separate cash-on-delivery requests from the online payment flow."
+      },
+      {
+        "name": "Checkout",
+        "tech": "PayOS",
+        "role": "Collect payment",
+        "body": "For an online purchase the customer opens the payment flow. Return and cancellation views cover the different ways it can end."
+      },
+      {
+        "name": "Order data",
+        "tech": "MongoDB",
+        "role": "Store purchases",
+        "body": "Order and product records support later access to the purchase and its status, including orders paid on delivery."
+      },
+      {
+        "name": "Account",
+        "tech": "NextAuth",
+        "role": "View history",
+        "body": "A customer can return to their signed-in account to check the order after leaving checkout."
+      }
+    ],
+    "arrows": [
+      "Select",
+      "Submit",
+      "Online",
+      "Save order",
+      "Retrieve"
+    ]
+  },
+  "tixflow": {
+    "hue": "#ff8aad",
+    "headline": "One seat, from selection to the door.",
+    "pitch": "A real-time ticketing platform for event discovery, seat booking, PayOS payments and QR check-in. This project runs locally with PostgreSQL and Redis.",
+    "flow": "Booking a seat without losing its state",
+    "decision": "Seat availability changes while a buyer is checking out. A temporary hold bridges selection and payment. Staff then validate the issued ticket at the door rather than relying on a checkout screen.",
+    "kind": "Booking architecture",
+    "nodes": [
+      {
+        "name": "Seat map",
+        "tech": "Next.js",
+        "role": "Choose a seat",
+        "body": "A visitor opens an event and selects an available seat. Real-time changes help other buyers see availability."
+      },
+      {
+        "name": "Booking API",
+        "tech": "NestJS",
+        "role": "Request a hold",
+        "body": "The booking service handles selection and temporary reservations. A selected seat does not yet constitute an issued ticket."
+      },
+      {
+        "name": "Reservation",
+        "tech": "Prisma · PostgreSQL",
+        "role": "Track booking",
+        "body": "The application stores booking state in PostgreSQL and uses Redis in its real-time stack. A hold is distinct from a completed sale."
+      },
+      {
+        "name": "Payment",
+        "tech": "PayOS",
+        "role": "Check out",
+        "body": "The checkout flow connects the reservation with payment. Successful payment allows the booking to progress to issuance."
+      },
+      {
+        "name": "Ticket",
+        "tech": "QR code",
+        "role": "Issue admission",
+        "body": "The confirmed booking produces a QR ticket that the attendee can present at the event."
+      },
+      {
+        "name": "Staff scanner",
+        "tech": "Check-in UI",
+        "role": "Validate entry",
+        "body": "Staff scan the code and check the corresponding ticket. The check-in workflow records the admission."
+      }
+    ],
+    "arrows": [
+      "Choose",
+      "Reserve",
+      "Checkout",
+      "Confirm",
+      "Scan"
+    ]
+  },
+  "instacart-data-warehouse": {
+    "hue": "#ffc662",
+    "headline": "Which products travel together?",
+    "pitch": "A decision dashboard for exploring grocery baskets. Six source files feed a MariaDB warehouse and an analytics interface with six views for products, shopping patterns and recommendations.",
+    "flow": "Two ways to explore the same data",
+    "decision": "The data includes weekday and hour but lacks calendar dates. Shopping rhythm is therefore meaningful by weekday and time of day. The dashboard avoids implying an unsupported monthly trend.",
+    "kind": "Data architecture",
+    "nodes": [
+      {
+        "name": "Source files",
+        "tech": "Six CSVs",
+        "role": "Read records",
+        "body": "Orders, products, aisles, departments and order lines arrive in separate files. Each file has its own expected structure."
+      },
+      {
+        "name": "ETL",
+        "tech": "Python",
+        "role": "Check contracts",
+        "body": "The ingestion process validates the file contract and processes large inputs in chunks."
+      },
+      {
+        "name": "Warehouse",
+        "tech": "MariaDB",
+        "role": "Model baskets",
+        "body": "Five dimensions and two fact tables organize purchases so questions about products and orders can be queried consistently."
+      },
+      {
+        "name": "Live queries",
+        "tech": "SQL",
+        "role": "Read aggregates",
+        "body": "The live repository serves analytics from MariaDB. Separate mining jobs also produce clustering and basket-association artifacts."
+      },
+      {
+        "name": "Demo snapshot",
+        "tech": "Local aggregates",
+        "role": "Run offline",
+        "body": "A deterministic snapshot supplies the demonstration when the database and original CSV files are unavailable."
+      },
+      {
+        "name": "Dashboard",
+        "tech": "Streamlit",
+        "role": "Explore patterns",
+        "body": "The shared analytics interface lets the same dashboard pages use either the live repository or the demo snapshot."
+      }
+    ],
+    "arrows": [
+      "Read",
+      "Load",
+      "Query",
+      "Live data",
+      "Demo data"
+    ]
+  },
+  "nixos-config": {
+    "hue": "#b3c9ff",
+    "headline": "A workstation you can rebuild.",
+    "pitch": "A declarative Linux workstation with Hyprland, Quickshell and a GNOME fallback. Shared configuration keeps desktop behavior and development tools reproducible across installs.",
+    "flow": "From a flake to a desktop session",
+    "decision": "Desktop choice and machine configuration change at different rates. Keeping GNOME available provides another session for troubleshooting when a compositor setting or shell extension needs attention.",
+    "kind": "Workstation architecture",
+    "nodes": [
+      {
+        "name": "Configuration",
+        "tech": "Nix flake",
+        "role": "Pin inputs",
+        "body": "The flake describes the configuration and its dependencies so a rebuild starts with known inputs."
+      },
+      {
+        "name": "Host profile",
+        "tech": "NixOS modules",
+        "role": "Select settings",
+        "body": "System modules describe services and hardware-specific choices. A host can reuse common settings while retaining its own device configuration."
+      },
+      {
+        "name": "User profile",
+        "tech": "User module",
+        "role": "Apply preferences",
+        "body": "The user module applies account and shell preferences. Desktop and development tools depend on the selected profile."
+      },
+      {
+        "name": "Session manager",
+        "tech": "GDM",
+        "role": "Choose desktop",
+        "body": "After applying a reviewed configuration, the login screen offers a choice of desktop sessions."
+      },
+      {
+        "name": "Hyprland",
+        "tech": "Quickshell",
+        "role": "Open workspace",
+        "body": "The Hyprland session uses Quickshell and end4-pC for the desktop shell and its controls."
+      },
+      {
+        "name": "GNOME",
+        "tech": "Fallback session",
+        "role": "Recover access",
+        "body": "A second graphical session remains available for setup or recovery if the customized session needs repair."
+      }
+    ],
+    "arrows": [
+      "Evaluate",
+      "Configure",
+      "Activate",
+      "Hyprland",
+      "Fallback"
+    ]
+  },
+  "end4-pc": {
+    "hue": "#ff9a92",
+    "headline": "A desktop shell that survives a compositor restart.",
+    "pitch": "I contributed fixes to end4-pC, a Hyprland desktop built with Quickshell. Two places where data crosses a process boundary were particularly fragile.",
+    "flow": "Recovering from interrupted IPC",
+    "decision": "A screenshot can have correct pixels yet fail to paste if its type is missing. A separate change explicitly sets image/png when copying screenshots through wl-copy.",
+    "kind": "Contribution flow",
+    "nodes": [
+      {
+        "name": "Compositor",
+        "tech": "Hyprland",
+        "role": "Compositor",
+        "body": "Hyprland exposes state for clients, monitors, layers and workspaces."
+      },
+      {
+        "name": "IPC request",
+        "tech": "hyprctl -j",
+        "role": "IPC request",
+        "body": "The shell asks for JSON. During a restart the command can instead return an error or an empty response."
+      },
+      {
+        "name": "Collectors",
+        "tech": "HyprlandData.qml",
+        "role": "Collectors",
+        "body": "Five collectors guard JSON parsing with exception handling. An invalid response no longer breaks subsequent handler execution."
+      },
+      {
+        "name": "Desktop shell",
+        "tech": "Quickshell",
+        "role": "Desktop shell",
+        "body": "The next valid response can update the interface without requiring the user to restart the whole shell."
+      }
+    ],
+    "arrows": [
+      "State",
+      "Parse",
+      "Refresh"
+    ]
+  },
+  "infra-sentinel": {
+    "hue": "#70ebe3",
+    "headline": "Why were eight new pods almost idle?",
+    "pitch": "I traced uneven CPU usage to long-lived gRPC connections. I contributed headless services and client-side routing so gateways could discover individual replicas.",
+    "flow": "Distributing calls across replicas",
+    "decision": "Adding pods changes capacity, but a client pinned to a single connection cannot use that capacity. The PR prepared discovery and gateway code separately from the production endpoint cutover.",
+    "kind": "Routing design",
+    "nodes": [
+      {
+        "name": "Gateway",
+        "tech": "Frontend",
+        "role": "Gateway",
+        "body": "A gateway previously reached a backend through one virtual service address."
+      },
+      {
+        "name": "Discovery",
+        "tech": "Headless Service",
+        "role": "Discovery",
+        "body": "The new Kubernetes services expose individual pod addresses to DNS. Seven services were added."
+      },
+      {
+        "name": "Channel",
+        "tech": "gRPC",
+        "role": "Channel",
+        "body": "The gateway channel uses round-robin selection, keepalive and DNS refresh to update the pool of available endpoints."
+      },
+      {
+        "name": "Replicas",
+        "tech": "Kubernetes",
+        "role": "Replicas",
+        "body": "New calls can use different backend pods as the available set changes."
+      }
+    ],
+    "arrows": [
+      "Resolve",
+      "Endpoints",
+      "RPC"
+    ]
+  },
+  "capstone-phase2": {
+    "hue": "#ffb875",
+    "headline": "Give pending workloads a place to run.",
+    "pitch": "My infrastructure work on the TF3 platform covers Terraform modules for Amazon EKS and Karpenter. It also includes the GitOps configuration for the Argo CD repository server role.",
+    "flow": "Provisioning capacity for EKS",
+    "decision": "Compute capacity and AWS permissions solve different problems. The Argo CD change uses a service account role to give the repository server a distinct AWS identity.",
+    "kind": "Infrastructure design",
+    "nodes": [
+      {
+        "name": "Foundation",
+        "tech": "Terraform",
+        "role": "Foundation",
+        "body": "The sandbox foundation composes providers, variables and modules for the cluster."
+      },
+      {
+        "name": "Cluster",
+        "tech": "Amazon EKS",
+        "role": "Cluster",
+        "body": "The managed control plane exposes the Kubernetes API. Unschedulable workloads signal a capacity gap."
+      },
+      {
+        "name": "Provisioner",
+        "tech": "Karpenter",
+        "role": "Provisioner",
+        "body": "Karpenter evaluates pod requests against the allowed node configuration."
+      },
+      {
+        "name": "Worker nodes",
+        "tech": "Amazon EC2",
+        "role": "Worker nodes",
+        "body": "Compatible nodes join the cluster so the scheduler can place pending workloads."
+      }
+    ],
+    "arrows": [
+      "Provision",
+      "Pending pods",
+      "Launch"
+    ]
+  },
+  "sentinelops": {
+    "hue": "#b8ed68",
+    "headline": "An incident dashboard for operators on call.",
+    "pitch": "I built Grafana dashboards for service objectives and incidents on EKS. I also fixed a Linux recovery path that failed when systemd unloaded a service.",
+    "flow": "From workload signals to a dashboard",
+    "decision": "On a stopped host, systemd can unload an inactive linked unit. I fixed the recovery path so an absent unit does not make reset-failed block the subsequent restart.",
+    "kind": "Observability architecture",
+    "nodes": [
+      {
+        "name": "Workloads",
+        "tech": "Amazon EKS",
+        "role": "Workloads",
+        "body": "Running services emit signals that operators use during an incident."
+      },
+      {
+        "name": "Time series",
+        "tech": "Prometheus",
+        "role": "Time series",
+        "body": "Metrics retain changes in service health over time so an incident can be examined in context."
+      },
+      {
+        "name": "Recording rules",
+        "tech": "PromQL",
+        "role": "Recording rules",
+        "body": "The 16 business recording rules include two for telemetry age. Six freshness guards prevent stale samples from making a silent service look healthy."
+      },
+      {
+        "name": "Incident view",
+        "tech": "Grafana",
+        "role": "Incident view",
+        "body": "Operators can check latency, request rates and error budgets alongside incident counters. The PR documents four scenarios on EKS and flags an expired rollback proposal."
+      }
+    ],
+    "arrows": [
+      "Metrics",
+      "Evaluate",
+      "Query"
+    ]
+  },
+  "budgetbot-aws": {
+    "hue": "#ffd15a",
+    "headline": "From a bank statement to a spending breakdown.",
+    "pitch": "I worked on direct file uploads to Amazon S3 and the local development setup for a spending assistant that categorizes transactions from CSV statements.",
+    "flow": "Statement processing in AWS mode",
+    "decision": "The upload path is my contribution within a wider team project. Separating file transfer from transaction analysis lets those concerns be tested independently.",
+    "kind": "AWS data flow",
+    "nodes": [
+      {
+        "name": "Statement",
+        "tech": "Browser",
+        "role": "Statement",
+        "body": "The user selects a bank statement in CSV format."
+      },
+      {
+        "name": "Upload",
+        "tech": "Amazon S3",
+        "role": "Upload",
+        "body": "The file goes directly to object storage in the AWS workflow."
+      },
+      {
+        "name": "Event queue",
+        "tech": "Amazon SQS",
+        "role": "Buffer parsing",
+        "body": "In AWS mode, a storage event reaches the parser asynchronously through SQS."
+      },
+      {
+        "name": "CSV parser",
+        "tech": "AWS Lambda",
+        "role": "Read rows",
+        "body": "The parser reads the CSV from S3, prepares transaction records and sends them for categorization."
+      },
+      {
+        "name": "Categories",
+        "tech": "AI provider",
+        "role": "Classify spending",
+        "body": "The configured provider assigns categories to transactions. Low-confidence suggestions can enter the review queue."
+      },
+      {
+        "name": "Summary",
+        "tech": "PostgreSQL",
+        "role": "Summary",
+        "body": "Stored transaction categories support spending totals and the money coach interface."
+      }
+    ],
+    "arrows": [
+      "Upload CSV",
+      "Notify",
+      "Invoke",
+      "Classify",
+      "Persist"
+    ]
+  },
+  "sos-flow": {
+    "hue": "#ff927d",
+    "headline": "Turn an incoming SOS into a rescue assignment.",
+    "pitch": "A disaster-response prototype for command teams. It gathers urgent requests, flags priority and lets a dispatcher assign a team.",
+    "flow": "Coordinating a rescue mission",
+    "decision": "Explainable rules give the dispatcher a reason for a priority. Human review stays in the loop, including when cloud-based assistance is unavailable.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "SOS report",
+        "tech": "React",
+        "role": "SOS report",
+        "body": "A person reports a location and the help needed."
+      },
+      {
+        "name": "Intake",
+        "tech": "FastAPI",
+        "role": "Intake",
+        "body": "The service normalizes the report and calculates a priority."
+      },
+      {
+        "name": "Mission queue",
+        "tech": "PostgreSQL",
+        "role": "Mission queue",
+        "body": "Requests retain their status and assignment history."
+      },
+      {
+        "name": "Dispatch",
+        "tech": "Command center",
+        "role": "Dispatch",
+        "body": "An operator reviews the queue, assigns a rescue team and tracks completion."
+      }
+    ],
+    "arrows": [
+      "Submit",
+      "Prioritize",
+      "Assign"
+    ]
+  },
+  "amxstore": {
+    "hue": "#7bbdff",
+    "headline": "From a badminton catalog to a mobile order.",
+    "pitch": "A team-built store for badminton equipment. I worked on mobile UX, AI integration and administrative tools for orders and customers.",
+    "flow": "Mobile ordering and fulfilment",
+    "decision": "A customer sees a basket and order status. Administrators need the underlying purchase and account records to handle the same order.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Storefront",
+        "tech": "React Native",
+        "role": "Storefront",
+        "body": "Browse equipment and choose a product."
+      },
+      {
+        "name": "Commerce API",
+        "tech": "NestJS",
+        "role": "Commerce API",
+        "body": "Requests reach the backend for catalog and account operations."
+      },
+      {
+        "name": "Orders",
+        "tech": "MongoDB",
+        "role": "Orders",
+        "body": "Product and purchase records persist between sessions."
+      },
+      {
+        "name": "Administration",
+        "tech": "Order tools",
+        "role": "Administration",
+        "body": "Staff can review customers and manage orders."
+      }
+    ],
+    "arrows": [
+      "Request",
+      "Store",
+      "Review"
+    ]
+  },
+  "card-lenis": {
+    "hue": "#b7aaff",
+    "headline": "A shape that responds to the page.",
+    "pitch": "A homepage experiment where a distorted sphere, scrolling and hover feedback give a simple composition depth.",
+    "flow": "From pointer input to pixels",
+    "decision": "Keeping the copy in HTML allows selection and responsive wrapping while the canvas handles the changing geometry.",
+    "kind": "Rendering pipeline",
+    "nodes": [
+      {
+        "name": "Page",
+        "tech": "Next.js",
+        "role": "Page",
+        "body": "The layout establishes the type and the area for the scene."
+      },
+      {
+        "name": "Interaction",
+        "tech": "Browser",
+        "role": "Interaction",
+        "body": "Scroll and hover supply movement cues."
+      },
+      {
+        "name": "Scene",
+        "tech": "Three.js",
+        "role": "Scene",
+        "body": "The sphere changes shape and orientation inside the composition."
+      },
+      {
+        "name": "Display",
+        "tech": "WebGL",
+        "role": "Display",
+        "body": "The renderer draws the updated surface behind the page content."
+      }
+    ],
+    "arrows": [
+      "Input",
+      "Update",
+      "Render"
+    ]
+  },
+  "pongsocket": {
+    "hue": "#7eb2ff",
+    "headline": "Two paddles on separate machines.",
+    "pitch": "A networked Pong project in C++ with lobbies, configurable matches and themed courts.",
+    "flow": "Joining a networked Pong match",
+    "decision": "A session has two distinct jobs. The lobby brings the players together and the live exchange carries a stream of changing game state.",
+    "kind": "Multiplayer flow",
+    "nodes": [
+      {
+        "name": "Player",
+        "tech": "SDL2",
+        "role": "Player",
+        "body": "Read paddle controls on the local machine."
+      },
+      {
+        "name": "Session",
+        "tech": "C++ lobby",
+        "role": "Session",
+        "body": "Players join a match and choose the game settings."
+      },
+      {
+        "name": "Network",
+        "tech": "UDP",
+        "role": "Network",
+        "body": "The peers exchange updates during the rally."
+      },
+      {
+        "name": "Court",
+        "tech": "SDL2",
+        "role": "Court",
+        "body": "Draw paddles, the ball and the running score for the player."
+      }
+    ],
+    "arrows": [
+      "Join",
+      "Send",
+      "Draw"
+    ]
+  },
+  "asteroidlandingship-game": {
+    "hue": "#edc991",
+    "headline": "Touch down with momentum under control.",
+    "pitch": "A 2D Unity game about balancing thrust and inertia while navigating hazards on the way to a landing site.",
+    "flow": "Resolving a lunar landing",
+    "decision": "The player needs to anticipate the next few seconds of motion. Turning off thrust preserves momentum, so timing matters as much as aim.",
+    "kind": "Gameplay loop",
+    "nodes": [
+      {
+        "name": "Controls",
+        "tech": "Player",
+        "role": "Controls",
+        "body": "Choose rotation and thrust."
+      },
+      {
+        "name": "Flight",
+        "tech": "Unity · C#",
+        "role": "Flight",
+        "body": "Apply the input to the ship’s current motion."
+      },
+      {
+        "name": "Contact",
+        "tech": "2D physics",
+        "role": "Contact",
+        "body": "Resolve encounters with terrain, obstacles and landing areas."
+      },
+      {
+        "name": "Progress",
+        "tech": "Game state",
+        "role": "Progress",
+        "body": "The landing outcome feeds level progression and upgrades."
+      }
+    ],
+    "arrows": [
+      "Thrust",
+      "Simulate",
+      "Resolve"
+    ]
+  },
+  "autoparts-android": {
+    "hue": "#ff907d",
+    "headline": "Shop for parts from a phone.",
+    "pitch": "An Android catalog and shopping app that separates screen state from remote requests and local storage.",
+    "flow": "Opening a part from the catalogue",
+    "decision": "The screen can focus on selection and navigation. The data layer handles the different lifetimes of server responses and records on the device.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Catalog",
+        "tech": "Android",
+        "role": "Catalog",
+        "body": "The user opens a product or browses the list."
+      },
+      {
+        "name": "Screen state",
+        "tech": "ViewModel",
+        "role": "Screen state",
+        "body": "A ViewModel prepares values for each screen."
+      },
+      {
+        "name": "Data access",
+        "tech": "Retrofit · Room",
+        "role": "Data access",
+        "body": "Remote requests and local records supply the underlying data."
+      },
+      {
+        "name": "Product view",
+        "tech": "Kotlin",
+        "role": "Product view",
+        "body": "The screen binds the resulting details to the selected item."
+      }
+    ],
+    "arrows": [
+      "Select",
+      "Load",
+      "Display"
+    ]
+  },
+  "ai-resume-analysis": {
+    "hue": "#f6ce62",
+    "headline": "Read a résumé in the context of a job.",
+    "pitch": "A review tool that pairs a CV with a role description and highlights opportunities to improve the application.",
+    "flow": "Reading a résumé against a job",
+    "decision": "An automated review is a suggestion. Candidates can compare the feedback with the source document and decide which edits accurately describe their experience.",
+    "kind": "Review flow",
+    "nodes": [
+      {
+        "name": "Application",
+        "tech": "React Router",
+        "role": "Application",
+        "body": "The candidate supplies a résumé and the target role."
+      },
+      {
+        "name": "Document",
+        "tech": "Puter.js",
+        "role": "Document",
+        "body": "The application prepares the uploaded material for analysis."
+      },
+      {
+        "name": "Review",
+        "tech": "Claude",
+        "role": "Review",
+        "body": "The model compares the document with the role and generates feedback."
+      },
+      {
+        "name": "Report",
+        "tech": "React",
+        "role": "Report",
+        "body": "The candidate inspects ATS guidance and concrete revision suggestions."
+      }
+    ],
+    "arrows": [
+      "Upload",
+      "Analyze",
+      "Explain"
+    ]
+  },
+  "tourism-hue": {
+    "hue": "#ffae75",
+    "headline": "A guide to the former imperial capital.",
+    "pitch": "A Huế travel site bringing together sights, regional food, hotels and tours for visitors planning a stay.",
+    "flow": "Exploring destinations in Huế",
+    "decision": "Using a shared visual structure makes it easier to move from a place to a meal or a nearby activity without relearning the navigation.",
+    "kind": "Content structure",
+    "nodes": [
+      {
+        "name": "Visitor",
+        "tech": "Browser",
+        "role": "Visitor",
+        "body": "Choose a travel category."
+      },
+      {
+        "name": "Pages",
+        "tech": "Next.js",
+        "role": "Pages",
+        "body": "The route selects a destination or subject."
+      },
+      {
+        "name": "Content",
+        "tech": "TypeScript",
+        "role": "Content",
+        "body": "Page components organize information about the selected topic."
+      },
+      {
+        "name": "Guide",
+        "tech": "Tailwind CSS",
+        "role": "Guide",
+        "body": "The responsive layout combines images with descriptions."
+      }
+    ],
+    "arrows": [
+      "Navigate",
+      "Select",
+      "Compose"
+    ]
+  },
+  "tourism-hanoi": {
+    "hue": "#ecca86",
+    "headline": "Explore Hà Nội through a city guide.",
+    "pitch": "A tourism frontend that presents the city through destination imagery and place information.",
+    "flow": "Finding a place in Hanoi",
+    "decision": "Travel photography establishes the setting. Clear titles and navigation carry the information when the screen is narrow.",
+    "kind": "Content structure",
+    "nodes": [
+      {
+        "name": "Explorer",
+        "tech": "Browser",
+        "role": "Explorer",
+        "body": "Open the city guide."
+      },
+      {
+        "name": "Routing",
+        "tech": "Next.js",
+        "role": "Routing",
+        "body": "Navigate between the available sections."
+      },
+      {
+        "name": "Pages",
+        "tech": "TypeScript",
+        "role": "Pages",
+        "body": "Components assemble the selected travel content."
+      },
+      {
+        "name": "Destination",
+        "tech": "Web UI",
+        "role": "Destination",
+        "body": "Read the location details alongside the imagery."
+      }
+    ],
+    "arrows": [
+      "Open",
+      "Route",
+      "Render"
+    ]
+  },
+  "gsap": {
+    "hue": "#b5ea4e",
+    "headline": "A small stage for timing experiments.",
+    "pitch": "A browser animation study using GSAP and JavaScript to explore how the timing of individual elements changes a composition.",
+    "flow": "Animating a browser frame",
+    "decision": "Duration sets the overall pace. Easing determines where the eye catches acceleration and where the composition comes to rest.",
+    "kind": "Rendering pipeline",
+    "nodes": [
+      {
+        "name": "Document",
+        "tech": "HTML",
+        "role": "Document",
+        "body": "The page supplies the elements to animate."
+      },
+      {
+        "name": "Layout",
+        "tech": "CSS",
+        "role": "Layout",
+        "body": "Styles define the resting composition."
+      },
+      {
+        "name": "Motion",
+        "tech": "GSAP",
+        "role": "Motion",
+        "body": "JavaScript schedules changing properties over time."
+      },
+      {
+        "name": "Frame",
+        "tech": "Browser",
+        "role": "Frame",
+        "body": "The browser paints the resulting positions."
+      }
+    ],
+    "arrows": [
+      "Style",
+      "Animate",
+      "Present"
+    ]
+  },
+  "studentsystem-springboot": {
+    "hue": "#ffcd89",
+    "headline": "Manage student records through a web form.",
+    "pitch": "A student administration project with a React frontend and a Spring Boot backend.",
+    "flow": "Saving a student record",
+    "decision": "Separating the student form from the service logic allows the API to work with student records independently of the layout of the form.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Student form",
+        "tech": "React",
+        "role": "Student form",
+        "body": "Collect the student details in the browser."
+      },
+      {
+        "name": "Controller",
+        "tech": "Spring Boot",
+        "role": "Controller",
+        "body": "Receive the submitted fields."
+      },
+      {
+        "name": "Service",
+        "tech": "Java",
+        "role": "Service",
+        "body": "Handle record operations in the student service."
+      },
+      {
+        "name": "Records",
+        "tech": "Persistence",
+        "role": "Records",
+        "body": "Keep submitted records available for retrieval."
+      }
+    ],
+    "arrows": [
+      "Submit",
+      "Delegate",
+      "Save"
+    ]
+  },
+  "watchstore-springboot": {
+    "hue": "#72dabf",
+    "headline": "A storefront starting with the customer account.",
+    "pitch": "An early Spring Boot watch store. The implemented login path sits beside domain models for products, carts, reviews and orders.",
+    "flow": "Looking up a store account",
+    "decision": "The login code shows the separation between HTTP, account logic and persistence. The commerce models describe the wider domain and do not establish a complete checkout.",
+    "kind": "Sign-in architecture",
+    "nodes": [
+      {
+        "name": "Sign-in",
+        "tech": "Browser",
+        "role": "Sign-in",
+        "body": "A customer submits account information."
+      },
+      {
+        "name": "Login controller",
+        "tech": "Spring Boot",
+        "role": "Login controller",
+        "body": "The controller handles the login request."
+      },
+      {
+        "name": "Login service",
+        "tech": "Java",
+        "role": "Login service",
+        "body": "The service coordinates the account lookup."
+      },
+      {
+        "name": "Account lookup",
+        "tech": "Repository",
+        "role": "Account lookup",
+        "body": "The repository provides access to stored user records."
+      }
+    ],
+    "arrows": [
+      "Request",
+      "Delegate",
+      "Lookup"
+    ]
+  },
+  "soccerstore-springboot": {
+    "hue": "#a7ec83",
+    "headline": "An API for football merchandise.",
+    "pitch": "A Spring Boot backend for products, categories, customers, carts and orders.",
+    "flow": "Querying the product store",
+    "decision": "The API exposes commerce operations while the persistence layer maps application entities to relational records.",
+    "kind": "Service architecture",
+    "nodes": [
+      {
+        "name": "Client",
+        "tech": "HTTP",
+        "role": "Client",
+        "body": "Request a product or submit a cart change."
+      },
+      {
+        "name": "API",
+        "tech": "Spring Boot",
+        "role": "API",
+        "body": "REST endpoints accept catalog and order requests."
+      },
+      {
+        "name": "Persistence",
+        "tech": "Spring Data JPA",
+        "role": "Persistence",
+        "body": "Repositories map Java entities to database operations."
+      },
+      {
+        "name": "Store",
+        "tech": "MySQL",
+        "role": "Store",
+        "body": "Relational tables retain product and order records."
+      }
+    ],
+    "arrows": [
+      "REST",
+      "Map",
+      "SQL"
+    ]
+  },
+  "fooddelivery-android": {
+    "hue": "#ffab72",
+    "headline": "See the dish before placing an order.",
+    "pitch": "A native Android interface for discovering food, inspecting product details and reviewing an order.",
+    "flow": "Selecting a meal",
+    "decision": "The product screen separates nutrition, highlights and descriptions. The same information can be rearranged for different screen sizes without changing the model.",
+    "kind": "Screen flow",
+    "nodes": [
+      {
+        "name": "Selection",
+        "tech": "Android",
+        "role": "Selection",
+        "body": "Tap a food item."
+      },
+      {
+        "name": "Details",
+        "tech": "Kotlin",
+        "role": "Details",
+        "body": "Product description data supplies the selected dish."
+      },
+      {
+        "name": "Components",
+        "tech": "Compose",
+        "role": "Components",
+        "body": "The screen combines preview, nutrition and highlights."
+      },
+      {
+        "name": "Order state",
+        "tech": "Order data",
+        "role": "Order state",
+        "body": "The interface groups the selected items for review."
+      }
+    ],
+    "arrows": [
+      "Select",
+      "Bind",
+      "Choose"
+    ]
+  },
+  "collect-facial-data": {
+    "hue": "#90dbfc",
+    "headline": "A consent-first expression collection tool.",
+    "pitch": "A VKU research utility for collecting labeled facial expression samples during supervised sessions.",
+    "flow": "Preparing a labelled face sample",
+    "decision": "Confirm consent before activating capture. The research workflow requires anonymization before sharing. The illustration on this page contains no participant photographs.",
+    "kind": "Research workflow",
+    "nodes": [
+      {
+        "name": "Consent",
+        "tech": "Terminal",
+        "role": "Consent",
+        "body": "Review the study information and confirm participation."
+      },
+      {
+        "name": "Capture",
+        "tech": "OpenCV",
+        "role": "Capture",
+        "body": "A local camera provides a preview for the operator."
+      },
+      {
+        "name": "Labeling",
+        "tech": "Python",
+        "role": "Labeling",
+        "body": "A selected emotion key and a manual capture produce a labeled sample."
+      },
+      {
+        "name": "Preparation",
+        "tech": "Local files",
+        "role": "Preparation",
+        "body": "The operator runs the required anonymization step before distribution."
+      }
+    ],
+    "arrows": [
+      "Confirm",
+      "Label",
+      "Prepare"
+    ]
+  },
+  "datawarehouse-emotion": {
+    "hue": "#ffc280",
+    "headline": "Organize emotion analysis for repeatable queries.",
+    "pitch": "A warehouse project for exploring CelebA-derived emotion data through a structured analysis workflow.",
+    "flow": "Transforming facial attributes",
+    "decision": "Keeping preparation separate from analysis makes the transformation logic inspectable. Inferred expression categories are model outputs, not descriptions of how a person feels.",
+    "kind": "Data pipeline",
+    "nodes": [
+      {
+        "name": "Source",
+        "tech": "CelebA",
+        "role": "Source",
+        "body": "The dataset provides the inputs to the analysis."
+      },
+      {
+        "name": "Preparation",
+        "tech": "Python",
+        "role": "Preparation",
+        "body": "Processing turns source records into fields suitable for loading."
+      },
+      {
+        "name": "Warehouse",
+        "tech": "PostgreSQL",
+        "role": "Warehouse",
+        "body": "Tables organize the analytical records."
+      },
+      {
+        "name": "Models",
+        "tech": "dbt",
+        "role": "Models",
+        "body": "SQL transformations shape the data for repeatable queries."
+      }
+    ],
+    "arrows": [
+      "Process",
+      "Load",
+      "Transform"
+    ]
+  },
+  "quizzwebsite": {
+    "hue": "#ff9acb",
+    "headline": "A practice session with immediate feedback.",
+    "pitch": "Learners can create quiz sets, take multiple-choice questions and review their score.",
+    "flow": "Completing a practice quiz",
+    "decision": "An answer and a result serve different purposes. Immediate feedback helps with the current question, while the final score summarizes the entire attempt.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Quiz set",
+        "tech": "MySQL",
+        "role": "Quiz set",
+        "body": "Stored questions are grouped into named sets."
+      },
+      {
+        "name": "Application",
+        "tech": "Quiz API",
+        "role": "Application",
+        "body": "The application retrieves the selected set."
+      },
+      {
+        "name": "Practice",
+        "tech": "React",
+        "role": "Practice",
+        "body": "A learner works through questions and selects answers."
+      },
+      {
+        "name": "Results",
+        "tech": "TypeScript",
+        "role": "Results",
+        "body": "The interface presents validation, progress and the score."
+      }
+    ],
+    "arrows": [
+      "Read",
+      "Present",
+      "Score"
+    ]
+  },
+  "manageinternet": {
+    "hue": "#8cbcff",
+    "headline": "One view of the machines and the service desk.",
+    "pitch": "A Java internet café project with separate administrator and customer clients, usage sessions and food orders.",
+    "flow": "Recording an internet session",
+    "decision": "A workstation session and a food order represent different activity. Keeping both as separate records lets an operator review usage alongside service requests.",
+    "kind": "Client and admin flow",
+    "nodes": [
+      {
+        "name": "Customer",
+        "tech": "Java client",
+        "role": "Customer",
+        "body": "A customer starts a session or chooses a food item."
+      },
+      {
+        "name": "Transfer",
+        "tech": "Data model",
+        "role": "Transfer",
+        "body": "Shared data objects represent the request and session."
+      },
+      {
+        "name": "Operator",
+        "tech": "Admin client",
+        "role": "Operator",
+        "body": "The administrator reviews machine and service activity."
+      },
+      {
+        "name": "Records",
+        "tech": "SQL",
+        "role": "Records",
+        "body": "Tables cover accounts, machines, food and income."
+      }
+    ],
+    "arrows": [
+      "Request",
+      "Deliver",
+      "Record"
+    ]
+  },
+  "workspace": {
+    "hue": "#efcbae",
+    "headline": "Keep a daily agenda beside longer-term goals.",
+    "pitch": "A personal workspace combining tasks, notes, journals, academic goals and habit trackers.",
+    "flow": "Saving a tracker entry",
+    "decision": "A tracker definition describes what someone wants to follow. Individual log entries describe what happened on a specific day and can be summarized in a chart.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Dashboard",
+        "tech": "Next.js",
+        "role": "Dashboard",
+        "body": "Choose a tracker on the daily dashboard."
+      },
+      {
+        "name": "Entry form",
+        "tech": "React",
+        "role": "Entry form",
+        "body": "Record a value for the selected tracker."
+      },
+      {
+        "name": "Tracker API",
+        "tech": "Route handlers",
+        "role": "Tracker API",
+        "body": "The API accepts changes for a specific tracker."
+      },
+      {
+        "name": "Entries",
+        "tech": "Data models",
+        "role": "Entries",
+        "body": "Tracker records and dated entries supply the chart and history."
+      }
+    ],
+    "arrows": [
+      "Log",
+      "Submit",
+      "Store"
+    ]
+  },
+  "jira-kanban": {
+    "hue": "#f8d675",
+    "headline": "A starting point for a Kanban workspace.",
+    "pitch": "An early project scaffold for a browser board and a Java service. The repository establishes development entry points for both sides.",
+    "flow": "Inside the Kanban starter",
+    "decision": "The repository documents the boundary between frontend and backend. Live board synchronization and persistence are outside what this scaffold demonstrates.",
+    "kind": "Repository structure",
+    "nodes": [
+      {
+        "name": "Workspace",
+        "tech": "Repository",
+        "role": "Workspace",
+        "body": "The root groups development and deployment files."
+      },
+      {
+        "name": "Frontend",
+        "tech": "React · Vite",
+        "role": "Frontend",
+        "body": "The browser entry mounts the starter application."
+      },
+      {
+        "name": "Backend",
+        "tech": "Spring Boot",
+        "role": "Backend",
+        "body": "The Java entry starts the service independently."
+      },
+      {
+        "name": "Deployment",
+        "tech": "Docker Compose",
+        "role": "Deployment",
+        "body": "The deploy directory contains the Compose configuration."
+      }
+    ],
+    "arrows": [
+      "Client",
+      "Service",
+      "Config"
+    ]
+  },
+  "nextjsconfig": {
+    "hue": "#d1d5de",
+    "headline": "A reusable foundation for a new frontend.",
+    "pitch": "A Next.js and Tailwind CSS starter that sets up a consistent path from application code to a styled page.",
+    "flow": "From components to a page",
+    "decision": "A shared starting configuration keeps the first feature focused on routes, components and content instead of repeating the styling setup.",
+    "kind": "Build structure",
+    "nodes": [
+      {
+        "name": "Application",
+        "tech": "Next.js",
+        "role": "Application",
+        "body": "The starter provides the application structure."
+      },
+      {
+        "name": "Views",
+        "tech": "Components",
+        "role": "Views",
+        "body": "Route components define the page content."
+      },
+      {
+        "name": "Styles",
+        "tech": "Tailwind CSS",
+        "role": "Styles",
+        "body": "Utility classes describe the layout and typography."
+      },
+      {
+        "name": "Output",
+        "tech": "Browser",
+        "role": "Output",
+        "body": "The resulting page combines the rendered markup and styles."
+      }
+    ],
+    "arrows": [
+      "Compose",
+      "Style",
+      "Render"
+    ]
+  },
+  "lab-ex-aws-w5": {
+    "hue": "#9bbaff",
+    "headline": "Start with a local Go service.",
+    "pitch": "An AWS lab exploring the boundary between a standard Go HTTP server and a potential serverless deployment.",
+    "flow": "Handling a request in Go",
+    "decision": "The starter runs locally. Adapting its entry point to Lambda is the lab exercise, so the diagram only shows the existing HTTP path.",
+    "kind": "Local request flow",
+    "nodes": [
+      {
+        "name": "Client",
+        "tech": "HTTP",
+        "role": "Client",
+        "body": "Send a request to the local development port."
+      },
+      {
+        "name": "Local process",
+        "tech": "Go",
+        "role": "Local process",
+        "body": "The local command starts an HTTP server."
+      },
+      {
+        "name": "Router",
+        "tech": "Gin",
+        "role": "Router",
+        "body": "Gin matches the request to a registered endpoint."
+      },
+      {
+        "name": "Response",
+        "tech": "Handler",
+        "role": "Response",
+        "body": "The selected handler returns its HTTP response."
+      }
+    ],
+    "arrows": [
+      "Send",
+      "Route",
+      "Handle"
+    ]
+  }
+}

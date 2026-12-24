@@ -118,9 +118,12 @@ test("all project descriptions, stacks, periods, repositories and next/previous 
   const sheet = page.locator(".current-sheet");
   for (const work of featured) {
     await expect(sheet.locator("h2")).toHaveText(work.name);
-    await expect(sheet.locator("header p")).toHaveText(work.description);
+    await expect(sheet.locator(".case-summary")).toHaveText(work.description);
     await expect(sheet.locator(".case-meta")).toContainText(work.period);
-    await expect(sheet.locator("a")).toHaveAttribute("href", work.href);
+    await expect(sheet.locator(".case-source")).toHaveAttribute(
+      "href",
+      work.href,
+    );
     await expect(sheet.locator(".case-notes li")).toHaveText(work.tags);
     await expect(sheet.locator("video")).toHaveCount(2);
     await expect(sheet.locator(".motion-cover img").first()).toHaveAttribute(
@@ -149,7 +152,7 @@ test("opening a direct project link and stepping cannot take Close off-site", as
   await visit(page, "#work/cloud-native-self-healing");
   const modal = page.getByRole("dialog");
   await expect(modal).toContainText("immutable audit logging");
-  await expect(modal.getByRole("link")).toHaveAttribute(
+  await expect(modal.locator(".case-source")).toHaveAttribute(
     "href",
     "https://github.com/nvtank/Cloud-Native-Self-Heal-System",
   );
@@ -339,7 +342,7 @@ test("Full shows 8 studies, 5 contributions and 22 archive links, search and fil
     await list
       .locator("a")
       .evaluateAll((a) => a.map((el) => el.getAttribute("href"))),
-  ).toEqual(archive.map((w) => w.href));
+  ).toEqual(archive.map((w) => "#full/" + w.id));
   expect(new Set([...archive, ...featured].map((x) => x.href)).size).toBe(35);
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await page.getByRole("button", { name: "Mobile", exact: true }).click();

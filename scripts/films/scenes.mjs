@@ -12,7 +12,7 @@ export const titles = {
   citrus: ["Instacart Decision Intelligence", "citrus.webp", "lemons.webp"],
   peak: ["NixOS Hyprland Workstation", "peak.webp", "ice.webp"],
 };
-export async function paint(canvas, name, detail) {
+export async function paint(canvas, name, detail, reframed = false) {
   const [title, ...photos] = titles[name];
   const images = await Promise.all(
     photos.map(async (file) => {
@@ -87,7 +87,7 @@ export async function paint(canvas, name, detail) {
             "center",
           );
         },
-        progress,
+        reframed ? 0 : progress,
         0,
         (1 - progress) * 52,
       );
@@ -111,7 +111,7 @@ export async function paint(canvas, name, detail) {
       rect(96, 132 + phase * 598, 8, 10, "#fff");
       for (let i = 0; i < 7; i++)
         rect(1454 + i * 6, 128, 2, 13 + 9 * sin(a * 5 + i * 0.9), "#fff");
-    } else identity(d, name, images, t, a);
+    } else identity(d, name, images, t, a, reframed);
     d.ctx.restore();
   };
 }

@@ -130,7 +130,7 @@ function ticket(d, x, y, angle, i, a) {
     angle,
   );
 }
-export function identity(d, name, images, t, a) {
+export function identity(d, name, images, t, a, reframed = false) {
   const {
     photo,
     txt,
@@ -328,7 +328,7 @@ export function identity(d, name, images, t, a) {
           "TixFlow",
           785,
           521,
-          298,
+          reframed ? 212 : 298,
           "#fefcec",
           "italic 900",
           -0.081,
@@ -379,6 +379,7 @@ export function identity(d, name, images, t, a) {
       800,
       436,
     );
+    if (reframed) return;
     txt("Instacart", 800, 506, 228, cream, 700, -0.076, "Arial", "center");
     mono(
       "DECISION INTELLIGENCE   /   36M+ ORDER LINES",
@@ -396,8 +397,15 @@ export function identity(d, name, images, t, a) {
       const k = span(pulse, 0.12 + i * 0.046, 0.52 + i * 0.043);
       clip((i - 1) * 230, 0, 230, 900 * k, 0, () => photo(images[1]));
     }
-    txt("NixOS", 800, 288, 306, black, 700, -0.087, "Arial", "center");
-    const project = camera(800, 499, a, -0.52 + 0.29 * sin(2 * a), 1200);
+    if (!reframed)
+      txt("NixOS", 800, 288, 306, black, 700, -0.087, "Arial", "center");
+    const project = camera(
+      reframed ? 1130 : 800,
+      reframed ? 450 : 499,
+      a,
+      -0.52 + 0.29 * sin(2 * a),
+      1200,
+    );
     const facets = [];
     for (let j = 0; j < 6; j++) {
       const p = (j * PI) / 3;
@@ -443,6 +451,7 @@ export function identity(d, name, images, t, a) {
         col,
       );
     }
-    mono("HYPRLAND WORKSTATION", 800, 764, 30, "white", "center");
+    if (!reframed)
+      mono("HYPRLAND WORKSTATION", 800, 764, 30, "white", "center");
   }
 }

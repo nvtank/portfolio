@@ -1,3 +1,4 @@
+import { archive, featured } from "./works";
 import { useState } from "react";
 import { mergedWork, starsAsOf, starLabel } from "./contributions";
 
@@ -8,7 +9,11 @@ const highlights = [
   ["capstone-phase2", "EKS · Terraform", 44, "TF3 · Karpenter"],
 ] as const;
 
-export function RepoSpotlight() {
+export function RepoSpotlight({
+  open,
+}: {
+  open: (index: number, element: HTMLElement) => void;
+}) {
   return (
     <nav
       className="spotlight"
@@ -18,30 +23,41 @@ export function RepoSpotlight() {
         const item = mergedWork.find((entry) => entry.title === name)!;
         const change = item.changes.find(([n]) => n === pr)![1];
         return (
-          <a
-            key={name}
-            href={"https://github.com/" + item.repo + "/pull/" + pr}
-            target="_blank"
-            rel="noreferrer"
-            title={
-              item.repo +
-              " · " +
-              change +
-              " #" +
-              pr +
-              " · " +
-              starLabel(item.stars) +
-              " stars"
-            }
-          >
-            <small className="label">{topic}</small>
-            <strong>
-              {title} <span aria-hidden="true">↗</span>
-            </strong>
-            <small className="credit">
+          <div key={name}>
+            <button
+              aria-haspopup="dialog"
+              onClick={(e) =>
+                open(
+                  featured.length +
+                    archive.findIndex((x) => x.repo === item.repo),
+                  e.currentTarget,
+                )
+              }
+            >
+              <small className="label">{topic}</small>
+              <strong>
+                {title} <span aria-hidden="true">↗</span>
+              </strong>
+            </button>
+            <a
+              className="credit"
+              href={"https://github.com/" + item.repo + "/pull/" + pr}
+              target="_blank"
+              rel="noreferrer"
+              title={
+                item.repo +
+                " · " +
+                change +
+                " #" +
+                pr +
+                " · " +
+                starLabel(item.stars) +
+                " stars"
+              }
+            >
               <span>★ {starLabel(item.stars)}</span> PR #{pr}
-            </small>
-          </a>
+            </a>
+          </div>
         );
       })}
     </nav>

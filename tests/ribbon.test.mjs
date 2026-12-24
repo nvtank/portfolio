@@ -18,6 +18,69 @@ import {
 const near = (a, b) =>
   assert.ok(Math.abs(a - b) < 1e-6, `${a} differs from ${b}`);
 
+function readContent(name) {
+  return JSON.parse(
+    readFileSync(new URL(`../content/${name}.json`, import.meta.url), "utf8"),
+  );
+}
+
+test("project measurements have sources and code walkthroughs pin their files", () => {
+  const cases = readContent("cases");
+  const evidence = readContent("measurements");
+  assert.deepEqual(Object.keys(evidence).sort(), Object.keys(cases).sort());
+  for (const [id, { source, context, stats }] of Object.entries(evidence)) {
+    assert.ok(context.trim(), id);
+    assert.equal(new URL(source).origin, "https://github.com", id);
+    assert.ok(stats.length >= 2, id);
+    for (const stat of stats) {
+      assert.ok(stat.label.trim() && Number.isFinite(stat.value), id);
+    }
+  }
+  for (const [id, { base, steps }] of Object.entries(
+    readContent("code-paths"),
+  )) {
+    assert.ok(cases[id], id);
+    assert.match(
+      base,
+      /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[a-f0-9]{40}\/$/,
+      id,
+    );
+    assert.equal(new Set(steps.map((s) => s.path)).size, steps.length, id);
+    for (const step of steps) {
+      assert.ok(
+        step.path.trim() && new URL(step.path, base).href.startsWith(base),
+        id,
+      );
+    }
+  }
+});
+
+test("both draw.io exports match the node hotspots and connector traces", () => {
+  const cases = readContent("cases");
+  cases["cloud-native-self-healing-audit"] = readContent("audit");
+  const layouts = readContent("diagram-layouts");
+  assert.deepEqual(Object.keys(layouts).sort(), Object.keys(cases).sort());
+  for (const [id, { nodes, arrows }] of Object.entries(cases)) {
+    const diagram = new URL(`../public/diagrams/${id}.drawio`, import.meta.url);
+    assert.equal(
+      readFileSync(diagram, "utf8").match(/<diagram\b/g)?.length,
+      2,
+      id,
+    );
+    for (const mode of ["desktop", "mobile"]) {
+      const { width, height, rects, paths } = layouts[id][mode];
+      const name = id + (mode === "mobile" ? "-mobile.svg" : ".svg");
+      const svg = readFileSync(new URL(name, diagram), "utf8");
+      assert.ok(svg.includes(`viewBox="0 0 ${width} ${height}"`), name);
+      assert.equal(rects.length, nodes.length, name);
+      assert.equal(paths.length, arrows.length, name);
+      for (const [x, y, w, h] of rects) {
+        assert.ok(x >= 0 && y >= 0 && x + w <= width && y + h <= height, name);
+      }
+    }
+  }
+});
+
 test("native scroll wrapping preserves the card and fractional offset", () => {
   for (const [w, h] of [
     [320, 568],

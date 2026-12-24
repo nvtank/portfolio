@@ -15,3 +15,7 @@ Icons identify the relevant AWS services; they do not imply AWS certification or
 - `sqs.svg` ← `Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Queue-Service_64.svg`
 - `kms.svg` ← `Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Key-Management-Service_64.svg`
 - `cloud.svg` ← `Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg`
+- `firehose.svg` ← `Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Data-Firehose_64.svg`
+- `lambda.svg` ← `Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg`
+- `sns.svg` ← `Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Notification-Service_64.svg`
+- `s3.svg` ← `Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg`

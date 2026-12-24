@@ -133,6 +133,7 @@ const records: ArchiveItem[] = [
 ];
 export const archive = records.map((item) => ({
   ...item,
+  id: item.repo.split("/").pop()!.toLowerCase().replaceAll("_", "-"),
   title:
     item.repo === "truongcongtu318/capstone-phase2"
       ? "TF3 · EKS & Karpenter"
@@ -141,3 +142,21 @@ export const archive = records.map((item) => ({
 }));
 export const asset = (file: string) => "/works/" + file;
 export const isCompact = "(max-width: 760px), (max-height: 460px)";
+
+export const entries = [
+  ...featured,
+  ...archive.map((item) => ({
+    id: item.id,
+    name: item.title,
+    category: item.category,
+    href: item.href,
+    period: "changes" in item ? "Merged PRs" : item.updatedAt.slice(0, 4),
+    tags: "stack" in item ? item.stack : [item.language],
+  })),
+];
+
+export function nextIndex(index: number, delta: number) {
+  const start = index < featured.length ? 0 : featured.length;
+  const size = start ? archive.length : featured.length;
+  return start + ((index - start + delta + size) % size);
+}

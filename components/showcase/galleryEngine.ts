@@ -301,14 +301,14 @@ export function mountGallery(el: HTMLDivElement) {
       return;
     }
     const dt = Math.min(54, Math.max(1, delta));
-    const ease = reduced ? 1 : 1 - Math.exp(-dt / 112);
+    const ease = reduced ? 1 : 1 - Math.exp(-dt / (dragging ? 29 : 92));
     const diff = target - position;
     const step = Math.abs(diff) < 0.00025 ? diff : diff * ease;
     position += step;
     motion.velocity = reduced
       ? 0
       : motion.velocity +
-        (ribbonSpeed(step, dt) - motion.velocity) * Math.min(1, ease * 1.65);
+        (ribbonSpeed(step, dt) - motion.velocity) * (1 - Math.exp(-dt / 68));
     motion.look += (look - motion.look) * ease;
     motion.clock += dt * 0.001;
     motion.stroke = 0;
@@ -397,7 +397,7 @@ export function mountGallery(el: HTMLDivElement) {
   let wheelStart = 0,
     burst = false;
   const snap = gsap
-    .delayedCall(0.16, () => {
+    .delayedCall(0.105, () => {
       const travel = target - wheelStart;
       target = Math.round(target);
       if (target === wheelStart && Math.abs(travel) > 0.07)
@@ -457,7 +457,7 @@ export function mountGallery(el: HTMLDivElement) {
   }
   function move(e: PointerEvent) {
     if (!canMove() || motion.compact) return;
-    brush(e);
+    if (dragStart === null) brush(e);
     if (dragStart !== null && e.pointerId === dragId) {
       const dx = dragStart - e.clientX;
       if (Math.abs(dx) > 5 || dragging) {

@@ -52,7 +52,7 @@ export const contributions: Contribution[] = [
     areas: ["AWS", "Linux", "Kubernetes"],
     stack: ["AWS EKS", "Grafana", "Linux", "systemd"],
     summary:
-      "I built an incident dashboard with 14 recording rules for workloads on EKS and fixed recovery when systemd unloaded an inactive service.",
+      "I built SLO and incident dashboards with 16 business recording rules for EKS and fixed recovery when systemd unloaded an inactive service.",
     changes: [
       [81, "SLO dashboard"],
       [50, "Service recovery"],

@@ -1,0 +1,50 @@
+{
+  "hue": "#81caff",
+  "kind": "State and audit trail",
+  "flow": "How a recovery leaves a trace",
+  "nodes": [
+    {
+      "name": "Receiver",
+      "tech": "FastAPI",
+      "role": "Reject duplicates",
+      "body": "The receiver checks a lock before enqueueing an incident. Multiple webhooks for the same alert can otherwise cause repeated remediation."
+    },
+    {
+      "name": "Incident state",
+      "tech": "DynamoDB",
+      "role": "Keep state between retries",
+      "body": "The lock, incident status, cooldown and circuit breaker state live outside the worker. A retry can check the previous attempt before acting."
+    },
+    {
+      "name": "Worker",
+      "tech": "Amazon EKS",
+      "role": "Record the outcome",
+      "body": "The worker consults incident state and reports the result of each remediation step. Sensitive fields are scrubbed before delivery."
+    },
+    {
+      "name": "Delivery stream",
+      "tech": "Kinesis Firehose",
+      "role": "Separate audit delivery",
+      "body": "The worker submits scrubbed events to Firehose. The delivery stream moves those records into the audit bucket."
+    },
+    {
+      "name": "Audit records",
+      "tech": "S3 Object Lock",
+      "role": "Retain the evidence",
+      "body": "Object Lock protects retained object versions from changes. These records preserve the incident history while the live state continues to change."
+    },
+    {
+      "name": "Incident review",
+      "tech": "Operator",
+      "role": "Review a decision",
+      "body": "An engineer can compare the trigger, attempted action and verification outcome to decide whether the recovery policy needs adjustment."
+    }
+  ],
+  "arrows": [
+    "Acquire lock",
+    "Check state",
+    "Log event",
+    "Deliver",
+    "Read"
+  ]
+}

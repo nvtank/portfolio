@@ -80,19 +80,22 @@ const times = new Map<string, number>();
 export function Film({
   work,
   study = false,
+  reframed = false,
   active = true,
   priority = false,
   alt = "",
 }: {
   work: Work;
   study?: boolean;
+  reframed?: boolean;
   active?: boolean;
   priority?: boolean;
   alt?: string;
 }) {
   const { playing } = usePlayback();
   const node = useRef<HTMLVideoElement>(null);
-  const path = filmPath(work, study);
+  const clock = filmPath(work, study);
+  const path = reframed ? clock + "-detail" : clock;
   useLayoutEffect(() => {
     const v = node.current!;
     if (!active || !playing) return;
@@ -102,7 +105,7 @@ export function Film({
     let release: number | undefined;
     const suspend = () => {
       if (started && v.readyState >= 2 && v.currentTime > 0)
-        times.set(path, v.currentTime);
+        times.set(clock, v.currentTime);
       v.pause();
       started = false;
     };
@@ -123,7 +126,7 @@ export function Film({
       started = true;
       v.muted = true;
       if (!v.hasAttribute("src")) v.src = path + ".mp4";
-      const saved = times.get(path);
+      const saved = times.get(clock);
       if (saved !== undefined && Math.abs(saved - v.currentTime) > 0.08)
         v.currentTime = saved;
       v.play().catch(() => {
@@ -161,7 +164,7 @@ export function Film({
       v.removeEventListener("error", failed);
       suspend();
     };
-  }, [active, playing, path]);
+  }, [active, playing, path, clock]);
   useLayoutEffect(() => {
     const v = node.current!;
     return () => {

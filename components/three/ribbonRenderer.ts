@@ -44,14 +44,14 @@ export function createRibbon(
   const gl = canvas.getContext("webgl2", {
     alpha: false,
     antialias: false,
-    powerPreference: "low-power",
+    powerPreference: "default",
   });
   if (!gl) return;
   const renderer = new WebGLRenderer({ canvas, context: gl, alpha: false });
   const camera = new PerspectiveCamera(45, 1, 1, 60000);
   const scene = new Scene(),
     post = new Scene();
-  const plane = new PlaneGeometry(1, 1, 68, 10);
+  const plane = new PlaneGeometry(1, 1, 60, 26);
   const screen = new PlaneGeometry(2, 2);
   const size = { value: new Vector2(1, 1) },
     velocity = { value: 0 },
@@ -89,8 +89,6 @@ export function createRibbon(
         uScene: { value: surface.texture },
         uRadius: { value: 0 },
         uTime: { value: 0 },
-        uTrail: { value: new Float32Array(32) },
-        uStroke: { value: 0 },
         uDistortion: { value: 0 },
       },
     }),
@@ -131,6 +129,8 @@ export function createRibbon(
       fragmentShader: panelFragment,
       uniforms: {
         uFilm: { value: poster },
+        uStroke: { value: 0 },
+        uTrail: { value: new Float32Array(32) },
         uCard: { value: new Vector2() },
         uSize: size,
         uVelocity: velocity,
@@ -234,7 +234,7 @@ export function createRibbon(
         const ratio = Math.min(
           devicePixelRatio,
           motion.compact ? 1.35 : 1.5,
-          Math.sqrt(2750000 / (w * h)),
+          Math.sqrt(1900000 / (w * h)),
         );
         renderer.setPixelRatio(ratio);
         renderer.setSize(w, h, false);
@@ -264,10 +264,12 @@ export function createRibbon(
         const u = mesh.material.uniforms;
         u.uCard.value.set(f.width, f.height);
         u.uHover.value = motion.hover[i];
+        u.uStroke.value = motion.stroke;
+        u.uTrail.value = motion.trail;
         u.uBend.value = motion.compact ? 0 : motion.opening[i];
         u.uEnter.value = motion.opening[i];
       });
-      inPost = motion.radius > 0.5 || motion.stroke > 0.001;
+      inPost = motion.radius > 0.5;
       if (inPost) {
         const show = motion.portrait && motion.radius > 70;
         if (show && !decorations) {
@@ -289,8 +291,6 @@ export function createRibbon(
         u.uRadius.value = motion.radius;
         u.uDistortion.value = motion.distortion;
         u.uTime.value = motion.clock;
-        u.uStroke.value = motion.stroke;
-        u.uTrail.value = motion.trail;
       }
       return paint();
     },

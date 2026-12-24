@@ -39,11 +39,13 @@ try {
   await page.goto("https://studio.test/");
   const requested = process.argv.slice(2);
   for (const name of Object.keys(titles)) {
-    for (const type of process.env.FILM_PASS === "cover"
-      ? [""]
-      : process.env.FILM_PASS === "study"
-        ? ["-study"]
-        : ["", "-study"]) {
+    for (const type of process.env.FILM_PASS === "detail"
+      ? ["-detail"]
+      : process.env.FILM_PASS === "cover"
+        ? [""]
+        : process.env.FILM_PASS === "study"
+          ? ["-study"]
+          : ["", "-study"]) {
       if (
         requested.length &&
         !requested.includes(name) &&
@@ -56,11 +58,16 @@ try {
           const width = 1152,
             height = 648,
             fps = 24,
-            frames = type ? 144 : 192;
+            frames = type === "-study" ? 144 : 192;
           const canvas = document.querySelector("canvas");
           canvas.width = width;
           canvas.height = height;
-          const render = await paint(canvas, name, Boolean(type));
+          const render = await paint(
+            canvas,
+            name,
+            type === "-study",
+            type === "-detail",
+          );
           const samples = [],
             keys = [];
           let config, problem, poster;
@@ -93,7 +100,7 @@ try {
             width,
             height,
             framerate: fps,
-            bitrate: type ? 980000 : 1650000,
+            bitrate: type === "-study" ? 980000 : 1650000,
             latencyMode: "realtime",
             hardwareAcceleration: "prefer-software",
           });
@@ -101,7 +108,7 @@ try {
             if (problem) throw Error(problem);
             const t = Math.round((i * 1e6) / fps);
             render(i / frames);
-            if (i === (type ? 52 : 0))
+            if (i === (type === "-study" ? 52 : 0))
               poster = canvas.toDataURL("image/webp", 0.87).split(",")[1];
             const frame = new VideoFrame(canvas, {
               timestamp: t,

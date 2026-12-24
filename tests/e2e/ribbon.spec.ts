@@ -119,7 +119,7 @@ test("keyboard opens the active project. Escape restores the same trigger", asyn
   await expect(
     dialog.getByRole("button", { name: "Close project" }),
   ).toBeFocused();
-  await expect(dialog.getByRole("link")).toHaveAttribute(
+  await expect(dialog.locator(".case-source")).toHaveAttribute(
     "href",
     featured[1].href,
   );
@@ -144,7 +144,7 @@ test("index and detail keep gallery position and return focus", async ({
   await card.click();
   const dialog = page.getByRole("dialog", { name: "KeyHub" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("link")).toHaveAttribute(
+  await expect(dialog.locator(".case-source")).toHaveAttribute(
     "href",
     featured[4].href,
   );

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "../styles/ribbon.css";
+import "../styles/cases.css";
 
 const inter = Inter({ subsets: ["latin", "vietnamese"], display: "swap" });
 const title = "Nguyen Van Tuan Anh — Cloud/DevOps Engineer";

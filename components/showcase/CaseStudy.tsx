@@ -1,7 +1,11 @@
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { asset, featured } from "./works";
+import { archive, entries, nextIndex, featured } from "./works";
+import { Architecture, studyFor } from "./Architecture";
+import { Opening, formatOf } from "./Opening";
+import { ProjectInteraction } from "./ProjectInteraction";
+import { useCaseMotion } from "./useCaseMotion";
 import { projectionOf } from "./galleryEngine";
 import { Film, PlaybackButton, filmPath, usePlayback } from "./Film";
 
@@ -12,8 +16,6 @@ type Props = {
   close: () => void;
   step: (delta: number) => void;
 };
-const at = (i: number) => (i + featured.length) % featured.length;
-
 function Sheet({
   index,
   live,
@@ -23,91 +25,130 @@ function Sheet({
   live: boolean;
   next: () => void;
 }) {
-  const entry = featured[index];
-  const following = featured[at(index + 1)];
+  const sheet = useRef<HTMLDivElement>(null);
+  const { playing, reduced } = usePlayback();
+  const entry = entries[index],
+    work = featured[index],
+    record = archive[index - featured.length];
+  const spec = studyFor(entry.id);
+  const following = nextIndex(index, 1);
+  const nextImage = featured[following]
+    ? filmPath(featured[following]) + ".webp"
+    : archive[following - featured.length].preview;
+  const contribution = record && "changes" in record ? record : null;
+  const animate = live && playing && !reduced;
+  const go = useCaseMotion(sheet, animate);
+  const format = formatOf(entry.id);
+  const architecture = <Architecture id={entry.id} animate={animate} />;
+  const notes = (
+    <section className={"case-notes chapter" + (work ? " with-film" : "")}>
+      {work && (
+        <figure className="study-frame">
+          <Film work={work} study active={live} alt={work.focus} />
+          <figcaption>{work.focus}</figcaption>
+        </figure>
+      )}
+      <div data-rise>
+        <span className="eyebrow">
+          {contribution ? "My contribution" : "Engineering notes"}
+        </span>
+        <h3>{spec.headline}</h3>
+        <p>{spec.decision}</p>
+        {work && <p className="case-summary">{work.description}</p>}
+        {contribution && (
+          <div className="pr-links">
+            {contribution.changes.map(([n, title]) => (
+              <a
+                key={n}
+                href={"https://github.com/" + contribution.repo + "/pull/" + n}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <b>#{n}</b> {title} ↗
+              </a>
+            ))}
+          </div>
+        )}
+        <ul>
+          {(work || contribution
+            ? entry.tags
+            : Array.from(new Set(spec.nodes.map((node) => node.tech)))
+          ).map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+  const feature = <ProjectInteraction id={entry.id} />;
+  const layout = ["travel", "desktop", "ledger", "shell"].includes(format) ? (
+    <>
+      {notes}
+      {feature}
+      {architecture}
+    </>
+  ) : ["cloud", "ticket", "signal", "stack"].includes(format) ? (
+    <>
+      {architecture}
+      {feature}
+      {notes}
+    </>
+  ) : ["data", "studio", "track"].includes(format) ? (
+    <>
+      {feature}
+      {notes}
+      {architecture}
+    </>
+  ) : (
+    <>
+      {feature}
+      {architecture}
+      {notes}
+    </>
+  );
   return (
     <div
-      className={"sheet" + (live ? " current-sheet" : " leaving-sheet")}
+      ref={sheet}
+      style={{ "--hue": spec.hue } as CSSProperties}
+      className={"sheet " + (live ? "current-sheet" : "leaving-sheet")}
       tabIndex={live ? 0 : -1}
       inert={!live}
-      data-lenis-prevent
+      data-animate={animate}
+      data-format={format}
+      data-id={entry.id}
       onScroll={(e) => {
-        const sheet = e.currentTarget;
+        const el = e.currentTarget;
         if (!live) return;
         const ratio =
-          sheet.scrollTop /
-          Math.max(1, sheet.scrollHeight - sheet.clientHeight);
-        sheet.parentElement?.style.setProperty("--read", String(1 - ratio));
+          el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight);
+        el.parentElement
+          ?.querySelector<HTMLElement>(".case-tools")
+          ?.style.setProperty("--read", String(1 - ratio));
       }}
     >
-      <header>
-        <h2 id={live ? "case-heading" : undefined}>{entry.name}</h2>
-        <p>{entry.description}</p>
-        <div className="case-meta label">
-          <a
-            className="case-source"
-            href={entry.href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="View source on GitHub"
-          >
-            <span className="disk" aria-hidden="true">
-              ↗
-            </span>{" "}
-            GitHub
-          </a>
-          <span>{entry.period}</span>
-          <span>{entry.category}</span>
-        </div>
-      </header>
-      <div className="case-media">
-        <Film
-          key={entry.id}
-          work={entry}
-          active={live}
-          priority
-          alt={entry.fullName}
+      <article>
+        <Opening
+          index={index}
+          live={live}
+          explore={() => go(".architecture")}
         />
         <div className="case-extra">
-          <figure>
-            <Film work={entry} study active={live} alt={entry.focus} />
-            <figcaption className="label">
-              Interface study · {entry.name}
-            </figcaption>
-          </figure>
-          {entry.secondary && (
-            <Image
-              src={asset(entry.secondary)}
-              width={1800}
-              height={1140}
-              alt=""
-              unoptimized
-            />
-          )}
-          <div className="case-notes">
-            <span className="label">{entry.fullName}</span>
-            <p>{entry.focus}</p>
-            <ul>
-              {entry.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-          </div>
+          {layout}
           <button className="next-case" onClick={next}>
             <Image
-              src={filmPath(following) + ".webp"}
+              src={nextImage}
               width={1152}
               height={648}
-              unoptimized
               alt=""
+              unoptimized
             />
             <span>
-              <small className="label">Next project</small>
-              {following.name} ↗
+              <small className="eyebrow">Next project</small>
+              {entries[following].name} ↗
             </span>
           </button>
         </div>
-      </div>
+      </article>
     </div>
   );
 }
@@ -142,12 +183,21 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
     const cover = page.querySelector<HTMLElement>(
       ".case-media > .motion-cover",
     )!;
-    const content = page.querySelectorAll("header,.case-extra");
+    const content = page.querySelectorAll(
+      ".case-meta,.case-intro,.case-data,.case-extra,.print",
+    );
+    const words = page.querySelectorAll(".case-word");
     const tools = dialog.querySelectorAll(".case-close,.case-tools,.case-side");
     const source = origin?.hasAttribute("data-card")
       ? origin
       : document.querySelector<HTMLElement>(".index-preview[data-visible]");
-    dialog.style.setProperty("--read", "1");
+    dialog
+      .querySelector<HTMLElement>(".case-tools")
+      ?.style.setProperty("--read", "1");
+    if (old)
+      dialog
+        .querySelector<HTMLButtonElement>(".case-close")
+        ?.focus({ preventScroll: true });
     const bounds = () => {
       const b = page.getBoundingClientRect();
       const shape = projectionOf(source);
@@ -184,7 +234,11 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
         scaleY: sheet.height / dest.height,
       };
     };
-    const enter = gsap.timeline();
+    const settled = () => {
+      page.dataset.settled = "true";
+      page.dispatchEvent(new Event("case-ready"));
+    };
+    const enter = gsap.timeline({ onComplete: settled });
     const curve = (timeline: gsap.core.Timeline, closing: boolean) => {
       const shape = projectionOf(source);
       if (!shape) return;
@@ -194,7 +248,7 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
         edge,
         {
           bend: closing ? 1 : 0,
-          duration: closing ? 0.62 : 0.83,
+          duration: closing ? 0.52 : 0.67,
           ease: "power2.inOut",
           onUpdate: () => {
             page.style.clipPath = shape.contour(edge.bend);
@@ -205,34 +259,24 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
     };
     if (reduced) {
       if (old) setOutgoing(null);
+      settled();
     } else if (old) {
       const sign = direction || 1;
       enter
         .to(
           old,
           {
-            xPercent: -106 * sign,
-            opacity: 0.3,
-            duration: 0.79,
-            ease: "power3.inOut",
+            xPercent: -22 * sign,
+            opacity: 0,
+            duration: 0.4,
+            ease: "power2.out",
           },
           0,
         )
         .from(
           page,
-          { xPercent: 106 * sign, duration: 0.79, ease: "power3.inOut" },
+          { xPercent: 101 * sign, duration: 0.52, ease: "power3.out" },
           0,
-        )
-        .from(
-          content,
-          {
-            opacity: 0,
-            x: sign * 60,
-            stagger: 0.06,
-            duration: 0.43,
-            ease: "power3.out",
-          },
-          0.27,
         )
         .call(() => setOutgoing(null));
     } else {
@@ -249,14 +293,14 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
             scaleX: 1,
             scaleY: 1,
             opacity: 1,
-            duration: 0.98,
+            duration: 0.78,
             ease: "power3.inOut",
           },
           0,
         )
         .from(
           cover,
-          { ...initialCover, duration: 0.72, ease: "power3.inOut" },
+          { ...initialCover, duration: 0.57, ease: "power3.inOut" },
           0.24,
         )
         .fromTo(
@@ -279,6 +323,31 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
         )
         .from(tools, { opacity: 0, duration: 0.36 }, 0.48)
         .set(page, { clearProps: "clipPath" });
+    }
+    if (!reduced) {
+      enter.from(
+        words,
+        {
+          yPercent: 110,
+          rotate: 3,
+          duration: 0.68,
+          ease: "power4.out",
+          stagger: 0.045,
+        },
+        old ? 0.16 : 0.44,
+      );
+      if (old)
+        enter.from(
+          content,
+          {
+            opacity: 0,
+            y: 34,
+            stagger: 0.05,
+            duration: 0.48,
+            ease: "power3.out",
+          },
+          0.15,
+        );
     }
     let exit: gsap.core.Timeline | undefined;
     dismiss.current = () => {
@@ -310,6 +379,7 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
     };
     return () => {
       delete dialog.dataset.closing;
+      delete page.dataset.settled;
       exit?.revert();
       enter.revert();
       page.style.removeProperty("clip-path");
@@ -326,7 +396,15 @@ export function CaseStudy({ index, origin, direction, close, step }: Props) {
         dismiss.current();
       }}
       onKeyDown={(e) => {
-        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (
+          e.repeat ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.metaKey ||
+          e.target instanceof HTMLInputElement ||
+          modal.current?.dataset.closing
+        )
+          return;
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
       }}

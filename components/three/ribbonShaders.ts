@@ -3,6 +3,9 @@
 export const panelVertex = `
   uniform vec2 uSize;
   uniform float uLook, uBend, uVelocity, uDistance;
+  uniform float uStroke;
+  uniform vec4 uTrail[8];
+  varying vec2 vBrush;
   varying vec2 vUv;
   varying float vWave;
   void main(){
@@ -17,10 +20,22 @@ export const panelVertex = `
     p.y -= length(modelMatrix[1].xyz)*wave*.022/scale;
     p.x /= scale;
     gl_Position = projectionMatrix*p;
+    // Interpolate the displacement on the card mesh. This avoids shading
+    // the entire screen a second time when the pointer moves.
+    vBrush=vec2(0.);
+    if(uStroke>.002){
+      vec2 point=gl_Position.xy/gl_Position.w*uSize*.5;
+      for(int i=0;i<8;i++){
+        vec4 v=uTrail[i];
+        vec2 delta=(point-v.xy)/max(v.w,1.);
+        vBrush+=delta*exp(-dot(delta,delta)*1.6)*v.z;
+      }
+    }
   }
 `;
 
 export const panelFragment = `
+  varying vec2 vBrush;
   uniform sampler2D uFilm;
   uniform vec2 uCard;
   uniform float uBend,uEnter,uVelocity,uHover;
@@ -36,11 +51,12 @@ export const panelFragment = `
     vec2 fit = vec2(min(1.,ratio),min(1.,1./ratio));
     vec2 tex = (vUv-.5)*fit*(1.-.025*uHover-.04*abs(uVelocity))+.5;
     tex.x += uVelocity*.019*sin(vUv.y*3.14159);
+    tex -= vBrush*vec2(.065,.11)*smoothstep(.0,.13,min(vUv.y,1.-vUv.y));
     vec3 rgb = texture2D(uFilm,tex).rgb;
     float light = mix(1.,mix(.57,1.04,smoothstep(-1.1,1.,vWave)),uBend);
     float shade = mix(.37,1.,smoothstep(0.,.3,vUv.y));
     rgb = mix(vec3(1.),rgb*light*shade,smoothstep(.025,.55,uEnter));
-    gl_FragColor = vec4(rgb,alpha);
+    gl_FragColor = vec4(rgb+dot(vBrush,vec2(-.28,.34)),alpha);
   }
 `;
 
@@ -71,8 +87,7 @@ export const floorFragment = `
   }
 `;
 
-// Post-process only when there is an active lens or a pointer stroke. The
-// samples are a decaying height field in CSS pixels, independent of DPR.
+// Only the profile lens needs the full scene texture.
 export const lensFragment = `
   varying vec2 vUv;
   uniform sampler2D uScene;
@@ -91,19 +106,6 @@ export const lensFragment = `
     float side = min(uSize.x,uSize.y);
     float d = length(p);
     vec2 normal = p/max(d,.01);
-    float lighting = 0.;
-    if(uStroke>.001){
-      vec2 slope=vec2(0.);
-      for(int i=0;i<8;i++){
-        vec4 v=uTrail[i];
-        vec2 diff=(p-v.xy)/max(v.w,1.);
-        float weight=exp(-dot(diff,diff)*1.6)*v.z;
-        slope+=diff*weight;
-      }
-      float falloff=1.-smoothstep(.32,.48,abs(vUv.y-.5));
-      p-=slope*side*.077*falloff;
-      lighting=dot(slope,vec2(-.65,.82))*falloff;
-    }
     vec3 rgb;
     if(uRadius<.5){
       rgb=readScene(p);
@@ -134,7 +136,6 @@ export const lensFragment = `
         rgb*=smoothstep(-1.,1.,offset);
       }
     }
-    rgb+=lighting*mix(1.-rgb,rgb,step(lighting,0.))*.93;
     gl_FragColor=vec4(rgb,1.);
   }
 `;

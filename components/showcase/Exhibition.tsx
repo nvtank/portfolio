@@ -4,13 +4,18 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
-import { featured } from "./works";
+import { entries, nextIndex, featured } from "./works";
 import { Gallery } from "./Gallery";
 import { Full } from "./Full";
-import { CaseStudy } from "./CaseStudy";
+import dynamic from "next/dynamic";
 import { Notebook, Personal, type InfoView } from "./Profile";
 import { PlaybackButton, usePlayback } from "./Film";
 import { RepoSpotlight } from "./OpenSource";
+
+// Keep the case catalogue, diagram metadata and Lenis off the gallery's
+// critical path. Warm the chunk behind the already visible intro.
+const loadCase = () => import("./CaseStudy").then((m) => m.CaseStudy);
+const CaseStudy = dynamic(loadCase, { ssr: false });
 
 type Panel = "profile" | "contact" | InfoView | null;
 type Scene = { full: boolean; panel: Panel; project: number };
@@ -29,7 +34,7 @@ function readLocation(): Scene {
   const name = hash.split("/")[0];
   const project =
     name === "work" || name === "full"
-      ? featured.findIndex((work) => hash === name + "/" + work.id)
+      ? entries.findIndex((work) => hash === name + "/" + work.id)
       : -1;
   const full = ["full", "repositories", "index"].includes(name);
   const panel = (
@@ -123,12 +128,12 @@ export function Exhibition() {
   const open = (index: number, source: HTMLElement) => {
     origin.current = source;
     direction.current = 0;
-    go((full ? "full/" : "work/") + featured[index].id);
+    go((full ? "full/" : "work/") + entries[index].id);
   };
   const step = (delta: number) => {
-    const index = (project + delta + featured.length) % featured.length;
+    const index = nextIndex(project, delta);
     direction.current = delta;
-    go((full ? "full/" : "work/") + featured[index].id, true);
+    go((full ? "full/" : "work/") + entries[index].id, true);
   };
 
   // Measure from the server-rendered intro, so hydration doesn't add a
@@ -140,10 +145,14 @@ export function Exhibition() {
       if (!disposed) setEntered(true);
     };
     const timer = window.setTimeout(finish, 3000);
+    const warmup = window.setTimeout(() => {
+      void loadCase().catch(() => {});
+    }, 1100);
     clock?.finished.then(finish, () => {});
     return () => {
       disposed = true;
       window.clearTimeout(timer);
+      window.clearTimeout(warmup);
     };
   }, []);
 
@@ -241,7 +250,7 @@ export function Exhibition() {
           detail={project >= 0}
           open={open}
         />
-        {!panel && !full && <RepoSpotlight />}
+        {!panel && !full && <RepoSpotlight open={open} />}
         {full && !panel && (
           <Full open={open} detail={project >= 0} film={() => go("film")} />
         )}

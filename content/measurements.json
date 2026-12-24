@@ -1,0 +1,687 @@
+{
+  "cloud-native-self-healing": {
+    "format": "cloud",
+    "context": "Local test report · 02 Jul 2026",
+    "source": "https://github.com/nvtank/Cloud-Native-Self-Heal-System/blob/2d282c278d62d32b5b7cf45cac5378f162ed4cfa/capstone/tf-3/cdo-1/docs/07_test_eval_report.md",
+    "stats": [
+      {
+        "label": "Unit tests passed",
+        "value": 29,
+        "unit": ""
+      },
+      {
+        "label": "Combined coverage",
+        "value": 66,
+        "unit": "%"
+      },
+      {
+        "label": "Helm charts linted",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "ai-image-detection-platform": {
+    "format": "lab",
+    "context": "EfficientNetV2-RW-S · Evaluation",
+    "source": "https://github.com/nvtank/AI_Image_Detector/blob/f58995f1cd10099474bf6b62cfd1e691992e0e0c/README.md",
+    "stats": [
+      {
+        "label": "Clean accuracy",
+        "value": 99,
+        "unit": "%"
+      },
+      {
+        "label": "Clean F1",
+        "value": 98.58,
+        "unit": "%"
+      },
+      {
+        "label": "Robust F1",
+        "value": 98.08,
+        "unit": "%"
+      }
+    ]
+  },
+  "driveiq": {
+    "format": "track",
+    "context": "Simulated trip · critical-001",
+    "source": "https://github.com/nvtank/Driver-Intelligence-Platform/blob/665b1ef7c82a1921bafd234573bb6f528172a253/artifacts/sample_report.json",
+    "stats": [
+      {
+        "label": "Peak risk score",
+        "value": 92,
+        "unit": ""
+      },
+      {
+        "label": "Average score",
+        "value": 54,
+        "unit": ""
+      },
+      {
+        "label": "Critical events",
+        "value": 12,
+        "unit": ""
+      }
+    ]
+  },
+  "ai-assistant-da-nang": {
+    "format": "travel",
+    "context": "Next.js project tree",
+    "source": "https://github.com/nvtank/AI_Assistant_DN/tree/22d0efd16498dca737e3951c5e7593cde92326f1",
+    "stats": [
+      {
+        "label": "Page entries",
+        "value": 9,
+        "unit": ""
+      },
+      {
+        "label": "API routes",
+        "value": 12,
+        "unit": ""
+      },
+      {
+        "label": "Incident routes",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  },
+  "keyhub": {
+    "format": "studio",
+    "context": "Storefront source",
+    "source": "https://github.com/nvtank/KeyHub/tree/380fec0cf2ae94470da4a359f1088b3503802411",
+    "stats": [
+      {
+        "label": "3D assets",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "API routes",
+        "value": 35,
+        "unit": ""
+      },
+      {
+        "label": "Search endpoints",
+        "value": 3,
+        "unit": ""
+      }
+    ]
+  },
+  "tixflow": {
+    "format": "ticket",
+    "context": "Local demo seed",
+    "source": "https://github.com/nvtank/ticketflow-aws/blob/ce62f5816422fc52ca754a79473d48fd74dde32e/README.md",
+    "stats": [
+      {
+        "label": "Events",
+        "value": 3,
+        "unit": ""
+      },
+      {
+        "label": "Seats across events",
+        "value": 300,
+        "unit": ""
+      },
+      {
+        "label": "Maximum hold",
+        "value": 300,
+        "unit": " s"
+      }
+    ]
+  },
+  "instacart-data-warehouse": {
+    "format": "data",
+    "context": "Demo snapshot · Prior & train",
+    "source": "https://github.com/nvtank/nvtank-InstacartDataWareHouse/blob/6f685b10ec4dd0409bc4920d491a9412ade318a9/README.md",
+    "stats": [
+      {
+        "label": "Order items",
+        "value": 33819106,
+        "unit": ""
+      },
+      {
+        "label": "Orders",
+        "value": 3346083,
+        "unit": ""
+      },
+      {
+        "label": "Products",
+        "value": 49688,
+        "unit": ""
+      }
+    ]
+  },
+  "nixos-config": {
+    "format": "desktop",
+    "context": "Workstation source tree",
+    "source": "https://github.com/nvtank/nixos-hyprland-workstation/tree/f247fcd96428221a2eb6ac110a3e25c56dbd2440",
+    "stats": [
+      {
+        "label": "Module files",
+        "value": 29,
+        "unit": ""
+      },
+      {
+        "label": "Host definitions",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Desktop modules",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "end4-pc": {
+    "format": "shell",
+    "context": "Clipboard and desktop · PR #250",
+    "source": "https://github.com/pctrade/end4-pC/pull/250",
+    "stats": [
+      {
+        "label": "Verified fixes",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Files touched",
+        "value": 9,
+        "unit": ""
+      },
+      {
+        "label": "Commits",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "infra-sentinel": {
+    "format": "trace",
+    "context": "Before routing changes · PR #660",
+    "source": "https://github.com/tuu-ngo/Infra-Sentinel/pull/660",
+    "stats": [
+      {
+        "label": "Catalog replicas",
+        "value": 11,
+        "unit": ""
+      },
+      {
+        "label": "Almost idle pods",
+        "value": 8,
+        "unit": ""
+      },
+      {
+        "label": "Busiest pod",
+        "value": 353,
+        "unit": "m"
+      }
+    ]
+  },
+  "capstone-phase2": {
+    "format": "stack",
+    "context": "EKS and Karpenter · PR #44",
+    "source": "https://github.com/truongcongtu318/capstone-phase2/pull/44",
+    "stats": [
+      {
+        "label": "Files changed",
+        "value": 11,
+        "unit": ""
+      },
+      {
+        "label": "Lines added",
+        "value": 1030,
+        "unit": ""
+      },
+      {
+        "label": "Commits",
+        "value": 4,
+        "unit": ""
+      }
+    ]
+  },
+  "sentinelops": {
+    "format": "signal",
+    "context": "EKS validation · PR #81",
+    "source": "https://github.com/VietSory/SentinelOps/pull/81",
+    "stats": [
+      {
+        "label": "Scenarios run",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "Business rules",
+        "value": 16,
+        "unit": ""
+      },
+      {
+        "label": "Age guards",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "budgetbot-aws": {
+    "format": "ledger",
+    "source": "https://github.com/tuu-ngo/BudgetBot-AWS#readme",
+    "context": "Repository architecture",
+    "stats": [
+      {
+        "label": "Lambda entry points",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "Database tables",
+        "value": 5,
+        "unit": ""
+      },
+      {
+        "label": "Storage backends",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  },
+  "sos-flow": {
+    "format": "signal",
+    "context": "Trà Linh simulation",
+    "source": "https://github.com/nvtank/SOS_flow/blob/4f054e5a0ab2f6268b383789f02686d962417fd3/README.md",
+    "stats": [
+      {
+        "label": "Simulated sources",
+        "value": 8,
+        "unit": ""
+      },
+      {
+        "label": "Scenario events",
+        "value": 12,
+        "unit": ""
+      },
+      {
+        "label": "Priority bands",
+        "value": 4,
+        "unit": ""
+      }
+    ]
+  },
+  "amxstore": {
+    "format": "studio",
+    "context": "Mobile source tree",
+    "source": "https://github.com/nvtank/AMxStore/tree/8a3dd85433fdf2369a2311a1186420e3af17d243",
+    "stats": [
+      {
+        "label": "Screen files",
+        "value": 16,
+        "unit": ""
+      },
+      {
+        "label": "Mobile TSX files",
+        "value": 18,
+        "unit": ""
+      }
+    ]
+  },
+  "card-lenis": {
+    "format": "shell",
+    "context": "Rendering source",
+    "source": "https://github.com/nvtank/Card_Lenis/tree/29051ab53fbd09da7244ab80ca0c231b05e7d52e",
+    "stats": [
+      {
+        "label": "Scene components",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "GLB model",
+        "value": 1,
+        "unit": ""
+      },
+      {
+        "label": "TSX files",
+        "value": 9,
+        "unit": ""
+      }
+    ]
+  },
+  "pongsocket": {
+    "format": "track",
+    "context": "Match settings",
+    "source": "https://github.com/nvtank/PongSocket/blob/704540d2a0fb766cfab68f58e3ef23fdcaef86dc/README.md",
+    "stats": [
+      {
+        "label": "Players",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Court themes",
+        "value": 5,
+        "unit": ""
+      },
+      {
+        "label": "Points to win",
+        "value": 5,
+        "unit": ""
+      }
+    ]
+  },
+  "asteroidlandingship-game": {
+    "format": "ticket",
+    "context": "Unity project assets",
+    "source": "https://github.com/nvtank/AsteroidLandingShip_Game/tree/898c14e86072cfcedc21649c2e8e9e4f3024841b",
+    "stats": [
+      {
+        "label": "Scenes",
+        "value": 10,
+        "unit": ""
+      },
+      {
+        "label": "Prefabs",
+        "value": 10,
+        "unit": ""
+      },
+      {
+        "label": "C# files",
+        "value": 35,
+        "unit": ""
+      }
+    ]
+  },
+  "autoparts-android": {
+    "format": "stack",
+    "context": "Android frontend",
+    "source": "https://github.com/nvtank/AutoParts_Android/tree/5f73a1274ff77bcc8f05d20378da0c41fd9e1c67",
+    "stats": [
+      {
+        "label": "Screens",
+        "value": 14,
+        "unit": ""
+      },
+      {
+        "label": "View models",
+        "value": 13,
+        "unit": ""
+      }
+    ]
+  },
+  "ai-resume-analysis": {
+    "format": "lab",
+    "context": "Review interface",
+    "source": "https://github.com/nvtank/AI_Resume_Analysis/tree/30a2a868b842613df7e6f1888d4a652cbfb0a385",
+    "stats": [
+      {
+        "label": "Route modules",
+        "value": 11,
+        "unit": ""
+      },
+      {
+        "label": "Résumé components",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "tourism-hue": {
+    "format": "travel",
+    "context": "Next.js app structure",
+    "source": "https://github.com/nvtank/Tourism_Hue/tree/cb6917889a5eda5881d5b909709a16b8c1b54ec0",
+    "stats": [
+      {
+        "label": "Page entries",
+        "value": 15,
+        "unit": ""
+      },
+      {
+        "label": "Dynamic pages",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  },
+  "tourism-hanoi": {
+    "format": "ledger",
+    "context": "City guide structure",
+    "source": "https://github.com/nvtank/Tourism_HaNoi/tree/ccab3a96923f03b1655050309a24d2caef12a53a",
+    "stats": [
+      {
+        "label": "Page entries",
+        "value": 23,
+        "unit": ""
+      },
+      {
+        "label": "Dynamic pages",
+        "value": 3,
+        "unit": ""
+      }
+    ]
+  },
+  "gsap": {
+    "format": "cloud",
+    "context": "Scroll experiment",
+    "source": "https://github.com/nvtank/GSAP/tree/73fed36d9bc927272d86601b1554f9940eb65ab4",
+    "stats": [
+      {
+        "label": "Gallery images",
+        "value": 10,
+        "unit": ""
+      },
+      {
+        "label": "HTML entry",
+        "value": 1,
+        "unit": ""
+      }
+    ]
+  },
+  "studentsystem-springboot": {
+    "format": "trace",
+    "context": "Student service source",
+    "source": "https://github.com/nvtank/StudentSystem_SpringBoot/tree/b8d490e37effd6822d0034e6fda7f2fccdca6151",
+    "stats": [
+      {
+        "label": "Main Java files",
+        "value": 7,
+        "unit": ""
+      },
+      {
+        "label": "Service files",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  },
+  "watchstore-springboot": {
+    "format": "studio",
+    "context": "Spring Boot project",
+    "source": "https://github.com/nvtank/WatchStore_SpringBoot/tree/6bb000026a7104e3d0bff68926b5c4032b7cda12",
+    "stats": [
+      {
+        "label": "Domain models",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "HTML templates",
+        "value": 5,
+        "unit": ""
+      }
+    ]
+  },
+  "soccerstore-springboot": {
+    "format": "desktop",
+    "context": "Store codebase",
+    "source": "https://github.com/nvtank/SoccerStore_SpringBoot/tree/2d3708756a98e09021f025474a26b363e320ca4b",
+    "stats": [
+      {
+        "label": "Controller files",
+        "value": 9,
+        "unit": ""
+      },
+      {
+        "label": "TSX files",
+        "value": 47,
+        "unit": ""
+      }
+    ]
+  },
+  "fooddelivery-android": {
+    "format": "ticket",
+    "context": "Detail screen · root Android app",
+    "source": "https://github.com/nvtank/FoodDelivery_Android/tree/952ef973a3a9a12ce3882ba71fde22d77880722a",
+    "stats": [
+      {
+        "label": "UI components",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Data classes",
+        "value": 5,
+        "unit": ""
+      }
+    ]
+  },
+  "collect-facial-data": {
+    "format": "lab",
+    "context": "VKU collection protocol",
+    "source": "https://github.com/nvtank/Collect_Facial_Data/blob/fe7f327f7cde1a51baee6777542593b8f288821c/README.md",
+    "stats": [
+      {
+        "label": "Expression labels",
+        "value": 7,
+        "unit": ""
+      },
+      {
+        "label": "Processing steps",
+        "value": 3,
+        "unit": ""
+      }
+    ]
+  },
+  "datawarehouse-emotion": {
+    "format": "data",
+    "context": "Documented CelebA inputs",
+    "source": "https://github.com/nvtank/DataWareHouse_Emotion/blob/3e73c809dada5934ef090c1f1629c432e9c23a57/README.md",
+    "stats": [
+      {
+        "label": "Source images",
+        "value": 202599,
+        "unit": ""
+      },
+      {
+        "label": "Records per batch",
+        "value": 1000,
+        "unit": ""
+      }
+    ]
+  },
+  "quizzwebsite": {
+    "format": "signal",
+    "context": "React frontend",
+    "source": "https://github.com/nvtank/QuizzWebsite/tree/481fdeb0a7cb3545e067f84127a7c134967de729",
+    "stats": [
+      {
+        "label": "Page modules",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Account screens",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  },
+  "manageinternet": {
+    "format": "stack",
+    "context": "Internet café source",
+    "source": "https://github.com/nvtank/ManageInternet/tree/92ba8474b5ec420af49d8c2459c7cb54658ea7e3",
+    "stats": [
+      {
+        "label": "Launch scripts",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "User model files",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "workspace": {
+    "format": "shell",
+    "context": "Next.js workspace",
+    "source": "https://github.com/nvtank/WorkSpace/tree/0bf6f3369ae3dfd1f8d8d0f33244dfe01c5dabdb",
+    "stats": [
+      {
+        "label": "API routes",
+        "value": 24,
+        "unit": ""
+      },
+      {
+        "label": "Page entries",
+        "value": 10,
+        "unit": ""
+      }
+    ]
+  },
+  "jira-kanban": {
+    "format": "ledger",
+    "context": "Starter structure",
+    "source": "https://github.com/nvtank/jira-kanban/tree/2e95f72a962cc4387d0c7b1826b0e66bf213a6d9",
+    "stats": [
+      {
+        "label": "JSX files",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Java files",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Compose file",
+        "value": 1,
+        "unit": ""
+      }
+    ]
+  },
+  "nextjsconfig": {
+    "format": "travel",
+    "context": "Next.js starter",
+    "source": "https://github.com/nvtank/NextJSConfig/tree/e102edc695d945c61d685d5c1a0a0011abe2144d",
+    "stats": [
+      {
+        "label": "App entry files",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Stylesheet",
+        "value": 1,
+        "unit": ""
+      }
+    ]
+  },
+  "lab-ex-aws-w5": {
+    "format": "trace",
+    "context": "Go lab source",
+    "source": "https://github.com/nvtank/lab-ex-aws-w5/tree/aad6b60bc39b12ac9a92e9dbeadb2037ad55f227",
+    "stats": [
+      {
+        "label": "Go files",
+        "value": 3,
+        "unit": ""
+      },
+      {
+        "label": "Main entry files",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  }
+}

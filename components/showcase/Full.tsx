@@ -254,10 +254,14 @@ export function Full({
           <a
             key={x.href}
             data-preview={featured.length + archive.indexOf(x)}
-            href={x.href}
+            href={"#full/" + x.id}
             data-repository={x.repo}
-            target="_blank"
-            rel="noreferrer"
+            aria-haspopup="dialog"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              open(featured.length + archive.indexOf(x), e.currentTarget);
+            }}
           >
             <Thumbnail src={x.preview} />
             <span>
