@@ -1,0 +1,200 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  body {
+    width: 1152px;
+    height: 648px;
+    overflow: hidden;
+    position: relative;
+    background: var(--hue);
+  }
+  .full,
+  .full img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .full {
+    overflow: hidden;
+  }
+  .space {
+    position: absolute;
+    inset: 0;
+    perspective: 1500px;
+    transform-style: preserve-3d;
+  }
+  .pane {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #0002,
+      0 34px 60px #0005;
+  }
+  .phone {
+    border-radius: 38px;
+    border: 7px solid #10141b;
+    background: #10141b;
+  }
+  .phone img {
+    border-radius: 30px;
+    width: 100%;
+    display: block;
+  }
+</style>
+<body></body>
+<script>
+  const make = (parent, name, css = {}) => {
+    const el = document.createElement("div");
+    el.className = name;
+    Object.assign(el.style, css);
+    parent.append(el);
+    return el;
+  };
+  const picture = (parent, shot) => {
+    const img = new Image();
+    img.src = shot.src;
+    parent.append(img);
+    return img;
+  };
+  const ease = (x) => {
+    x = Math.min(1, Math.max(0, x));
+    return x * x * x * (x * (x * 6 - 15) + 10);
+  };
+  const px = (n) => n.toFixed(3) + "px";
+  let paint = () => {};
+
+  // A reel keeps one capture on screen, then lets the next one cover it.
+  // The first capture returns at the end, so the clip closes without a cut.
+  function reel(parent, shots, length, swap) {
+    const slots = shots.length;
+    const hold = length / slots;
+    const layers = shots.map((shot) => {
+      const layer = make(parent, "full");
+      picture(layer, shot);
+      return layer;
+    });
+    return (t) => {
+      layers.forEach((layer, i) => {
+        const age = (((t - i * hold + swap) % length) + length) % length;
+        const shown = age < hold + swap;
+        layer.style.visibility = shown || slots === 1 ? "visible" : "hidden";
+        const enter = slots === 1 ? 1 : ease(age / swap);
+        layer.style.zIndex = age < swap ? 2 : 1;
+        layer.style.clipPath = `inset(0 0 0 ${((1 - enter) * 100).toFixed(3)}%)`;
+        const drift =
+          slots === 1
+            ? 0.5 - 0.5 * Math.cos((t / length) * Math.PI * 2)
+            : age / (hold + swap);
+        layer.firstChild.style.transform = `translateX(${px((1 - enter) * 60)}) scale(${(1.012 + drift * 0.05).toFixed(5)})`;
+      });
+    };
+  }
+
+  window.mount = async ({ spec, shots, hue, study, length }) => {
+    document.body.style.setProperty("--hue", hue);
+    const pick = (list) => list.map((n) => shots[n - 1]);
+    if (study) {
+      const shot = shots[spec.study - 1];
+      const width = 1152;
+      const height = (shot.height / shot.width) * width;
+      const space = make(document.body, "space");
+      const sheet = make(space, "pane", {
+        width: px(width),
+        height: px(height),
+        left: "0",
+        top: "0",
+        transformOrigin: "0 0",
+      });
+      picture(sheet, shot).style.width = "100%";
+      const [a, b] = spec.zoom;
+      paint = (t) => {
+        const k = 0.5 - 0.5 * Math.cos((t / length) * Math.PI * 2);
+        const mix = (i) => a[i] + (b[i] - a[i]) * k;
+        const s = mix(2);
+        const x = 576 - mix(0) * width * s;
+        const y = 324 - mix(1) * height * s;
+        space.style.transformOrigin = "50% 50%";
+        space.style.transform = `perspective(1500px) rotateX(${(9 - 4 * k).toFixed(3)}deg) rotateY(${(-9 + 14 * k).toFixed(3)}deg) scale(1.16)`;
+        sheet.style.transform = `translate(${px(x)},${px(y)}) scale(${s.toFixed(5)})`;
+      };
+    } else if (spec.kind === "scene") {
+      paint = reel(document.body, pick(spec.main), length, 0.9);
+    } else if (spec.kind === "window") {
+      const space = make(document.body, "space");
+      const pane = make(space, "pane", {
+        width: "980px",
+        height: "551px",
+        left: spec.front ? "36px" : "86px",
+        top: spec.front ? "38px" : "52px",
+      });
+      const play = reel(pane, pick(spec.main), length, 0.8);
+      let front;
+      if (spec.front) {
+        const shot = pick(spec.front)[0];
+        const tall = shot.height > shot.width;
+        const w = tall ? 306 : 470;
+        front = make(space, "pane", {
+          width: px(w),
+          height: px((w * shot.height) / shot.width),
+          right: "66px",
+          bottom: "38px",
+        });
+        picture(front, shot).style.width = "100%";
+      }
+      paint = (t) => {
+        const a = (t / length) * Math.PI * 2;
+        play(t);
+        pane.style.transform = `rotateY(${(-7 + 4 * Math.sin(a)).toFixed(3)}deg) rotateX(${(4 + 2 * Math.cos(a)).toFixed(3)}deg)`;
+        if (front)
+          front.style.transform = `translateZ(90px) translateY(${px(-7 * Math.sin(a + 0.8))}) rotateY(${(-7 + 6 * Math.sin(a + 0.4)).toFixed(3)}deg)`;
+      };
+    } else {
+      const space = make(document.body, "space");
+      let back;
+      if (spec.back) {
+        back = make(space, "pane", {
+          width: "980px",
+          height: "551px",
+          left: "-110px",
+          top: "49px",
+        });
+        const image = picture(back, shots[spec.back - 1]);
+        image.style.cssText =
+          "width:100%;height:100%;object-fit:cover;object-position:top";
+      }
+      const list = pick(spec.main);
+      const phones = list.map((shot, i) => {
+        const w = spec.back ? 258 : 290;
+        const left = spec.back ? 566 + i * 276 : 98 + i * 333;
+        const phone = make(space, "pane phone", {
+          width: px(w),
+          left: px(left),
+          top: px(spec.back ? [44, 92][i] : [66, 24, 78][i]),
+        });
+        picture(phone, shot);
+        return phone;
+      });
+      paint = (t) => {
+        const a = (t / length) * Math.PI * 2;
+        if (back)
+          back.style.transform = `translateZ(-160px) rotateY(${(9 + 3 * Math.sin(a)).toFixed(3)}deg)`;
+        phones.forEach((phone, i) => {
+          const b = a + i * 1.9;
+          phone.style.transform = `translateY(${px(12 * Math.sin(b))}) rotateY(${((spec.back ? -9 : 12 - i * 12) + 4 * Math.sin(b + 0.7)).toFixed(3)}deg) rotateZ(${(1.2 * Math.sin(b)).toFixed(3)}deg)`;
+        });
+      };
+    }
+    await Promise.all([...document.images].map((img) => img.decode()));
+    paint(0);
+  };
+  window.frame = (t) => paint(t);
+</script>

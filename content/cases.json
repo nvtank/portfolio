@@ -44,13 +44,7 @@
         "body": "An unsafe decision or an unsuccessful verification calls for human review. SNS carries the escalation to an operator."
       }
     ],
-    "arrows": [
-      "Webhook",
-      "Enqueue",
-      "Deliver",
-      "Remediate",
-      "If unresolved"
-    ]
+    "arrows": ["Webhook", "Enqueue", "Deliver", "Remediate", "If unresolved"]
   },
   "ai-image-detection-platform": {
     "hue": "#ff926e",
@@ -151,13 +145,7 @@
         "body": "The operator can inspect fleet state or open a completed trip to relate driving risk to a point in the replay."
       }
     ],
-    "arrows": [
-      "Samples",
-      "Validate",
-      "Intervene",
-      "Record",
-      "Replay"
-    ]
+    "arrows": ["Samples", "Validate", "Intervene", "Record", "Replay"]
   },
   "ai-assistant-da-nang": {
     "hue": "#f6bf7e",
@@ -204,13 +192,7 @@
         "body": "The map displays relevant updates so visitors can reconsider their route."
       }
     ],
-    "arrows": [
-      "Request",
-      "Generate",
-      "Submit report",
-      "Approved",
-      "Map update"
-    ]
+    "arrows": ["Request", "Generate", "Submit report", "Approved", "Map update"]
   },
   "keyhub": {
     "hue": "#f6ca9b",
@@ -257,13 +239,7 @@
         "body": "A customer can return to their signed-in account to check the order after leaving checkout."
       }
     ],
-    "arrows": [
-      "Select",
-      "Submit",
-      "Online",
-      "Save order",
-      "Retrieve"
-    ]
+    "arrows": ["Select", "Submit", "Online", "Save order", "Retrieve"]
   },
   "tixflow": {
     "hue": "#ff8aad",
@@ -310,13 +286,7 @@
         "body": "Staff scan the code and check the corresponding ticket. The check-in workflow records the admission."
       }
     ],
-    "arrows": [
-      "Choose",
-      "Reserve",
-      "Checkout",
-      "Confirm",
-      "Scan"
-    ]
+    "arrows": ["Choose", "Reserve", "Checkout", "Confirm", "Scan"]
   },
   "instacart-data-warehouse": {
     "hue": "#ffc662",
@@ -363,13 +333,7 @@
         "body": "The shared analytics interface lets the same dashboard pages use either the live repository or the demo snapshot."
       }
     ],
-    "arrows": [
-      "Read",
-      "Load",
-      "Query",
-      "Live data",
-      "Demo data"
-    ]
+    "arrows": ["Read", "Load", "Query", "Live data", "Demo data"]
   },
   "nixos-config": {
     "hue": "#b3c9ff",
@@ -416,13 +380,7 @@
         "body": "A second graphical session remains available for setup or recovery if the customized session needs repair."
       }
     ],
-    "arrows": [
-      "Evaluate",
-      "Configure",
-      "Activate",
-      "Hyprland",
-      "Fallback"
-    ]
+    "arrows": ["Evaluate", "Configure", "Activate", "Hyprland", "Fallback"]
   },
   "end4-pc": {
     "hue": "#ff9a92",
@@ -457,11 +415,7 @@
         "body": "The next valid response can update the interface without requiring the user to restart the whole shell."
       }
     ],
-    "arrows": [
-      "State",
-      "Parse",
-      "Refresh"
-    ]
+    "arrows": ["State", "Parse", "Refresh"]
   },
   "infra-sentinel": {
     "hue": "#70ebe3",
@@ -496,11 +450,7 @@
         "body": "New calls can use different backend pods as the available set changes."
       }
     ],
-    "arrows": [
-      "Resolve",
-      "Endpoints",
-      "RPC"
-    ]
+    "arrows": ["Resolve", "Endpoints", "RPC"]
   },
   "capstone-phase2": {
     "hue": "#ffb875",
@@ -535,11 +485,7 @@
         "body": "Compatible nodes join the cluster so the scheduler can place pending workloads."
       }
     ],
-    "arrows": [
-      "Provision",
-      "Pending pods",
-      "Launch"
-    ]
+    "arrows": ["Provision", "Pending pods", "Launch"]
   },
   "sentinelops": {
     "hue": "#b8ed68",
@@ -574,11 +520,7 @@
         "body": "Operators can check latency, request rates and error budgets alongside incident counters. The PR documents four scenarios on EKS and flags an expired rollback proposal."
       }
     ],
-    "arrows": [
-      "Metrics",
-      "Evaluate",
-      "Query"
-    ]
+    "arrows": ["Metrics", "Evaluate", "Query"]
   },
   "budgetbot-aws": {
     "hue": "#ffd15a",
@@ -625,13 +567,7 @@
         "body": "Stored transaction categories support spending totals and the money coach interface."
       }
     ],
-    "arrows": [
-      "Upload CSV",
-      "Notify",
-      "Invoke",
-      "Classify",
-      "Persist"
-    ]
+    "arrows": ["Upload CSV", "Notify", "Invoke", "Classify", "Persist"]
   },
   "sos-flow": {
     "hue": "#ff927d",
@@ -666,11 +602,7 @@
         "body": "An operator reviews the queue, assigns a rescue team and tracks completion."
       }
     ],
-    "arrows": [
-      "Submit",
-      "Prioritize",
-      "Assign"
-    ]
+    "arrows": ["Submit", "Prioritize", "Assign"]
   },
   "amxstore": {
     "hue": "#7bbdff",
@@ -705,11 +637,7 @@
         "body": "Staff can review customers and manage orders."
       }
     ],
-    "arrows": [
-      "Request",
-      "Store",
-      "Review"
-    ]
+    "arrows": ["Request", "Store", "Review"]
   },
   "card-lenis": {
     "hue": "#b7aaff",
@@ -744,11 +672,7 @@
         "body": "The renderer draws the updated surface behind the page content."
       }
     ],
-    "arrows": [
-      "Input",
-      "Update",
-      "Render"
-    ]
+    "arrows": ["Input", "Update", "Render"]
   },
   "pongsocket": {
     "hue": "#7eb2ff",
@@ -783,11 +707,7 @@
         "body": "Draw paddles, the ball and the running score for the player."
       }
     ],
-    "arrows": [
-      "Join",
-      "Send",
-      "Draw"
-    ]
+    "arrows": ["Join", "Send", "Draw"]
   },
   "asteroidlandingship-game": {
     "hue": "#edc991",
@@ -822,11 +742,7 @@
         "body": "The landing outcome feeds level progression and upgrades."
       }
     ],
-    "arrows": [
-      "Thrust",
-      "Simulate",
-      "Resolve"
-    ]
+    "arrows": ["Thrust", "Simulate", "Resolve"]
   },
   "autoparts-android": {
     "hue": "#ff907d",
@@ -861,11 +777,7 @@
         "body": "The screen binds the resulting details to the selected item."
       }
     ],
-    "arrows": [
-      "Select",
-      "Load",
-      "Display"
-    ]
+    "arrows": ["Select", "Load", "Display"]
   },
   "ai-resume-analysis": {
     "hue": "#f6ce62",
@@ -900,11 +812,7 @@
         "body": "The candidate inspects ATS guidance and concrete revision suggestions."
       }
     ],
-    "arrows": [
-      "Upload",
-      "Analyze",
-      "Explain"
-    ]
+    "arrows": ["Upload", "Analyze", "Explain"]
   },
   "tourism-hue": {
     "hue": "#ffae75",
@@ -939,11 +847,7 @@
         "body": "The responsive layout combines images with descriptions."
       }
     ],
-    "arrows": [
-      "Navigate",
-      "Select",
-      "Compose"
-    ]
+    "arrows": ["Navigate", "Select", "Compose"]
   },
   "tourism-hanoi": {
     "hue": "#ecca86",
@@ -978,11 +882,7 @@
         "body": "Read the location details alongside the imagery."
       }
     ],
-    "arrows": [
-      "Open",
-      "Route",
-      "Render"
-    ]
+    "arrows": ["Open", "Route", "Render"]
   },
   "gsap": {
     "hue": "#b5ea4e",
@@ -1017,11 +917,7 @@
         "body": "The browser paints the resulting positions."
       }
     ],
-    "arrows": [
-      "Style",
-      "Animate",
-      "Present"
-    ]
+    "arrows": ["Style", "Animate", "Present"]
   },
   "studentsystem-springboot": {
     "hue": "#ffcd89",
@@ -1056,11 +952,7 @@
         "body": "Keep submitted records available for retrieval."
       }
     ],
-    "arrows": [
-      "Submit",
-      "Delegate",
-      "Save"
-    ]
+    "arrows": ["Submit", "Delegate", "Save"]
   },
   "watchstore-springboot": {
     "hue": "#72dabf",
@@ -1095,11 +987,7 @@
         "body": "The repository provides access to stored user records."
       }
     ],
-    "arrows": [
-      "Request",
-      "Delegate",
-      "Lookup"
-    ]
+    "arrows": ["Request", "Delegate", "Lookup"]
   },
   "soccerstore-springboot": {
     "hue": "#a7ec83",
@@ -1134,11 +1022,7 @@
         "body": "Relational tables retain product and order records."
       }
     ],
-    "arrows": [
-      "REST",
-      "Map",
-      "SQL"
-    ]
+    "arrows": ["REST", "Map", "SQL"]
   },
   "fooddelivery-android": {
     "hue": "#ffab72",
@@ -1173,11 +1057,7 @@
         "body": "The interface groups the selected items for review."
       }
     ],
-    "arrows": [
-      "Select",
-      "Bind",
-      "Choose"
-    ]
+    "arrows": ["Select", "Bind", "Choose"]
   },
   "collect-facial-data": {
     "hue": "#90dbfc",
@@ -1212,11 +1092,7 @@
         "body": "The operator runs the required anonymization step before distribution."
       }
     ],
-    "arrows": [
-      "Confirm",
-      "Label",
-      "Prepare"
-    ]
+    "arrows": ["Confirm", "Label", "Prepare"]
   },
   "datawarehouse-emotion": {
     "hue": "#ffc280",
@@ -1251,11 +1127,7 @@
         "body": "SQL transformations shape the data for repeatable queries."
       }
     ],
-    "arrows": [
-      "Process",
-      "Load",
-      "Transform"
-    ]
+    "arrows": ["Process", "Load", "Transform"]
   },
   "quizzwebsite": {
     "hue": "#ff9acb",
@@ -1290,11 +1162,7 @@
         "body": "The interface presents validation, progress and the score."
       }
     ],
-    "arrows": [
-      "Read",
-      "Present",
-      "Score"
-    ]
+    "arrows": ["Read", "Present", "Score"]
   },
   "manageinternet": {
     "hue": "#8cbcff",
@@ -1329,11 +1197,7 @@
         "body": "Tables cover accounts, machines, food and income."
       }
     ],
-    "arrows": [
-      "Request",
-      "Deliver",
-      "Record"
-    ]
+    "arrows": ["Request", "Deliver", "Record"]
   },
   "workspace": {
     "hue": "#efcbae",
@@ -1368,11 +1232,7 @@
         "body": "Tracker records and dated entries supply the chart and history."
       }
     ],
-    "arrows": [
-      "Log",
-      "Submit",
-      "Store"
-    ]
+    "arrows": ["Log", "Submit", "Store"]
   },
   "jira-kanban": {
     "hue": "#f8d675",
@@ -1407,11 +1267,7 @@
         "body": "The deploy directory contains the Compose configuration."
       }
     ],
-    "arrows": [
-      "Client",
-      "Service",
-      "Config"
-    ]
+    "arrows": ["Client", "Service", "Config"]
   },
   "nextjsconfig": {
     "hue": "#d1d5de",
@@ -1446,11 +1302,7 @@
         "body": "The resulting page combines the rendered markup and styles."
       }
     ],
-    "arrows": [
-      "Compose",
-      "Style",
-      "Render"
-    ]
+    "arrows": ["Compose", "Style", "Render"]
   },
   "lab-ex-aws-w5": {
     "hue": "#9bbaff",
@@ -1485,10 +1337,1104 @@
         "body": "The selected handler returns its HTTP response."
       }
     ],
-    "arrows": [
-      "Send",
-      "Route",
-      "Handle"
-    ]
+    "arrows": ["Send", "Route", "Handle"]
+  },
+  "xbrainofficial": {
+    "hue": "#ffb27a",
+    "headline": "An office you can walk into from a browser.",
+    "pitch": "A 3D multiplayer model of the XBrain office in Đà Nẵng. Up to 50 people can move around, sit down to track working time, chat and talk to whoever is nearby.",
+    "flow": "Sitting down at a shared desk",
+    "decision": "The server owns every seat, timer and position. A browser may ask for a desk, but only the server can lock it, so two people can never sit in the same chair or stretch their own clock.",
+    "kind": "Realtime architecture",
+    "nodes": [
+      {
+        "name": "Avatar",
+        "tech": "React Three Fiber",
+        "role": "Move and interact",
+        "body": "The client moves a chibi character with a Rapier controller and sends its transform to the room."
+      },
+      {
+        "name": "Office room",
+        "tech": "Colyseus",
+        "role": "Validate state",
+        "body": "The room checks speed, walls and obstacles, then sends 15 snapshots a second to everyone nearby."
+      },
+      {
+        "name": "Desk session",
+        "tech": "Server clock",
+        "role": "Lock the seat",
+        "body": "Sitting locks one of 50 desks and opens a work session. A dropped connection pauses the timer instead of counting offline time."
+      },
+      {
+        "name": "Records",
+        "tech": "Prisma · PostgreSQL",
+        "role": "Store sessions",
+        "body": "Attendance, work sessions and avatars persist here. Local development falls back to a memory store."
+      },
+      {
+        "name": "Voice",
+        "tech": "LiveKit",
+        "role": "Speak by distance",
+        "body": "Audio is clear within three metres and silent beyond twelve. A closed meeting room blocks it completely."
+      },
+      {
+        "name": "Leaderboard",
+        "tech": "LED wall",
+        "role": "Show the day",
+        "body": "The server ranks stored and running sessions, and the office wall refreshes the top ten."
+      }
+    ],
+    "arrows": ["Transform", "Sit", "Save", "Join voice", "Rank"]
+  },
+  "cotyphu": {
+    "hue": "#ff9f93",
+    "headline": "Thirty-two stops across Vietnam, four players, one tree.",
+    "pitch": "A 3D property-trading game set on a Vietnamese Christmas board. Play against bots, pass one device around, or invite three friends to an online room.",
+    "flow": "One turn in an online room",
+    "decision": "The dice use the Web Crypto generator with rejection sampling, which removes the bias of a plain remainder. The Fair Log then shows every roll, so players can check the distribution themselves.",
+    "kind": "Game architecture",
+    "nodes": [
+      {
+        "name": "Lobby",
+        "tech": "React Three Fiber",
+        "role": "Pick a character",
+        "body": "Four characters stand on a shared stage. The host can start once all four players are ready."
+      },
+      {
+        "name": "Room server",
+        "tech": "WebSocket",
+        "role": "Accept commands",
+        "body": "The server takes a start command only from the host and passes every action to the room."
+      },
+      {
+        "name": "Fair dice",
+        "tech": "Web Crypto",
+        "role": "Roll two dice",
+        "body": "Values outside an even multiple of six are discarded and drawn again."
+      },
+      {
+        "name": "Board",
+        "tech": "32 tiles",
+        "role": "Resolve the stop",
+        "body": "The tile decides what happens next: buy a city, pay rent, draw a card or skip a snowstorm."
+      },
+      {
+        "name": "Room state",
+        "tech": "Blob or Redis",
+        "role": "Survive reconnects",
+        "body": "Snapshots sync between instances, so a room outlives one serverless function."
+      },
+      {
+        "name": "Fair Log",
+        "tech": "History",
+        "role": "Check the rolls",
+        "body": "Every roll is listed with a count for each face."
+      }
+    ],
+    "arrows": ["Join", "Roll", "Move", "Save", "Record"]
+  },
+  "soroban-smartcontract": {
+    "hue": "#7fe0b4",
+    "headline": "A deposit should need two keys, not one landlord.",
+    "pitch": "A rental-deposit service on Stellar Testnet. The landlord and tenant must approve the same amount before a refund can be released. Banking, VietQR and payouts are simulated in this demo.",
+    "flow": "Returning a deposit with two approvals",
+    "decision": "The contract never holds Vietnamese đồng. It records what both sides agreed to, using a contract ID, salted hashes and amounts. No name, phone number or address reaches the chain.",
+    "kind": "Escrow architecture",
+    "nodes": [
+      {
+        "name": "Tenant",
+        "tech": "Passkey",
+        "role": "Request the refund",
+        "body": "The tenant opens a refund request and confirms it with a second step."
+      },
+      {
+        "name": "RentFlow API",
+        "tech": "Next.js",
+        "role": "Apply the rules",
+        "body": "Domain code checks the state of the contract and writes the change to the database."
+      },
+      {
+        "name": "Records",
+        "tech": "Supabase · RLS",
+        "role": "Keep private data",
+        "body": "Names and contract text stay here behind row-level security."
+      },
+      {
+        "name": "Chain queue",
+        "tech": "Fee-bump · CAP-15",
+        "role": "Submit safely",
+        "body": "A queue retries submissions while the platform account pays the network fee."
+      },
+      {
+        "name": "Escrow contract",
+        "tech": "Soroban · Rust",
+        "role": "Match both keys",
+        "body": "A refund is released only when both approvals carry the same amount. A mismatch stays locked."
+      },
+      {
+        "name": "Evidence",
+        "tech": "Stellar Testnet",
+        "role": "Verify the outcome",
+        "body": "Anyone can open the recorded transaction and compare it with the application state."
+      }
+    ],
+    "arrows": ["Approve", "Store", "Enqueue", "Invoke", "Confirm"]
+  },
+  "demouiux": {
+    "hue": "#9be39a",
+    "headline": "Every kilogram is weighed before it earns a point.",
+    "pitch": "A recycling-pickup demo for Đà Nẵng with three roles. Households book a collection, collectors weigh the material, and station staff confirm it before points are paid.",
+    "flow": "From a household pickup to Eco-Coins",
+    "decision": "Points are written once per order, when the station confirms the delivery. Photo recognition, GPS and payments are simulated, and the app says so on screen.",
+    "kind": "Service workflow",
+    "nodes": [
+      {
+        "name": "Household",
+        "tech": "Expo",
+        "role": "Book a pickup",
+        "body": "The household scans or picks a material, checks the weight and chooses a time."
+      },
+      {
+        "name": "EcoLoop API",
+        "tech": "Express · JWT",
+        "role": "Control each role",
+        "body": "The server derives the role from the account and validates each step of the order."
+      },
+      {
+        "name": "Collector",
+        "tech": "Expo",
+        "role": "Weigh on site",
+        "body": "The collector accepts the order, records the real weight and takes a photo as evidence."
+      },
+      {
+        "name": "Station",
+        "tech": "Admin web",
+        "role": "Confirm delivery",
+        "body": "Staff compare the photo and the weight before accepting the material."
+      },
+      {
+        "name": "Ledger",
+        "tech": "PostgreSQL",
+        "role": "Write points once",
+        "body": "Confirmed weight multiplied by the material rate becomes points. An order cannot pay twice."
+      },
+      {
+        "name": "Rewards",
+        "tech": "QR voucher",
+        "role": "Spend the balance",
+        "body": "The household exchanges points for a voucher and shows its code at the counter."
+      }
+    ],
+    "arrows": ["Book", "Assign", "Hand over", "Credit", "Redeem"]
+  },
+  "ticketflowv2": {
+    "hue": "#c6f36b",
+    "headline": "The second edition starts with the release process.",
+    "pitch": "The team rebuild of TixFlow with reviewed pull requests, sharded browser tests and a health-gated rollout. I handled project management and CloudOps.",
+    "flow": "How a change reaches users",
+    "decision": "Payment, seat and session decisions are written down as architecture records. The pipeline treats a skipped job as a pass only when a change is explicitly documentation.",
+    "kind": "Delivery pipeline",
+    "nodes": [
+      {
+        "name": "Pull request",
+        "tech": "GitHub",
+        "role": "Propose a change",
+        "body": "Every change after the import arrives through a reviewed pull request."
+      },
+      {
+        "name": "Quality gate",
+        "tech": "GitHub Actions",
+        "role": "Run in parallel",
+        "body": "The application builds once and fans out to three browser shards with separate databases."
+      },
+      {
+        "name": "Rollout",
+        "tech": "Docker",
+        "role": "Check health",
+        "body": "The new version must answer its health checks before it receives traffic. A failure rolls back."
+      },
+      {
+        "name": "Web and API",
+        "tech": "Vercel · Docker",
+        "role": "Serve visitors",
+        "body": "The site runs on Vercel. The API stays in a container because of its timers and Socket.IO connections."
+      }
+    ],
+    "arrows": ["Open", "Build", "Deploy"]
+  },
+  "ailsudang": {
+    "hue": "#86d8c3",
+    "headline": "An answer should come with its page number.",
+    "pitch": "A Windows study tool that answers Vietnamese course questions without an internet connection. Each answer names the source page and a confidence level.",
+    "flow": "Answering a question offline",
+    "decision": "Exact matches come first, then fuzzy and semantic search. The language model is only called when the evidence is unclear, and a weak match is reported as inconclusive.",
+    "kind": "Retrieval pipeline",
+    "nodes": [
+      {
+        "name": "Question",
+        "tech": "Text or OCR",
+        "role": "Read the input",
+        "body": "Several questions can be pasted at once. A photo goes through OCR for review first."
+      },
+      {
+        "name": "Direct lookup",
+        "tech": "SQLite",
+        "role": "Try known answers",
+        "body": "Normalised text is matched even when the options have been reordered."
+      },
+      {
+        "name": "Hybrid search",
+        "tech": "FTS5 · embeddings",
+        "role": "Find passages",
+        "body": "Keyword and semantic search collect the closest passages from the indexed files."
+      },
+      {
+        "name": "Local model",
+        "tech": "Qwen",
+        "role": "Weigh evidence",
+        "body": "Deep mode asks a local model to choose an option and point to its passage."
+      }
+    ],
+    "arrows": ["Normalise", "Fall back", "Escalate"]
+  },
+  "chessgame": {
+    "hue": "#8fd6a5",
+    "headline": "Chess for two, three or four.",
+    "pitch": "A Vietnamese chess game with a 14 × 14 cross-shaped board for up to four players. It supports local play and online rooms joined with a five-character code.",
+    "flow": "Playing a move online",
+    "decision": "The rules engine is shared by the browser and the server, so an illegal move is rejected in both places. The server also owns the clocks.",
+    "kind": "Game flow",
+    "nodes": [
+      {
+        "name": "Board",
+        "tech": "React",
+        "role": "Choose a move",
+        "body": "The board highlights the legal moves for the selected piece."
+      },
+      {
+        "name": "Rules engine",
+        "tech": "TypeScript",
+        "role": "Validate",
+        "body": "Castling, en passant, promotion and check are resolved by one shared module."
+      },
+      {
+        "name": "Room API",
+        "tech": "Route handlers",
+        "role": "Apply the turn",
+        "body": "The server replays the check, stores the move and starts the next clock."
+      },
+      {
+        "name": "Room state",
+        "tech": "Upstash Redis",
+        "role": "Share the game",
+        "body": "Clients poll the room about every 1.2 seconds. Idle rooms expire after two hours."
+      }
+    ],
+    "arrows": ["Select", "Send", "Store"]
+  },
+  "examsaa": {
+    "hue": "#ffc08a",
+    "headline": "Pause the clock, keep the train of thought.",
+    "pitch": "A private practice tool I built while preparing for the AWS SAA-C03 exam. It runs study sessions and timed mocks behind an access code.",
+    "flow": "A timed practice session",
+    "decision": "Time spent away from a paused session does not count. Answers, position, flags and highlights all survive a refresh, so a mock exam can continue the next day.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Access",
+        "tech": "Code",
+        "role": "Open the bank",
+        "body": "The question bank is encrypted at rest and only served through authenticated routes."
+      },
+      {
+        "name": "Session",
+        "tech": "Route handlers",
+        "role": "Build the paper",
+        "body": "The server removes answer labels before a question leaves the API."
+      },
+      {
+        "name": "Runner",
+        "tech": "React",
+        "role": "Answer and mark",
+        "body": "The learner answers, flags or highlights text while the clock runs."
+      },
+      {
+        "name": "Review",
+        "tech": "History",
+        "role": "Learn from it",
+        "body": "Results show each explanation and keep the history on the device."
+      }
+    ],
+    "arrows": ["Unlock", "Start", "Submit"]
+  },
+  "ai-intelligent-warehouse-management": {
+    "hue": "#a8d5a2",
+    "headline": "Lay the foundation before the shelves.",
+    "pitch": "The first milestone of a warehouse system for building materials. It has a web app, an API, a database and automated checks. Stock, maps and orders are planned for later milestones.",
+    "flow": "What the foundation provides",
+    "decision": "The web client uses types generated from the API contract, so a schema change that breaks the interface fails a check before it ships.",
+    "kind": "Milestone 1 architecture",
+    "nodes": [
+      {
+        "name": "Web app",
+        "tech": "React · Vite",
+        "role": "Show status",
+        "body": "The page reports system health and the planned milestones."
+      },
+      {
+        "name": "API contract",
+        "tech": "OpenAPI",
+        "role": "Generate types",
+        "body": "TypeScript types are generated from the running schema."
+      },
+      {
+        "name": "API",
+        "tech": "FastAPI",
+        "role": "Answer checks",
+        "body": "Liveness and readiness are separate endpoints."
+      },
+      {
+        "name": "Database",
+        "tech": "PostgreSQL",
+        "role": "Hold the schema",
+        "body": "Alembic is in place. Business tables arrive in the next milestone."
+      }
+    ],
+    "arrows": ["Read", "Match", "Connect"]
+  },
+  "xbrain-phase2": {
+    "hue": "#ffb08d",
+    "headline": "Release a broken version on purpose.",
+    "pitch": "Three weeks of platform exercises at XBrain, from Terraform networking to canary releases and signed images. The repository keeps the terminal evidence for each step.",
+    "flow": "A canary that stops itself",
+    "decision": "I shipped a deliberately failing version to see the rollout protect users. Prometheus measured the success rate, two checks failed, and traffic stayed on the stable version.",
+    "kind": "Progressive delivery",
+    "nodes": [
+      {
+        "name": "Git change",
+        "tech": "Argo CD",
+        "role": "Sync the release",
+        "body": "Argo CD notices the commit and updates the workload in the cluster."
+      },
+      {
+        "name": "Canary",
+        "tech": "Argo Rollouts",
+        "role": "Expose a slice",
+        "body": "A small share of the replicas runs the new version."
+      },
+      {
+        "name": "Analysis",
+        "tech": "Prometheus",
+        "role": "Measure success",
+        "body": "The template requires at least 95% of requests to succeed."
+      },
+      {
+        "name": "Decision",
+        "tech": "Rollback",
+        "role": "Abort or promote",
+        "body": "More than one failed check aborts the release and scales the canary down."
+      }
+    ],
+    "arrows": ["Sync", "Observe", "Decide"]
+  },
+  "xbrain": {
+    "hue": "#c4b0ff",
+    "headline": "Some answers live in documents. Others live in a table.",
+    "pitch": "A team project at XBrain. The agent answers operations questions by combining a Bedrock knowledge base with a monitoring API and a cost database.",
+    "flow": "Grounding an operations answer",
+    "decision": "Exact figures come from SQL and live status comes from the monitoring API. The language model explains the results instead of guessing the numbers.",
+    "kind": "Agent architecture",
+    "nodes": [
+      {
+        "name": "Question",
+        "tech": "FastAPI · CLI",
+        "role": "Keep the context",
+        "body": "Conversation memory resolves which service the user is asking about."
+      },
+      {
+        "name": "Orchestrator",
+        "tech": "Python",
+        "role": "Route the query",
+        "body": "Rules decide which tools to call and record a trace of each step."
+      },
+      {
+        "name": "Knowledge base",
+        "tech": "Bedrock · OpenSearch",
+        "role": "Retrieve passages",
+        "body": "Documents in S3 are embedded with Titan and searched by meaning."
+      },
+      {
+        "name": "Answer",
+        "tech": "Claude on Bedrock",
+        "role": "Explain the evidence",
+        "body": "The model writes the reply from the retrieved passages and tool results."
+      }
+    ],
+    "arrows": ["Ask", "Retrieve", "Compose"]
+  },
+  "g2-costctl": {
+    "hue": "#ffc56e",
+    "headline": "Find what nobody tagged.",
+    "pitch": "A command-line tool for AWS housekeeping. It lists resources by tag, reports cost per service and cleans up practice environments.",
+    "flow": "Cleaning up without surprises",
+    "decision": "Bulk cleanup is a dry run unless you add a flag. Deleting one resource asks for confirmation. The tests run against a mocked AWS, so no account is needed.",
+    "kind": "Command flow",
+    "nodes": [
+      {
+        "name": "Command",
+        "tech": "argparse",
+        "role": "State the intent",
+        "body": "The operator names a resource type and a tag, or asks for a missing tag."
+      },
+      {
+        "name": "Lookup",
+        "tech": "boto3",
+        "role": "List matches",
+        "body": "The tool pages through EC2, RDS, S3 or volumes and filters the result."
+      },
+      {
+        "name": "Dry run",
+        "tech": "Terminal",
+        "role": "Show the plan",
+        "body": "The default output lists what would be removed."
+      },
+      {
+        "name": "Apply",
+        "tech": "AWS API",
+        "role": "Remove safely",
+        "body": "Only an explicit flag performs the deletion."
+      }
+    ],
+    "arrows": ["Filter", "Preview", "Confirm"]
+  },
+  "solutions-allyai": {
+    "hue": "#86b7ff",
+    "headline": "One site for hotels, tables and tours.",
+    "pitch": "The product site I built during my internship at Ally AI. It presents booking solutions, a template gallery and a blog, with an administration area behind it.",
+    "flow": "Publishing a post",
+    "decision": "Content, products and orders share one administration area, so the business team could update the site without a deployment.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Admin",
+        "tech": "NextAuth",
+        "role": "Sign in",
+        "body": "Only an authorised account reaches the dashboard."
+      },
+      {
+        "name": "Editor",
+        "tech": "React",
+        "role": "Prepare content",
+        "body": "The form handles the text and the cover image."
+      },
+      {
+        "name": "Content API",
+        "tech": "Route handlers",
+        "role": "Validate and save",
+        "body": "API routes cover posts, products, orders and users."
+      },
+      {
+        "name": "Public site",
+        "tech": "Next.js",
+        "role": "Serve visitors",
+        "body": "Visitors read the result in Vietnamese or English."
+      }
+    ],
+    "arrows": ["Open", "Submit", "Publish"]
+  },
+  "gomugomu-face-stretch-full": {
+    "hue": "#ff9db0",
+    "headline": "Pinch your cheek and pull.",
+    "pitch": "A webcam effect that stretches a face like rubber. It tracks a pinch gesture and needs neither a GPU nor a trained model of its own.",
+    "flow": "From a pinch to a stretch",
+    "decision": "The pinch uses two thresholds, one to grab and a wider one to let go. That small gap stops the effect from flickering when fingers hover near the limit.",
+    "kind": "Frame pipeline",
+    "nodes": [
+      {
+        "name": "Webcam",
+        "tech": "OpenCV",
+        "role": "Read a frame",
+        "body": "Each frame is mirrored and passed to the detectors."
+      },
+      {
+        "name": "Landmarks",
+        "tech": "MediaPipe",
+        "role": "Find face and hand",
+        "body": "Face Mesh supplies cheek, lip and chin anchors. Hands supplies the fingertips."
+      },
+      {
+        "name": "Gesture",
+        "tech": "Python",
+        "role": "Hold the grab",
+        "body": "A pinch near an anchor starts the stretch and follows the hand."
+      },
+      {
+        "name": "Renderer",
+        "tech": "NumPy",
+        "role": "Warp and blend",
+        "body": "A local warp and a textured ribbon stretch the skin, then spring back."
+      }
+    ],
+    "arrows": ["Detect", "Track", "Deform"]
+  },
+  "multi-platform-ex": {
+    "hue": "#8fd4ff",
+    "headline": "Nine small apps, one codebase each.",
+    "pitch": "Coursework for cross-platform development. The labs move from static layouts to state, sound, quizzes and a weather client.",
+    "flow": "Inside the weather lab",
+    "decision": "The last lab brings the earlier ones together. Location, networking and presentation live in separate files, so each part can be replaced on its own.",
+    "kind": "Lab structure",
+    "nodes": [
+      {
+        "name": "Location",
+        "tech": "Geolocator",
+        "role": "Ask the device",
+        "body": "The app requests the current position when it opens."
+      },
+      {
+        "name": "Networking",
+        "tech": "HTTP",
+        "role": "Fetch the forecast",
+        "body": "A helper performs the request and decodes the JSON."
+      },
+      {
+        "name": "Weather model",
+        "tech": "Dart",
+        "role": "Interpret the data",
+        "body": "Conditions and temperature become an icon and a message."
+      },
+      {
+        "name": "Screen",
+        "tech": "Flutter",
+        "role": "Show the result",
+        "body": "The location screen displays it and offers a city search."
+      }
+    ],
+    "arrows": ["Coordinates", "JSON", "State"]
+  },
+  "gameprogramming-ex": {
+    "hue": "#a5e6a0",
+    "headline": "Learning to jump comes first.",
+    "pitch": "Game-programming coursework in Unity. The labs cover scenes, tilemaps, a platformer character and moving enemies.",
+    "flow": "Controlling a platformer character",
+    "decision": "Jumping depends on what the feet collider touches, not on the body. That single check prevents wall jumps the level was not designed for.",
+    "kind": "Gameplay loop",
+    "nodes": [
+      {
+        "name": "Input",
+        "tech": "Input System",
+        "role": "Read the player",
+        "body": "Movement, jump and fire events arrive from the action map."
+      },
+      {
+        "name": "Controller",
+        "tech": "C#",
+        "role": "Apply movement",
+        "body": "Velocity changes while the feet collider confirms the ground."
+      },
+      {
+        "name": "Tilemap",
+        "tech": "Unity",
+        "role": "Shape the level",
+        "body": "Painted tiles supply the platforms and their colliders."
+      },
+      {
+        "name": "Animator",
+        "tech": "Unity",
+        "role": "Show the state",
+        "body": "Run, climb and idle follow the character state."
+      }
+    ],
+    "arrows": ["Action", "Collide", "Animate"]
+  },
+  "tourism-website": {
+    "hue": "#7fe3ea",
+    "headline": "Search, compare, set off.",
+    "pitch": "A travel-booking front end with tour search, a cart and a checkout. It was a study in animated interfaces.",
+    "flow": "Booking a tour",
+    "decision": "Pointer effects sit in one provider at the edge of the page. Pages stay ordinary React components and work without them.",
+    "kind": "Interface flow",
+    "nodes": [
+      {
+        "name": "Tours",
+        "tech": "Next.js",
+        "role": "Filter options",
+        "body": "Visitors search and switch between domestic and international tours."
+      },
+      {
+        "name": "Cart",
+        "tech": "React state",
+        "role": "Collect a trip",
+        "body": "Selected tours wait in the cart."
+      },
+      {
+        "name": "Checkout",
+        "tech": "Form",
+        "role": "Enter details",
+        "body": "The page collects traveller and contact information."
+      },
+      {
+        "name": "Account",
+        "tech": "Sign up · log in",
+        "role": "Return later",
+        "body": "Account pages complete the interface."
+      }
+    ],
+    "arrows": ["Select", "Continue", "Save"]
+  },
+  "ai-flash-card-learning": {
+    "hue": "#b3a6ff",
+    "headline": "Type a topic, get a deck.",
+    "pitch": "A study app that turns any topic into question-and-answer cards. The deck can be flipped through or taken as a quiz.",
+    "flow": "Generating a deck",
+    "decision": "Generation runs in an edge function and returns a strict list of cards. The interface can then treat every topic the same way.",
+    "kind": "Application flow",
+    "nodes": [
+      {
+        "name": "Topic",
+        "tech": "React",
+        "role": "Describe a subject",
+        "body": "The learner types a topic or picks a suggestion."
+      },
+      {
+        "name": "Edge function",
+        "tech": "Supabase",
+        "role": "Prepare the prompt",
+        "body": "The function validates the request and asks for short answers."
+      },
+      {
+        "name": "Model",
+        "tech": "Gemini",
+        "role": "Write the cards",
+        "body": "The model returns pairs of questions and answers."
+      },
+      {
+        "name": "Study modes",
+        "tech": "React",
+        "role": "Flip or test",
+        "body": "The same deck works as cards and as a quiz."
+      }
+    ],
+    "arrows": ["Submit", "Generate", "Study"]
+  },
+  "orderfoodwebsite": {
+    "hue": "#ffb37f",
+    "headline": "From the menu to a paid order.",
+    "pitch": "A food-ordering web app with a menu, cart, order history and PayOS checkout on Supabase.",
+    "flow": "Placing an order",
+    "decision": "Database policies decide who can see a cart or an order. A signed-in customer reads only their own rows, whatever the client requests.",
+    "kind": "Order flow",
+    "nodes": [
+      {
+        "name": "Menu",
+        "tech": "React",
+        "role": "Choose dishes",
+        "body": "Search and category filters narrow the menu."
+      },
+      {
+        "name": "Cart",
+        "tech": "Context",
+        "role": "Adjust quantity",
+        "body": "The cart follows the signed-in customer."
+      },
+      {
+        "name": "Checkout",
+        "tech": "PayOS",
+        "role": "Pay online",
+        "body": "The order total is handed to the payment page."
+      },
+      {
+        "name": "Orders",
+        "tech": "Supabase · RLS",
+        "role": "Track the result",
+        "body": "Order history is readable only by its owner."
+      }
+    ],
+    "arrows": ["Add", "Pay", "Record"]
+  },
+  "pro5": {
+    "hue": "#c3c8ff",
+    "headline": "Where this site began.",
+    "pitch": "My first personal website, started with v0 in my second year at VKU. It introduced me as a full-stack student before cloud work took over.",
+    "flow": "What the first edition contained",
+    "decision": "I kept it online as a marker. Comparing it with this site shows which effects I grew out of and which ideas stayed.",
+    "kind": "Page structure",
+    "nodes": [
+      {
+        "name": "Introduction",
+        "tech": "Next.js",
+        "role": "Say hello",
+        "body": "A portrait and a short profile open the page."
+      },
+      {
+        "name": "Skills",
+        "tech": "React",
+        "role": "List the tools",
+        "body": "Java, React and Spring Boot led the list at the time."
+      },
+      {
+        "name": "GitHub",
+        "tech": "API",
+        "role": "Show activity",
+        "body": "Statistics came from the public profile."
+      },
+      {
+        "name": "Projects",
+        "tech": "Grid",
+        "role": "Link the work",
+        "body": "Projects appeared as an app-store style grid."
+      }
+    ],
+    "arrows": ["Scroll", "Load", "Open"]
+  },
+  "datawarehouse-emotionanalysis": {
+    "hue": "#8ee0cf",
+    "headline": "Model the predictions, not only the pictures.",
+    "pitch": "A data warehouse for facial-emotion analysis built on AffectNet labels. The model predictions are simulated to exercise the pipeline.",
+    "flow": "Building the star schema",
+    "decision": "Confidence, valence and arousal sit in one fact table. Emotion, model, subject and time stay in dimensions, so accuracy can be compared without reshaping the data.",
+    "kind": "ELT pipeline",
+    "nodes": [
+      {
+        "name": "Labels",
+        "tech": "YOLO format",
+        "role": "Extract",
+        "body": "A script reads the label files and prepares one row per image."
+      },
+      {
+        "name": "Staging",
+        "tech": "PostgreSQL",
+        "role": "Load",
+        "body": "Raw rows arrive in a staging table."
+      },
+      {
+        "name": "Star schema",
+        "tech": "dbt",
+        "role": "Transform",
+        "body": "Models create one fact table and four dimensions."
+      },
+      {
+        "name": "Dashboard",
+        "tech": "Streamlit",
+        "role": "Compare",
+        "body": "The app charts accuracy by model and the valence-arousal space."
+      }
+    ],
+    "arrows": ["Prepare", "Model", "Query"]
+  },
+  "nvtank-sentiment-analysis": {
+    "hue": "#ffd27a",
+    "headline": "Is that comment happy or not?",
+    "pitch": "A small Streamlit exercise that scores customer comments and labels them positive, neutral or negative.",
+    "flow": "Scoring a comment",
+    "decision": "TextBlob returns a polarity between minus one and one. The interesting part is choosing where neutral ends.",
+    "kind": "Script flow",
+    "nodes": [
+      {
+        "name": "Comment",
+        "tech": "Streamlit",
+        "role": "Enter text",
+        "body": "Sample comments load first, and a visitor can add another."
+      },
+      {
+        "name": "Clean-up",
+        "tech": "Python",
+        "role": "Normalise",
+        "body": "Punctuation and case are removed."
+      },
+      {
+        "name": "Polarity",
+        "tech": "TextBlob",
+        "role": "Score",
+        "body": "The library returns a number between minus one and one."
+      },
+      {
+        "name": "Charts",
+        "tech": "Matplotlib",
+        "role": "Summarise",
+        "body": "A table and two charts show the distribution."
+      }
+    ],
+    "arrows": ["Read", "Clean", "Label"]
+  },
+  "curd-dnt": {
+    "hue": "#c7e27a",
+    "headline": "The basics, done end to end.",
+    "pitch": "An Express exercise with product routes, user accounts and token-based sign-in on MongoDB.",
+    "flow": "Updating a product",
+    "decision": "Routes, models and authentication live in separate files. The exercise is small, but the split is the one I kept using later.",
+    "kind": "Request flow",
+    "nodes": [
+      {
+        "name": "Client",
+        "tech": "HTTP",
+        "role": "Call a route",
+        "body": "A request arrives with a JSON body."
+      },
+      {
+        "name": "Router",
+        "tech": "Express",
+        "role": "Match the action",
+        "body": "Product and account routes are registered separately."
+      },
+      {
+        "name": "Model",
+        "tech": "Mongoose",
+        "role": "Check the shape",
+        "body": "The schema validates the document."
+      },
+      {
+        "name": "Collection",
+        "tech": "MongoDB",
+        "role": "Store it",
+        "body": "The updated product is returned to the client."
+      }
+    ],
+    "arrows": ["Request", "Validate", "Save"]
+  },
+  "compuer-manager-system": {
+    "hue": "#ffb98a",
+    "headline": "Every machine in and out, on paper.",
+    "pitch": "A desktop application for a computer warehouse. It tracks products, suppliers and accounts, and issues import and export slips.",
+    "flow": "Issuing an export slip",
+    "decision": "Each staff role opens its own dashboard. A clerk who only handles exports never sees the screens for imports or accounts.",
+    "kind": "Desktop architecture",
+    "nodes": [
+      {
+        "name": "Dashboard",
+        "tech": "Swing",
+        "role": "Open a task",
+        "body": "The dashboard depends on the role of the signed-in account."
+      },
+      {
+        "name": "Controller",
+        "tech": "Java",
+        "role": "Handle the slip",
+        "body": "Controllers read the form and check the stock."
+      },
+      {
+        "name": "Data access",
+        "tech": "JDBC",
+        "role": "Update records",
+        "body": "DAO classes keep SQL away from the interface."
+      },
+      {
+        "name": "Document",
+        "tech": "iText",
+        "role": "Print the slip",
+        "body": "The finished slip is written as a PDF."
+      }
+    ],
+    "arrows": ["Select", "Save", "Export"]
+  },
+  "oop-ktx-2024-n1": {
+    "hue": "#a9c8ff",
+    "headline": "Rooms, students and one tidy model.",
+    "pitch": "An object-oriented programming project for managing dormitory rooms and student records.",
+    "flow": "Registering a student",
+    "decision": "This was my first project split into model, view and controller. The naming is rough, but the boundaries hold.",
+    "kind": "MVC structure",
+    "nodes": [
+      {
+        "name": "Form",
+        "tech": "Swing",
+        "role": "Enter details",
+        "body": "Staff fill in the student and the room."
+      },
+      {
+        "name": "Controller",
+        "tech": "Java",
+        "role": "React to actions",
+        "body": "Buttons on the form reach one controller."
+      },
+      {
+        "name": "Model",
+        "tech": "Java",
+        "role": "Hold the rules",
+        "body": "Students, rooms and accounts are separate classes."
+      },
+      {
+        "name": "Database",
+        "tech": "JDBC",
+        "role": "Keep the record",
+        "body": "The model checks for duplicates before saving."
+      }
+    ],
+    "arrows": ["Submit", "Update", "Persist"]
+  },
+  "tank-shoes-shop": {
+    "hue": "#cfd3da",
+    "headline": "An admin panel before the shop front.",
+    "pitch": "An early MERN project. The product administration and API came first, and the storefront remained a shell.",
+    "flow": "Adding a pair of shoes",
+    "decision": "Working on the admin side first gave the API real data to serve. It also taught me to plan the customer side sooner.",
+    "kind": "Request flow",
+    "nodes": [
+      {
+        "name": "Admin form",
+        "tech": "React",
+        "role": "Describe a pair",
+        "body": "The form collects the name, brand and image."
+      },
+      {
+        "name": "Mutation",
+        "tech": "TanStack Query",
+        "role": "Send and refresh",
+        "body": "A successful save refreshes the list."
+      },
+      {
+        "name": "Shoes API",
+        "tech": "Express",
+        "role": "Handle the request",
+        "body": "Controllers sit behind one route file."
+      },
+      {
+        "name": "Collection",
+        "tech": "MongoDB",
+        "role": "Store the item",
+        "body": "Mongoose keeps the document shape."
+      }
+    ],
+    "arrows": ["Submit", "Post", "Save"]
+  },
+  "pingponggame": {
+    "hue": "#f2dc7d",
+    "headline": "Two paddles, three lives.",
+    "pitch": "A two-player table game written with Pygame. It later grew into the networked PongSocket.",
+    "flow": "One frame of the game",
+    "decision": "Everything happens inside one loop, which is enough on a single machine. Moving the same game onto a network is what made PongSocket interesting.",
+    "kind": "Game loop",
+    "nodes": [
+      {
+        "name": "Input",
+        "tech": "Pygame",
+        "role": "Read keys",
+        "body": "Both players share the keyboard."
+      },
+      {
+        "name": "Paddles",
+        "tech": "Python",
+        "role": "Move",
+        "body": "Each paddle stays inside the window."
+      },
+      {
+        "name": "Ball",
+        "tech": "Python",
+        "role": "Bounce",
+        "body": "The ball reflects from walls and paddles."
+      },
+      {
+        "name": "Lives",
+        "tech": "Pygame",
+        "role": "Keep score",
+        "body": "A miss removes a heart until the game ends."
+      }
+    ],
+    "arrows": ["Press", "Update", "Score"]
+  },
+  "advanced-java-exercises": {
+    "hue": "#ffa8a8",
+    "headline": "Small classes, learned slowly.",
+    "pitch": "Coursework on interfaces, inheritance, producer-consumer threads and Swing.",
+    "flow": "Moving a circle through an interface",
+    "decision": "A circle and a point move differently but share one interface. Code that calls them does not need to know which it has.",
+    "kind": "Class relationships",
+    "nodes": [
+      {
+        "name": "Movable",
+        "tech": "Interface",
+        "role": "Name the behaviour",
+        "body": "Four movement methods define the contract."
+      },
+      {
+        "name": "Point",
+        "tech": "Class",
+        "role": "Hold a position",
+        "body": "A point updates its own coordinates."
+      },
+      {
+        "name": "Circle",
+        "tech": "Class",
+        "role": "Reuse the point",
+        "body": "The circle delegates movement to its centre."
+      },
+      {
+        "name": "Main",
+        "tech": "Program",
+        "role": "Try it out",
+        "body": "The caller moves both through the interface."
+      }
+    ],
+    "arrows": ["Implement", "Contain", "Call"]
+  },
+  "shoesshop-web": {
+    "hue": "#d9a4ff",
+    "headline": "Before frameworks, there was a stylesheet.",
+    "pitch": "One of my first web pages, a sneaker landing page written with plain HTML and CSS.",
+    "flow": "How the page is laid out",
+    "decision": "No library and no build step. The gradients and grids were good practice for everything that came after.",
+    "kind": "Page structure",
+    "nodes": [
+      {
+        "name": "Hero",
+        "tech": "HTML",
+        "role": "Set the scene",
+        "body": "A gradient headline sits beside the featured shoe."
+      },
+      {
+        "name": "Products",
+        "tech": "CSS grid",
+        "role": "Show the range",
+        "body": "Cards repeat for each pair."
+      },
+      {
+        "name": "About",
+        "tech": "HTML",
+        "role": "Tell the story",
+        "body": "Text and images alternate."
+      },
+      {
+        "name": "Reviews",
+        "tech": "HTML",
+        "role": "Close the page",
+        "body": "Customer cards lead to the footer."
+      }
+    ],
+    "arrows": ["Scroll", "Browse", "Read"]
+  },
+  "auto-showroom": {
+    "hue": "#ffb469",
+    "headline": "A showroom with a shop and a community.",
+    "pitch": "A car website built by a team of VKU students. I contributed 154 merged pull requests across the vehicle pages, the shop and the AWS deployment.",
+    "flow": "Ordering from the showroom",
+    "decision": "Late in the project we moved the API and the product demo onto AWS. My last pull requests cover Lambda, production configuration and clearer server errors.",
+    "kind": "Platform overview",
+    "nodes": [
+      {
+        "name": "Showroom",
+        "tech": "React · Three.js",
+        "role": "Explore a car",
+        "body": "Visitors turn a 3D model and open a page for each vehicle."
+      },
+      {
+        "name": "Shop",
+        "tech": "React",
+        "role": "Choose parts",
+        "body": "Parts, vouchers and a cart share one checkout."
+      },
+      {
+        "name": "API",
+        "tech": "Express",
+        "role": "Serve the site",
+        "body": "Routes cover cars, orders, vouchers, posts and notifications."
+      },
+      {
+        "name": "Data",
+        "tech": "MongoDB",
+        "role": "Keep the records",
+        "body": "Orders, users and community posts are stored here."
+      }
+    ],
+    "arrows": ["Browse", "Order", "Save"]
   }
 }

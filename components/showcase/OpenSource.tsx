@@ -1,6 +1,6 @@
 import { archive, featured } from "./works";
 import { useState } from "react";
-import { mergedWork, starsAsOf, starLabel } from "./contributions";
+import { mergedTotal, mergedWork, starsAsOf, starLabel } from "./contributions";
 
 const areas = ["All", "AWS", "Linux", "Kubernetes"] as const;
 const highlights = [
@@ -71,6 +71,11 @@ export function Contributions() {
   );
   return (
     <div className="oss">
+      <p className="oss-total">
+        <strong>{mergedTotal.pulls}</strong> merged pull requests in{" "}
+        {mergedTotal.repositories} repositories owned by other people. The ones
+        below are public projects I returned to most.
+      </p>
       <div className="oss-tools">
         <div role="group" aria-label="Filter contributions">
           {areas.map((filter) => (
@@ -85,7 +90,7 @@ export function Contributions() {
         </div>
         <small aria-live="polite">
           {visible.length} repositories · Stars on{" "}
-          <time dateTime={starsAsOf}>24 Dec 2026</time>
+          <time dateTime={starsAsOf}>26 Dec 2026</time>
         </small>
       </div>
       {visible.map((item, i) => (
@@ -136,7 +141,7 @@ export function Contributions() {
                 </a>
               ))}
               <a target="_blank" rel="noreferrer" href={item.href}>
-                All my merged PRs ↗
+                All {item.merged} merged PRs ↗
               </a>
             </div>
           </div>

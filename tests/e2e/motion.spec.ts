@@ -158,21 +158,22 @@ test("Full previews follow focus and the current project and close when leaving 
   test.skip(info.project.name === "mobile", "Touch links open directly");
   await page.goto("/#full");
   const names = page.locator(".work-list button");
+  const films = featured.map((x) => "/films/works/" + x.id + ".mp4");
   await names.nth(3).hover();
   const floating = page.locator(".index-preview");
   await expect(floating).toHaveAttribute("data-visible", "true");
-  await expect(floating.locator("video")).toHaveAttribute("src", /danang\.mp4/);
+  await expect(floating.locator("video")).toHaveAttribute("src", films[3]);
   await expect.poll(() => playing(page, ".index-preview")).toBe(1);
   await expect.poll(() => playing(page)).toBe(0);
   await names.nth(5).hover();
-  await expect(floating.locator("video")).toHaveAttribute("src", /stage\.mp4/);
+  await expect(floating.locator("video")).toHaveAttribute("src", films[5]);
   await page.mouse.move(15, 15);
   await expect(floating.locator("video")).toHaveCount(0);
   await names.nth(2).focus();
-  await expect(floating.locator("video")).toHaveAttribute("src", /drive\.mp4/);
+  await expect(floating.locator("video")).toHaveAttribute("src", films[2]);
 });
 
-test("scrolling a full period on a phone keeps one accessible copy of all eight cards", async ({
+test("scrolling a full period on a phone keeps one accessible copy of every card", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "mobile", "Touch layout");
@@ -194,7 +195,7 @@ test("scrolling a full period on a phone keeps one accessible copy of all eight 
       (e, dy) => {
         e.scrollTop += dy;
       },
-      (cycle * step) / 8,
+      (cycle * step) / featured.length,
     );
     await page.evaluate(
       () =>
@@ -202,18 +203,20 @@ test("scrolling a full period on a phone keeps one accessible copy of all eight 
           requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
         ),
     );
-    await expect(strip.locator("[data-card]")).toHaveCount(8);
+    await expect(strip.locator("[data-card]")).toHaveCount(featured.length);
   }
   await expect.poll(center).toBe(featured[0].id);
   await track.evaluate((e, dy) => {
     e.scrollTop -= dy;
-  }, cycle / 8);
-  await expect.poll(center).toBe(featured[7].id);
+  }, cycle / featured.length);
+  await expect.poll(center).toBe(featured.at(-1)!.id);
   await page.touchscreen.tap(195, 420);
-  await expect(page.getByRole("dialog")).toHaveAccessibleName(featured[7].name);
+  await expect(page.getByRole("dialog")).toHaveAccessibleName(
+    featured.at(-1)!.name,
+  );
   await page.getByRole("button", { name: "Close project" }).tap();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect.poll(center).toBe(featured[7].id);
+  await expect.poll(center).toBe(featured.at(-1)!.id);
 });
 
 test("rendered hero pixels advance instead of a static poster under a hidden playing video", async ({
@@ -302,9 +305,9 @@ test("all local AVC loops have metadata, a keyframe near the end and local poste
       }
       return output;
     },
-    featured.map((x) => x.cover.split(".")[0]),
+    featured.map((x) => x.id),
   );
-  expect(reports).toHaveLength(16);
+  expect(reports).toHaveLength(featured.length * 2);
   for (const [i, row] of reports.entries())
     expect(row).toEqual([i % 2 ? 6 : 8, 1152, 648, 1152, true]);
 });

@@ -17,7 +17,7 @@ The portfolio keeps its paper / orange / red / yellow palette and English conten
 | Focus                | Four sticky cards stack, recede in 3D, and dim as the next card arrives; variable-font weight and animated letter spacing                                                                                                |
 | Career               | Sticky editorial heading; blur reveal; current Xbrain role, two internships, education, community leadership                                                                                                             |
 | Field notes          | All nine supplied photographs; asymmetric sizes and offsets; masked image zoom; parallax, magnetic attraction and tilt; text decode; perspective headline; variable-font closing line                                    |
-| Contact sheet        | A separate canvas and PROJECT FILM sequence of six repository covers: Card Lenis, PongSocket, LuaLander, AutoParts, AI Resume Analysis, and Tourism Huế. Covers are editorial diagrams, not screenshots.                 |
+| Contact sheet        | A separate canvas and the PROJECT FILM, three seconds from each of the twelve featured projects. See [image sources](./visual-sources.md).                                                                               |
 | Awards               | Six retained distinctions; line masks and gradual section color change                                                                                                                                                   |
 | Next chapter         | Character explosion and reassembly; scroll-driven SVG star-to-circle morph                                                                                                                                               |
 | Contact              | 3D character flips; moving gradient inside the large lettering                                                                                                                                                           |
@@ -32,7 +32,7 @@ The portfolio keeps its paper / orange / red / yellow palette and English conten
 - `SmoothScrollProvider.tsx` synchronizes Lenis with GSAP and pauses inertia while dialogs are open.
 - Initial anchor positioning happens after fonts and pin measurements settle, so direct section links remain accurate.
 - Motion is disabled for reduced-motion preferences. Narrow layouts use ordinary vertical sections; the full image archive stays available.
-- MP4 loads only when PROJECT FILM is selected. Regenerate the checked-in film with `node scripts/build-memory-film.mjs` and FFmpeg installed, or set `FFMPEG_BIN` to its executable path.
+- MP4 loads only when PROJECT FILM is selected. Regenerate the checked-in film with `node scripts/films/reel.mjs` and FFmpeg installed.
 
 ## Validation
 
@@ -44,7 +44,7 @@ The browser suite covers retained content, responsive overflow, menu focus, curr
 - Corridor, reel, and the 15-entry searchable directory have disjoint repository sets. The six featured case studies remain separate.
 - `content/repositories.json` records public GitHub metadata verified on 2026-10-26 and README URLs for the ten detailed studies. Stack and feature descriptions come from those READMEs; AMxStore identifies the owner’s team role. TixFlow is described as a local platform, despite its repository slug containing AWS.
 - Narrow and reduced-motion layouts replace the pinned reel with six readable repository summaries. The same studies are not shown twice in the default desktop layout.
-- `scripts/build-repository-art.mjs` regenerates ten original SVG covers. Then `scripts/build-memory-film.mjs` rasterizes the six reel covers with Sharp and creates the MP4 with FFmpeg.
+- `scripts/build-repository-art.mjs` regenerates ten original SVG covers. The project film no longer uses them.
 
 ## Identity entrance and AWS atlas
 

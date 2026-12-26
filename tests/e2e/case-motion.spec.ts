@@ -47,7 +47,7 @@ test("Lenis eases wheel input and the GSAP cover responds to actual scroll", asy
   await page.locator(".case-tools .playback").click();
   await expect(sheet).toHaveClass(/\blenis\b/);
   await page.keyboard.press("ArrowRight");
-  await expect(sheet).toHaveAttribute("data-format", "lab");
+  await expect(sheet).toHaveAttribute("data-format", "ticket");
   await expect(page.locator(".lenis")).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(page.locator(".lenis")).toHaveCount(0);
@@ -70,7 +70,7 @@ test("Distinct evidence controls work under reduced motion", async ({
     "src",
     info.project.name === "mobile" ? /-mobile\.svg$/ : /platform\.svg$/,
   );
-  await page.keyboard.press("ArrowRight");
+  await page.goto("/#work/driveiq");
   const slider = surface.getByRole("slider");
   await slider.focus();
   await page.keyboard.press("ArrowRight");

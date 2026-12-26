@@ -19,6 +19,7 @@ export const profile = {
 
 export const saa = {
   title: "AWS Certified Solutions Architect – Associate",
+  earned: "December 2026",
   href: "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
 } as const;
 
@@ -182,9 +183,13 @@ export const skillStations: SkillStation[] = [
       "Terraform",
       "GitHub Actions",
       "Argo CD",
+      "Argo Rollouts",
+      "Karpenter",
       "Prometheus",
+      "Grafana",
       "GitOps",
       "CI/CD",
+      "Linux",
     ],
     illustration: "pipeline",
   },
@@ -200,6 +205,8 @@ export const skillStations: SkillStation[] = [
       "Next.js",
       "React",
       "Express",
+      "NestJS",
+      "Spring Boot",
       "FastAPI",
       "Streamlit",
     ],
@@ -219,8 +226,24 @@ export const skillStations: SkillStation[] = [
       "NumPy",
       "scikit-learn",
       "PyTorch",
+      "dbt",
+      "Amazon Bedrock",
     ],
     illustration: "stream",
+  },
+  {
+    id: "clients",
+    title: "Mobile / 3D",
+    metaphor: "Beyond the browser window",
+    skills: [
+      "React Native",
+      "Flutter",
+      "Jetpack Compose",
+      "Three.js",
+      "Unity",
+      "Pygame",
+    ],
+    illustration: "canopy",
   },
 ];
 
@@ -301,7 +324,7 @@ export const projects: Project[] = [
     slug: "keyhub",
     title: "KeyHub Mechanical Keyboard Store",
     description:
-      "A mechanical keyboard storefront with 3D product views, PayOS checkout and an analytics dashboard. The application uses Next.js, MongoDB and Cloudinary.",
+      "A mechanical keyboard storefront with 3D product views, PayOS checkout and an analytics dashboard. I built it with a team, and 93 of my pull requests were merged upstream in anvnh/KeyHub.",
     period: "Full-Stack Product",
     tags: ["Next.js", "MongoDB", "NextAuth", "PayOS", "Three.js"],
     links: [{ kind: "repository", href: "https://github.com/nvtank/KeyHub" }],

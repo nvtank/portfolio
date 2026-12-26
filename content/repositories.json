@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-26",
+  "verifiedAt": "2026-12-26",
   "corridor": [
     {
       "id": "sosflow",
@@ -38,7 +38,7 @@
       "repo": "ticketflow-aws",
       "title": "TixFlow",
       "category": "REAL-TIME TICKETING",
-      "summary": "A local event-ticketing platform with seat holds, real-time updates, PayOS checkout, and QR tickets.",
+      "summary": "An event-ticketing platform with seat holds, real-time updates, PayOS checkout and QR tickets. I worked on it in a small team, covering project management and CloudOps. The rebuilt second edition is online.",
       "stack": ["Next.js", "NestJS", "PostgreSQL", "Redis"],
       "mark": "TIX",
       "colors": ["#d93128", "#f6f3eb", "#f6d44b"],
@@ -164,6 +164,50 @@
       "source": "https://github.com/nvtank/Tourism_Hue/blob/main/README.md"
     }
   ],
+  "showcase": [
+    {
+      "repo": "XbrainOfficial",
+      "title": "XBrain Virtual Office",
+      "href": "https://github.com/nvtank/XbrainOfficial",
+      "language": "TypeScript",
+      "updatedAt": "2026-11-06",
+      "category": "3D collaboration",
+      "stack": [
+        "Three.js",
+        "React Three Fiber",
+        "Colyseus",
+        "LiveKit",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "repo": "cotyphu",
+      "title": "Cờ Tỷ Phú 3D",
+      "href": "https://github.com/nvtank/cotyphu",
+      "language": "TypeScript",
+      "updatedAt": "2026-12-22",
+      "category": "Multiplayer board game",
+      "stack": ["Three.js", "React", "WebSocket", "Vite", "Upstash Redis"]
+    },
+    {
+      "repo": "Soroban_SmartContract",
+      "title": "RentFlow",
+      "href": "https://github.com/nvtank/Soroban_SmartContract",
+      "language": "TypeScript",
+      "updatedAt": "2026-12-14",
+      "category": "Smart-contract escrow",
+      "stack": ["Stellar Soroban", "Rust", "Next.js", "Supabase", "WebAuthn"]
+    },
+    {
+      "repo": "demoUIUX",
+      "title": "EcoLoop",
+      "href": "https://github.com/nvtank/demoUIUX",
+      "language": "TypeScript",
+      "updatedAt": "2026-12-12",
+      "category": "Recycling logistics",
+      "stack": ["Expo", "React Native", "Express", "PostgreSQL", "Docker"]
+    }
+  ],
   "archive": [
     {
       "repo": "Tourism_HaNoi",
@@ -284,6 +328,237 @@
       "language": "Nix",
       "updatedAt": "2026-10-26",
       "category": "Cloud / Systems"
+    },
+    {
+      "repo": "ticketflowv2",
+      "title": "TikFlow V2",
+      "href": "https://github.com/nvtank/ticketflowv2",
+      "language": "TypeScript",
+      "updatedAt": "2026-11-29",
+      "category": "Web",
+      "stack": ["Next.js", "NestJS", "PostgreSQL", "Redis", "GitHub Actions"]
+    },
+    {
+      "repo": "AILSUDANG",
+      "title": "OfflineAI Study Assistant",
+      "href": "https://github.com/nvtank/AILSUDANG",
+      "language": "Python",
+      "updatedAt": "2026-12-17",
+      "category": "Data / AI",
+      "stack": ["Python", "ONNX Runtime", "SQLite FTS5", "Tkinter", "Qwen"]
+    },
+    {
+      "repo": "chessgame",
+      "title": "Cờ Vua Online",
+      "href": "https://github.com/nvtank/chessgame",
+      "language": "TypeScript",
+      "updatedAt": "2026-11-12",
+      "category": "Games",
+      "stack": ["Next.js", "TypeScript", "Upstash Redis"]
+    },
+    {
+      "repo": "examSAA",
+      "title": "Cloud Exam Pro",
+      "href": "https://github.com/nvtank/examSAA",
+      "language": "TypeScript",
+      "updatedAt": "2026-11-08",
+      "category": "Web",
+      "stack": ["Next.js", "TypeScript", "AES encryption"]
+    },
+    {
+      "repo": "AI-Intelligent-Warehouse-Management",
+      "title": "MapFlow AI",
+      "href": "https://github.com/nvtank/AI-Intelligent-Warehouse-Management",
+      "language": "Python",
+      "updatedAt": "2026-11-01",
+      "category": "Data / AI",
+      "stack": ["FastAPI", "React", "PostgreSQL", "Alembic"]
+    },
+    {
+      "repo": "xbrain-phase2",
+      "title": "EKS & GitOps Field Notes",
+      "href": "https://github.com/nvtank/xbrain-phase2",
+      "language": "HCL",
+      "updatedAt": "2026-06-19",
+      "category": "Cloud / Systems",
+      "stack": [
+        "Terraform",
+        "Kubernetes",
+        "Argo CD",
+        "Argo Rollouts",
+        "Gatekeeper"
+      ]
+    },
+    {
+      "repo": "Xbrain",
+      "title": "Geekbrain RAG Agent",
+      "href": "https://github.com/nvtank/Xbrain",
+      "language": "Python",
+      "updatedAt": "2026-05-08",
+      "category": "Data / AI",
+      "stack": ["Amazon Bedrock", "OpenSearch", "FastAPI", "SQLite"]
+    },
+    {
+      "repo": "g2-costctl",
+      "title": "costctl",
+      "href": "https://github.com/nvtank/g2-costctl",
+      "language": "Python",
+      "updatedAt": "2026-05-22",
+      "category": "Cloud / Systems",
+      "stack": ["Python", "boto3", "moto", "AWS Cost Explorer"]
+    },
+    {
+      "repo": "Solutions_AllyAI",
+      "title": "TripC Solutions",
+      "href": "https://github.com/nvtank/Solutions_AllyAI",
+      "language": "TypeScript",
+      "updatedAt": "2025-08-30",
+      "category": "Web",
+      "stack": ["Next.js", "Supabase", "NextAuth", "Docker"]
+    },
+    {
+      "repo": "gomugomu_face_stretch_full",
+      "title": "Gum-Gum Face Stretch",
+      "href": "https://github.com/nvtank/gomugomu_face_stretch_full",
+      "language": "Python",
+      "updatedAt": "2026-06-17",
+      "category": "Creative",
+      "stack": ["OpenCV", "MediaPipe", "NumPy"]
+    },
+    {
+      "repo": "multi-platform-ex",
+      "title": "Flutter Labs",
+      "href": "https://github.com/nvtank/multi-platform-ex",
+      "language": "Dart",
+      "updatedAt": "2026-05-03",
+      "category": "Mobile",
+      "stack": ["Flutter", "Dart"]
+    },
+    {
+      "repo": "GameProgramming_EX",
+      "title": "Unity Labs",
+      "href": "https://github.com/nvtank/GameProgramming_EX",
+      "language": "C#",
+      "updatedAt": "2026-04-17",
+      "category": "Games",
+      "stack": ["Unity", "C#", "Tilemap"]
+    },
+    {
+      "repo": "Tourism_Website",
+      "title": "TravelHub",
+      "href": "https://github.com/nvtank/Tourism_Website",
+      "language": "TypeScript",
+      "updatedAt": "2025-06-17",
+      "category": "Web",
+      "stack": ["Next.js", "Framer Motion", "Lenis"]
+    },
+    {
+      "repo": "AI-Flash-Card-Learning",
+      "title": "AI Flashcard Generator",
+      "href": "https://github.com/nvtank/AI-Flash-Card-Learning",
+      "language": "TypeScript",
+      "updatedAt": "2025-06-12",
+      "category": "Data / AI",
+      "stack": ["React", "Supabase Functions", "Gemini"]
+    },
+    {
+      "repo": "OrderFoodWebsite",
+      "title": "FoodHub",
+      "href": "https://github.com/nvtank/OrderFoodWebsite",
+      "language": "TypeScript",
+      "updatedAt": "2025-06-11",
+      "category": "Web",
+      "stack": ["React", "Supabase", "PayOS"]
+    },
+    {
+      "repo": "Pro5",
+      "title": "Personal Site, First Edition",
+      "href": "https://github.com/nvtank/Pro5",
+      "language": "TypeScript",
+      "updatedAt": "2025-06-10",
+      "category": "Creative",
+      "stack": ["Next.js", "Framer Motion", "v0"]
+    },
+    {
+      "repo": "DatawareHouse_EmotionAnalysis",
+      "title": "AffectNet Emotion Warehouse",
+      "href": "https://github.com/nvtank/DatawareHouse_EmotionAnalysis",
+      "language": "Python",
+      "updatedAt": "2025-11-17",
+      "category": "Data / AI",
+      "stack": ["dbt", "PostgreSQL", "Streamlit", "Pandas"]
+    },
+    {
+      "repo": "nvtank-Sentiment-Analysis",
+      "title": "Comment Sentiment",
+      "href": "https://github.com/nvtank/nvtank-Sentiment-Analysis",
+      "language": "Python",
+      "updatedAt": "2025-10-09",
+      "category": "Data / AI",
+      "stack": ["Streamlit", "TextBlob", "Pandas"]
+    },
+    {
+      "repo": "CURD_DNT",
+      "title": "Product CRUD API",
+      "href": "https://github.com/nvtank/CURD_DNT",
+      "language": "JavaScript",
+      "updatedAt": "2026-04-05",
+      "category": "Backend",
+      "stack": ["Express", "MongoDB", "JWT"]
+    },
+    {
+      "repo": "Compuer_Manager_System",
+      "title": "Computer Stock Manager",
+      "href": "https://github.com/nvtank/Compuer_Manager_System",
+      "language": "Java",
+      "updatedAt": "2025-03-30",
+      "category": "Backend",
+      "stack": ["Java Swing", "MySQL", "iText", "Apache POI"]
+    },
+    {
+      "repo": "OOP-KTX-2024-N1",
+      "title": "Dormitory Manager",
+      "href": "https://github.com/nvtank/OOP-KTX-2024-N1",
+      "language": "Java",
+      "updatedAt": "2025-03-12",
+      "category": "Backend",
+      "stack": ["Java Swing", "JDBC", "JavaMail"]
+    },
+    {
+      "repo": "Tank-Shoes-Shop",
+      "title": "Tank Shoes Shop",
+      "href": "https://github.com/nvtank/Tank-Shoes-Shop",
+      "language": "JavaScript",
+      "updatedAt": "2024-11-01",
+      "category": "Web",
+      "stack": ["React", "Express", "MongoDB"]
+    },
+    {
+      "repo": "PingPongGame",
+      "title": "Ping Pong",
+      "href": "https://github.com/nvtank/PingPongGame",
+      "language": "Python",
+      "updatedAt": "2024-10-22",
+      "category": "Games",
+      "stack": ["Python", "Pygame"]
+    },
+    {
+      "repo": "Advanced_JAVA_Exercises",
+      "title": "Java Exercises",
+      "href": "https://github.com/nvtank/Advanced_JAVA_Exercises",
+      "language": "Java",
+      "updatedAt": "2024-06-17",
+      "category": "Backend",
+      "stack": ["Java", "Swing"]
+    },
+    {
+      "repo": "ShoesShop_Web",
+      "title": "Shoes Landing Page",
+      "href": "https://github.com/nvtank/ShoesShop_Web",
+      "language": "HTML",
+      "updatedAt": "2024-05-13",
+      "category": "Web",
+      "stack": ["HTML", "CSS"]
     }
   ]
 }

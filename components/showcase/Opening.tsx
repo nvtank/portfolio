@@ -66,14 +66,14 @@ function Composition({
             {id === "ai-assistant-da-nang" && (
               <figure className="print" data-float>
                 <Image
-                  src="/works/river.webp"
+                  src="/works/shots/ai-assistant-da-nang-1.webp"
                   loading="eager"
-                  alt="The river in Đà Nẵng"
+                  alt="The trip planner form"
                   width={720}
-                  height={460}
+                  height={405}
                   unoptimized
                 />
-                <figcaption>Đà Nẵng, Việt Nam</figcaption>
+                <figcaption>Trip planner</figcaption>
               </figure>
             )}
           </div>
@@ -86,11 +86,13 @@ function Composition({
           {copy}
           <div className="product-shot">
             {media}
-            <div className="finish-strip" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
+            {id === "keyhub" && (
+              <div className="finish-strip" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+            )}
           </div>
           {figures}
         </>
@@ -234,6 +236,16 @@ export function Opening({
           >
             {contribution ? "Merged PRs" : "GitHub"} ↗
           </a>
+          {entry.live && (
+            <a
+              className="case-live"
+              href={entry.live}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Live site ↗
+            </a>
+          )}
         </div>
       </div>
     </header>
@@ -241,22 +253,14 @@ export function Opening({
   const media = (
     <div className="case-media">
       {work ? (
-        <Film
-          work={work}
-          active={live}
-          reframed={["vision", "citrus", "stage", "peak"].includes(
-            work.cover.split(".")[0],
-          )}
-          priority
-          alt={work.fullName}
-        />
+        <Film work={work} active={live} priority alt={work.fullName} />
       ) : (
         <span className="motion-cover">
           <Image
             src={row.preview}
             alt={row.title}
-            width={540}
-            height={304}
+            width={1080}
+            height={608}
             unoptimized
             loading="eager"
           />

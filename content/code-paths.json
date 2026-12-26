@@ -322,5 +322,533 @@
         "path": "xbrain-w5-byol-go-gin/main.go"
       }
     ]
+  },
+  "ticketflowv2": {
+    "title": "Three decisions",
+    "base": "https://github.com/nvtank/ticketflowv2/blob/a85ff9b4e69ceccc00901730168f8ce7009a0717/",
+    "steps": [
+      {
+        "name": "Seat reservation",
+        "path": "docs/adr/002-postgresql-seat-reservation.md"
+      },
+      {
+        "name": "Payment callbacks",
+        "path": "docs/adr/004-payos-webhook-idempotency.md"
+      },
+      {
+        "name": "Pipeline",
+        "path": ".github/workflows/ci.yml"
+      }
+    ]
+  },
+  "ailsudang": {
+    "title": "Inside the engine",
+    "base": "https://github.com/nvtank/AILSUDANG/blob/6741e6b1e147de314b3058eb8ffca606ad643c57/",
+    "steps": [
+      {
+        "name": "Search and scoring",
+        "path": "src/engine.py"
+      },
+      {
+        "name": "Desktop interface",
+        "path": "src/ui.py"
+      },
+      {
+        "name": "Document import",
+        "path": "src/documents.py"
+      }
+    ]
+  },
+  "chessgame": {
+    "title": "Rules in one place",
+    "base": "https://github.com/nvtank/chessgame/blob/156715035fca7ae47295dfa79ae6dbaa56cbfbac/",
+    "steps": [
+      {
+        "name": "Engine",
+        "path": "lib/engine.ts"
+      },
+      {
+        "name": "Engine tests",
+        "path": "lib/engine.test.ts"
+      },
+      {
+        "name": "Room logic",
+        "path": "lib/room-logic.ts"
+      }
+    ]
+  },
+  "examsaa": {
+    "title": "A resumable session",
+    "base": "https://github.com/nvtank/examSAA/blob/25ef60fef980dbfd056ba33e50a9a6cff3577e28/",
+    "steps": [
+      {
+        "name": "Session clock",
+        "path": "src/lib/session-clock.ts"
+      },
+      {
+        "name": "Runner",
+        "path": "src/components/SessionRunner.tsx"
+      },
+      {
+        "name": "Highlights",
+        "path": "src/components/SelectionHighlighter.tsx"
+      }
+    ]
+  },
+  "ai-intelligent-warehouse-management": {
+    "title": "The contract",
+    "base": "https://github.com/nvtank/AI-Intelligent-Warehouse-Management/blob/2c0d0bb0c1563119752d0a2dabfbc5c113b66d4a/",
+    "steps": [
+      {
+        "name": "API",
+        "path": "services/api/app/main.py"
+      },
+      {
+        "name": "Type generator",
+        "path": "scripts/generate_web_types.py"
+      },
+      {
+        "name": "Contract test",
+        "path": "tests/api/test_contract.py"
+      }
+    ]
+  },
+  "xbrain-phase2": {
+    "title": "The guardrails",
+    "base": "https://github.com/nvtank/xbrain-phase2/blob/f8be621c25a87fe1ded986d1d99556dfea69c5ae/",
+    "steps": [
+      {
+        "name": "Success-rate analysis",
+        "path": "w8/k8s-aws-minikube-lab/cloud/w9/lab/k8s-api/analysis-template.yaml"
+      },
+      {
+        "name": "Admission rules",
+        "path": "w10/temp/gatekeeper/constraints/pod-security-constraints.yaml"
+      },
+      {
+        "name": "Build, scan and sign",
+        "path": ".github/workflows/w10-build-scan-sign.yml"
+      }
+    ]
+  },
+  "xbrain": {
+    "title": "From question to answer",
+    "base": "https://github.com/nvtank/Xbrain/blob/d23f2665cf12c45e95374aed6168a1d567cc27ea/",
+    "steps": [
+      {
+        "name": "Orchestrator",
+        "path": "rag_system/src/orchestrator.py"
+      },
+      {
+        "name": "Knowledge base",
+        "path": "rag_system/src/bedrock_kb.py"
+      },
+      {
+        "name": "SQL tool",
+        "path": "rag_system/src/tools/db_tool.py"
+      }
+    ]
+  },
+  "g2-costctl": {
+    "title": "Three commands",
+    "base": "https://github.com/nvtank/g2-costctl/blob/d218fa5c5d8a799a9813d3350a663dceb957b655/",
+    "steps": [
+      {
+        "name": "List",
+        "path": "commands/list_cmd.py"
+      },
+      {
+        "name": "Cost",
+        "path": "commands/cost_cmd.py"
+      },
+      {
+        "name": "Clean",
+        "path": "commands/clean_cmd.py"
+      }
+    ]
+  },
+  "solutions-allyai": {
+    "title": "Behind the site",
+    "base": "https://github.com/nvtank/Solutions_AllyAI/blob/c2e0b51c66b4adfa35338ceda1422050911a02ed/",
+    "steps": [
+      {
+        "name": "Blog API",
+        "path": "app/api/blog/route.ts"
+      },
+      {
+        "name": "Admin overview",
+        "path": "app/admin/pages/OverviewPage.tsx"
+      },
+      {
+        "name": "Container build",
+        "path": "Dockerfile"
+      }
+    ]
+  },
+  "gomugomu-face-stretch-full": {
+    "title": "Three modules",
+    "base": "https://github.com/nvtank/gomugomu_face_stretch_full/blob/11a73c523ef6b9abefc489f0a8da5da997f1f00e/",
+    "steps": [
+      {
+        "name": "Pinch gesture",
+        "path": "src/gesture.py"
+      },
+      {
+        "name": "Face warp",
+        "path": "src/deformer.py"
+      },
+      {
+        "name": "Renderer",
+        "path": "src/renderer.py"
+      }
+    ]
+  },
+  "multi-platform-ex": {
+    "title": "The weather lab",
+    "base": "https://github.com/nvtank/multi-platform-ex/blob/2400a11da581a090fc4a1e01d14d18fcc6d11585/",
+    "steps": [
+      {
+        "name": "Location",
+        "path": "lab9/lab9_clima/lib/services/location.dart"
+      },
+      {
+        "name": "Networking",
+        "path": "lab9/lab9_clima/lib/services/networking.dart"
+      },
+      {
+        "name": "Location screen",
+        "path": "lab9/lab9_clima/lib/screens/location_screen.dart"
+      }
+    ]
+  },
+  "gameprogramming-ex": {
+    "title": "Two scripts",
+    "base": "https://github.com/nvtank/GameProgramming_EX/blob/d6299bfde5afb516e9ceff2dab0bb876e01f5ffd/",
+    "steps": [
+      {
+        "name": "Player",
+        "path": "lab2/LAB2_1/Assets/importAssets/Scripts/PlayerController.cs"
+      },
+      {
+        "name": "Enemy",
+        "path": "lab2/LAB2_0/LAB2/Assets/Imported_TH13/Scripts/EnemyMovement.cs"
+      }
+    ]
+  },
+  "tourism-website": {
+    "title": "Main pages",
+    "base": "https://github.com/nvtank/Tourism_Website/blob/4f575925ac4874d81f54b15fce95104317bcfb04/",
+    "steps": [
+      {
+        "name": "Tours",
+        "path": "src/app/tours/page.tsx"
+      },
+      {
+        "name": "Cart",
+        "path": "src/app/cart/page.tsx"
+      },
+      {
+        "name": "Checkout",
+        "path": "src/app/checkout/page.tsx"
+      }
+    ]
+  },
+  "ai-flash-card-learning": {
+    "title": "Two ways to study",
+    "base": "https://github.com/nvtank/AI-Flash-Card-Learning/blob/0c594682590b2650d988de0269b2483ed7197dea/",
+    "steps": [
+      {
+        "name": "Card",
+        "path": "src/components/FlashcardItem.tsx"
+      },
+      {
+        "name": "Quiz",
+        "path": "src/components/QuizMode.tsx"
+      },
+      {
+        "name": "Topic input",
+        "path": "src/components/TopicInput.tsx"
+      }
+    ]
+  },
+  "orderfoodwebsite": {
+    "title": "The purchase path",
+    "base": "https://github.com/nvtank/OrderFoodWebsite/blob/dc748615b951deef3ba924161c150c9648bd11e5/",
+    "steps": [
+      {
+        "name": "Menu",
+        "path": "src/pages/Menu.tsx"
+      },
+      {
+        "name": "Checkout",
+        "path": "src/pages/Checkout.tsx"
+      },
+      {
+        "name": "Orders",
+        "path": "src/pages/Orders.tsx"
+      }
+    ]
+  },
+  "pro5": {
+    "title": "Pieces of the page",
+    "base": "https://github.com/nvtank/Pro5/blob/76517e0817fd53cf137da45bc47a4c519aa2d7dd/",
+    "steps": [
+      {
+        "name": "Page",
+        "path": "app/page.tsx"
+      },
+      {
+        "name": "GitHub statistics",
+        "path": "components/github-stats.tsx"
+      },
+      {
+        "name": "Project grid",
+        "path": "components/app-store-grid.tsx"
+      }
+    ]
+  },
+  "datawarehouse-emotionanalysis": {
+    "title": "The model layer",
+    "base": "https://github.com/nvtank/DatawareHouse_EmotionAnalysis/blob/a4a9f89c049186d8183e1502314ebd752c3faee2/",
+    "steps": [
+      {
+        "name": "Staging",
+        "path": "emotion_dw/models/staging/stg_emotion_features.sql"
+      },
+      {
+        "name": "Fact table",
+        "path": "emotion_dw/models/facts/fact_emotion_analysis.sql"
+      },
+      {
+        "name": "Dashboard",
+        "path": "app.py"
+      }
+    ]
+  },
+  "nvtank-sentiment-analysis": {
+    "title": "One file",
+    "base": "https://github.com/nvtank/nvtank-Sentiment-Analysis/blob/9191e5596f52077fd8969b558bc56e8d2a7cf827/",
+    "steps": [
+      {
+        "name": "Application",
+        "path": "main.py"
+      },
+      {
+        "name": "Notes",
+        "path": "README.md"
+      }
+    ]
+  },
+  "curd-dnt": {
+    "title": "Three files",
+    "base": "https://github.com/nvtank/CURD_DNT/blob/aefd5168feedf1bf3b7db743fb9e41952bed86b5/",
+    "steps": [
+      {
+        "name": "Product routes",
+        "path": "backend/routes/sanpham.js"
+      },
+      {
+        "name": "Account routes",
+        "path": "backend/routes/auth.js"
+      },
+      {
+        "name": "Product model",
+        "path": "backend/models/SanPham.js"
+      }
+    ]
+  },
+  "compuer-manager-system": {
+    "title": "Behind a slip",
+    "base": "https://github.com/nvtank/Compuer_Manager_System/blob/159f3e1727a0b7718036bcf38b48e5b2e3b018b8/",
+    "steps": [
+      {
+        "name": "Export controller",
+        "path": "src/main/java/ite/computer_management/controller/Export_productController.java"
+      },
+      {
+        "name": "PDF writer",
+        "path": "src/main/java/ite/computer_management/controller/WirtePDF_File.java"
+      },
+      {
+        "name": "Product access",
+        "path": "src/main/java/ite/computer_management/dao/ProductDAO.java"
+      }
+    ]
+  },
+  "oop-ktx-2024-n1": {
+    "title": "Three layers",
+    "base": "https://github.com/nvtank/OOP-KTX-2024-N1/blob/588fb45ca24281b2c5e0475b431c608ac79c3415/",
+    "steps": [
+      {
+        "name": "Model",
+        "path": "model/QLKTX_model.java"
+      },
+      {
+        "name": "View",
+        "path": "view/viewQLSV.java"
+      },
+      {
+        "name": "Controller",
+        "path": "controller/QLKTX_control_SV.java"
+      }
+    ]
+  },
+  "tank-shoes-shop": {
+    "title": "Product path",
+    "base": "https://github.com/nvtank/Tank-Shoes-Shop/blob/74e50e09d2354b17eb7805169869728b53602c44/",
+    "steps": [
+      {
+        "name": "Product form",
+        "path": "shoes_shop/client/src/admin/Product/ProductLayout.jsx"
+      },
+      {
+        "name": "Controller",
+        "path": "shoes_shop/backend/src/controllers/shoesControl.js"
+      },
+      {
+        "name": "Model",
+        "path": "shoes_shop/backend/src/model/ShoesModel.js"
+      }
+    ]
+  },
+  "pingponggame": {
+    "title": "Four files",
+    "base": "https://github.com/nvtank/PingPongGame/blob/3e78ebddcb6bd53a216f90e8f53ccc8b81fd7531/",
+    "steps": [
+      {
+        "name": "Game loop",
+        "path": "main.py"
+      },
+      {
+        "name": "Ball",
+        "path": "Ball.py"
+      },
+      {
+        "name": "Player",
+        "path": "player.py"
+      }
+    ]
+  },
+  "advanced-java-exercises": {
+    "title": "One exercise",
+    "base": "https://github.com/nvtank/Advanced_JAVA_Exercises/blob/d4ed2d22dc2db6825f7d7cfbcbb21ef27f98ce6e/",
+    "steps": [
+      {
+        "name": "Interface",
+        "path": "sauchamtam/src/Movable.java"
+      },
+      {
+        "name": "Point",
+        "path": "sauchamtam/src/MovablePoint.java"
+      },
+      {
+        "name": "Circle",
+        "path": "sauchamtam/src/MovableCircle.java"
+      }
+    ]
+  },
+  "shoesshop-web": {
+    "title": "Two files",
+    "base": "https://github.com/nvtank/ShoesShop_Web/blob/096be46df67014252b1f179911acb7ce768c6fd4/",
+    "steps": [
+      {
+        "name": "Markup",
+        "path": "shoes_web/index.html"
+      },
+      {
+        "name": "Styles",
+        "path": "shoes_web/style.css"
+      }
+    ]
+  },
+  "xbrainofficial": {
+    "title": "Who decides who sits where",
+    "base": "https://github.com/nvtank/XbrainOfficial/blob/871c5e88b3d46ff4983fd4360b2ea6f4af944b53/",
+    "steps": [
+      {
+        "name": "Room rules",
+        "path": "apps/server/src/rooms/OfficeRoom.ts"
+      },
+      {
+        "name": "Work sessions",
+        "path": "apps/server/src/services/store.ts"
+      },
+      {
+        "name": "Voice access",
+        "path": "apps/server/src/services/voice.ts"
+      }
+    ]
+  },
+  "cotyphu": {
+    "title": "Dice, rooms and a map",
+    "base": "https://github.com/nvtank/cotyphu/blob/e39cd53f93fa406fe35f7cda9db77f80ae3a8cdc/",
+    "steps": [
+      {
+        "name": "Fair dice",
+        "path": "src/utils/fairDice.ts"
+      },
+      {
+        "name": "Online rooms",
+        "path": "server/distributedRooms.ts"
+      },
+      {
+        "name": "Vietnam board",
+        "path": "src/data/vietnamBoard.ts"
+      }
+    ]
+  },
+  "soroban-smartcontract": {
+    "title": "From request to contract",
+    "base": "https://github.com/nvtank/Soroban_SmartContract/blob/c1f74b617e85f33c51f3b197bb70e20fd9428e2f/",
+    "steps": [
+      {
+        "name": "Escrow contract",
+        "path": "contracts/rentflow/src/lib.rs"
+      },
+      {
+        "name": "Submission queue",
+        "path": "src/lib/stellar/outbox.ts"
+      },
+      {
+        "name": "Private data check",
+        "path": "src/lib/stellar/pii.ts"
+      }
+    ]
+  },
+  "demouiux": {
+    "title": "Behind the pickup",
+    "base": "https://github.com/nvtank/demoUIUX/blob/8ad62a0d4dec36f1fcfbc5fcbef2dc4095c7f8ed/",
+    "steps": [
+      {
+        "name": "Order workflow",
+        "path": "apps/api/src/workflow.ts"
+      },
+      {
+        "name": "Station checks",
+        "path": "apps/api/src/admin.ts"
+      },
+      {
+        "name": "Rewards screen",
+        "path": "apps/mobile/features/household/rewards.tsx"
+      }
+    ]
+  },
+  "auto-showroom": {
+    "title": "Three parts of the showroom",
+    "base": "https://github.com/anvnh/auto_showroom/blob/0d8036c5a10640d3ac0faf9f92f134becba6bf1c/",
+    "steps": [
+      {
+        "name": "Car routes",
+        "path": "server/controllers/car.controller.js"
+      },
+      {
+        "name": "Lambda handler",
+        "path": "lambda/demo-products-handler-db.js"
+      },
+      {
+        "name": "Lambda tester",
+        "path": "client/src/_demo/LambdaTesterPage.tsx"
+      }
+    ]
   }
 }

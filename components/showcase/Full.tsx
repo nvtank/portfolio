@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { archive, featured } from "./works";
-import { Film, usePlayback } from "./Film";
+import { Film, filmPath, usePlayback } from "./Film";
 import { starLabel } from "./contributions";
 
 const categories = ["All", ...new Set(archive.map((x) => x.category))];
@@ -63,7 +63,9 @@ export function Full({
   const rows = archive.filter(
     (x) =>
       (category === "All" || x.category === category) &&
-      matches([x.title, x.language, x.repo, x.category].join(" ")),
+      matches(
+        [x.title, x.language, x.repo, x.category, ...(x.stack ?? [])].join(" "),
+      ),
   );
   const reset = () => {
     setQuery("");
@@ -244,9 +246,7 @@ export function Full({
             aria-haspopup="dialog"
             onClick={(e) => open(x.i, e.currentTarget)}
           >
-            <Thumbnail
-              src={"/films/works/" + x.cover.split(".")[0] + ".webp"}
-            />
+            <Thumbnail src={filmPath(x) + ".webp"} />
             <span>{x.name}</span>
           </button>
         ))}

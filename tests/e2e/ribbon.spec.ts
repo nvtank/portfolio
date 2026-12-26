@@ -85,7 +85,10 @@ test("wheel input, horizontal dragging and keyboard wrap on the same playhead", 
   await page.keyboard.press("Home");
   await expect(deck).toHaveAttribute("data-current", "0");
   await page.keyboard.press("ArrowLeft");
-  await expect(deck).toHaveAttribute("data-current", "7");
+  await expect(deck).toHaveAttribute(
+    "data-current",
+    String(featured.length - 1),
+  );
   await page.keyboard.press("ArrowRight");
   await expect(deck).toHaveAttribute("data-current", "0");
   const hero = deck.locator("[data-card]").first();
@@ -146,7 +149,7 @@ test("index and detail keep gallery position and return focus", async ({
   await expect(dialog).toBeVisible();
   await expect(dialog.locator(".case-source")).toHaveAttribute(
     "href",
-    featured[4].href,
+    featured.find((x) => x.id === "keyhub")!.href,
   );
   await dialog.getByRole("button", { name: "Close project" }).click();
   await expect(dialog).toHaveCount(0);
@@ -202,7 +205,9 @@ test("a lost WebGL context leaves all controls usable", async ({
         actual.length
       );
     }, png.toString("base64"));
-    expect(coverage).toBeLessThan(38);
+    // Interface captures have hard edges, so the curve shifts more contrast than
+    // a photograph did. A blank surface still scores far above this limit.
+    expect(coverage).toBeLessThan(60);
   }
   await deck.locator("canvas").dispatchEvent("webglcontextlost");
   await expect(deck).not.toHaveAttribute("data-gpu", "on");
@@ -220,7 +225,10 @@ test("reduced motion and a low memory device do not allocate a WebGL context", a
   await page.emulateMedia({ reducedMotion: "reduce" });
   const deck = await ready(page);
   await page.keyboard.press("End");
-  await expect(deck).toHaveAttribute("data-current", "7");
+  await expect(deck).toHaveAttribute(
+    "data-current",
+    String(featured.length - 1),
+  );
   expect(
     await deck
       .locator("canvas")
@@ -251,7 +259,9 @@ test("resizing between layouts avoids duplicate inputs and horizontal overflow",
         "overflow-y",
         "auto",
       );
-      await expect(deck.locator(".ribbon-track button")).toHaveCount(8);
+      await expect(deck.locator(".ribbon-track button")).toHaveCount(
+        featured.length,
+      );
       expect(
         await deck.evaluate((el) => el.scrollWidth <= el.clientWidth),
       ).toBe(true);

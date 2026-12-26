@@ -5,6 +5,7 @@ import { archive, entries, nextIndex, featured } from "./works";
 import { Architecture, studyFor } from "./Architecture";
 import { Opening, formatOf } from "./Opening";
 import { ProjectInteraction } from "./ProjectInteraction";
+import { Screens } from "./Screens";
 import { useCaseMotion } from "./useCaseMotion";
 import { projectionOf } from "./galleryEngine";
 import { Film, PlaybackButton, filmPath, usePlayback } from "./Film";
@@ -54,7 +55,9 @@ function Sheet({
         </span>
         <h3>{spec.headline}</h3>
         <p>{spec.decision}</p>
-        {work && <p className="case-summary">{work.description}</p>}
+        {work && work.description !== spec.pitch && (
+          <p className="case-summary">{work.description}</p>
+        )}
         {contribution && (
           <div className="pr-links">
             {contribution.changes.map(([n, title]) => (
@@ -133,6 +136,7 @@ function Sheet({
           explore={() => go(".architecture")}
         />
         <div className="case-extra">
+          <Screens id={entry.id} name={entry.name} opening={!work} />
           {layout}
           <button className="next-case" onClick={next}>
             <Image

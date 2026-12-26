@@ -1,9 +1,12 @@
 // Public upstream projects, reviewed against nvtank's merged GitHub PRs.
 // Stars belong to the repository and are a dated snapshot, not a live counter.
-export const starsAsOf = "2026-12-24";
+export const starsAsOf = "2026-12-26";
+// Merged pull requests by nvtank in repositories owned by other people.
+export const mergedTotal = { pulls: 394, repositories: 9 };
 type Contribution = {
   repo: string;
   stars: number;
+  merged: number;
   areas: ("Linux" | "AWS" | "Kubernetes")[];
   stack: string[];
   summary: string;
@@ -12,19 +15,35 @@ type Contribution = {
 export const contributions: Contribution[] = [
   {
     repo: "pctrade/end4-pC",
-    stars: 4082,
+    stars: 4093,
+    merged: 7,
     areas: ["Linux"],
     stack: ["Arch Linux", "Hyprland", "Quickshell"],
     summary:
       "I fixed screenshot pasting on Wayland and made the desktop shell tolerate malformed responses when Hyprland restarts.",
     changes: [
       [250, "Clipboard and desktop fixes"],
+      [124, "Weather key in the keyring"],
       [123, "Hyprland IPC handling"],
+    ],
+  },
+  {
+    repo: "anvnh/auto_showroom",
+    stars: 8,
+    merged: 154,
+    areas: ["AWS"],
+    stack: ["React", "Express", "MongoDB", "AWS Lambda"],
+    summary:
+      "I built vehicle and shop pages for a student team’s car showroom, then moved the product demo to AWS Lambda and prepared the production configuration.",
+    changes: [
+      [431, "AWS Lambda demo"],
+      [430, "AWS configuration"],
     ],
   },
   {
     repo: "tuu-ngo/Infra-Sentinel",
     stars: 5,
+    merged: 46,
     areas: ["Kubernetes"],
     stack: ["Kubernetes", "gRPC", "GitOps"],
     summary:
@@ -37,6 +56,7 @@ export const contributions: Contribution[] = [
   {
     repo: "truongcongtu318/capstone-phase2",
     stars: 4,
+    merged: 14,
     areas: ["AWS", "Kubernetes"],
     stack: ["AWS EKS", "Terraform", "Karpenter"],
     summary:
@@ -49,11 +69,14 @@ export const contributions: Contribution[] = [
   {
     repo: "VietSory/SentinelOps",
     stars: 3,
+    merged: 73,
     areas: ["AWS", "Linux", "Kubernetes"],
     stack: ["AWS EKS", "Grafana", "Linux", "systemd"],
     summary:
-      "I built SLO and incident dashboards with 16 business recording rules for EKS and fixed recovery when systemd unloaded an inactive service.",
+      "I built SLO and incident dashboards with 16 business recording rules for EKS and fixed recovery when systemd unloaded an inactive service. I later added detector benchmarks and incident emails.",
     changes: [
+      [118, "Incident notifications"],
+      [93, "Detector benchmark"],
       [81, "SLO dashboard"],
       [50, "Service recovery"],
     ],
@@ -61,6 +84,7 @@ export const contributions: Contribution[] = [
   {
     repo: "tuu-ngo/BudgetBot-AWS",
     stars: 0,
+    merged: 2,
     areas: ["AWS"],
     stack: ["AWS", "S3"],
     summary:
