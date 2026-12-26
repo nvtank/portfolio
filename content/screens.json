@@ -1,0 +1,1026 @@
+{
+  "cloud-native-self-healing": [
+    {
+      "src": "/works/shots/cloud-native-self-healing-1.webp",
+      "caption": "Cluster and AWS services in the private sandbox design",
+      "width": 1088,
+      "height": 709
+    },
+    {
+      "src": "/works/shots/cloud-native-self-healing-2.webp",
+      "caption": "Fast and slow recovery lanes, step by step",
+      "width": 1091,
+      "height": 666
+    },
+    {
+      "src": "/works/shots/cloud-native-self-healing-3.webp",
+      "caption": "Availability zones, endpoints and trigger alerts",
+      "width": 1509,
+      "height": 767
+    },
+    {
+      "src": "/works/shots/cloud-native-self-healing-4.webp",
+      "caption": "Private subnets and Karpenter-managed nodes",
+      "width": 1600,
+      "height": 1024
+    }
+  ],
+  "ai-image-detection-platform": [
+    {
+      "src": "/works/shots/ai-image-detection-platform-1.webp",
+      "caption": "Robustness results from the repository CSV files",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/ai-image-detection-platform-2.webp",
+      "caption": "Validation F1 across 15 training epochs",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/ai-image-detection-platform-3.webp",
+      "caption": "Chrome extension popup",
+      "width": 720,
+      "height": 1213
+    }
+  ],
+  "driveiq": [
+    {
+      "src": "/works/shots/driveiq-1.webp",
+      "caption": "Fleet dashboard after replaying three sample trips",
+      "width": 1600,
+      "height": 1156
+    },
+    {
+      "src": "/works/shots/driveiq-2.webp",
+      "caption": "In-car alert during the critical trip",
+      "width": 1512,
+      "height": 924
+    },
+    {
+      "src": "/works/shots/driveiq-3.webp",
+      "caption": "Coaching report for the critical trip",
+      "width": 1600,
+      "height": 1213
+    }
+  ],
+  "ai-assistant-da-nang": [
+    {
+      "src": "/works/shots/ai-assistant-da-nang-1.webp",
+      "caption": "Trip planner form",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/ai-assistant-da-nang-2.webp",
+      "caption": "Assistant with quick questions",
+      "width": 605,
+      "height": 1178
+    },
+    {
+      "src": "/works/shots/ai-assistant-da-nang-3.webp",
+      "caption": "Ride hand-off screen in demo mode",
+      "width": 630,
+      "height": 1200
+    }
+  ],
+  "keyhub": [
+    {
+      "src": "/works/shots/keyhub-1.webp",
+      "caption": "Animated landing section",
+      "width": 1600,
+      "height": 836
+    },
+    {
+      "src": "/works/shots/keyhub-2.webp",
+      "caption": "Scroll-driven product reveal",
+      "width": 1600,
+      "height": 836
+    },
+    {
+      "src": "/works/shots/keyhub-3.webp",
+      "caption": "Storefront entrance",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/keyhub-4.webp",
+      "caption": "Kinetic headline around the product",
+      "width": 1600,
+      "height": 836
+    }
+  ],
+  "tixflow": [
+    {
+      "src": "/works/shots/tixflow-1.webp",
+      "caption": "Home page",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/tixflow-2.webp",
+      "caption": "Live seat map with three seats selected",
+      "width": 1600,
+      "height": 1465
+    },
+    {
+      "src": "/works/shots/tixflow-3.webp",
+      "caption": "Issued ticket with QR code",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/tixflow-4.webp",
+      "caption": "Organizer dashboard on seeded data",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/tixflow-5.webp",
+      "caption": "Seat view preview",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/tixflow-6.webp",
+      "caption": "Administration overview",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "instacart-data-warehouse": [
+    {
+      "src": "/works/shots/instacart-data-warehouse-1.webp",
+      "caption": "Overview",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "src": "/works/shots/instacart-data-warehouse-2.webp",
+      "caption": "Shopping rhythm by hour and day",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "src": "/works/shots/instacart-data-warehouse-3.webp",
+      "caption": "Product analysis",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "src": "/works/shots/instacart-data-warehouse-4.webp",
+      "caption": "Customer segments",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "src": "/works/shots/instacart-data-warehouse-5.webp",
+      "caption": "Departments",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "src": "/works/shots/instacart-data-warehouse-6.webp",
+      "caption": "Warehouse explorer",
+      "width": 1440,
+      "height": 1100
+    }
+  ],
+  "nixos-config": [
+    {
+      "src": "/works/shots/nixos-config-1.webp",
+      "caption": "Hyprland desktop with calendar and notes widgets",
+      "width": 1056,
+      "height": 593
+    },
+    {
+      "src": "/works/shots/nixos-config-2.webp",
+      "caption": "Flake inputs pin every source",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/nixos-config-3.webp",
+      "caption": "System widgets and workspace bar",
+      "width": 730,
+      "height": 410
+    }
+  ],
+  "xbrainofficial": [
+    {
+      "src": "/works/shots/xbrainofficial-1.webp",
+      "caption": "Workspace with 50 desks",
+      "width": 800,
+      "height": 436
+    },
+    {
+      "src": "/works/shots/xbrainofficial-2.webp",
+      "caption": "Floor plan from above",
+      "width": 800,
+      "height": 436
+    },
+    {
+      "src": "/works/shots/xbrainofficial-3.webp",
+      "caption": "Thuận Phước bridge through the glass at night",
+      "width": 800,
+      "height": 436
+    },
+    {
+      "src": "/works/shots/xbrainofficial-4.webp",
+      "caption": "Avatar creator",
+      "width": 800,
+      "height": 436
+    },
+    {
+      "src": "/works/shots/xbrainofficial-5.webp",
+      "caption": "The same view by day",
+      "width": 800,
+      "height": 436
+    }
+  ],
+  "cotyphu": [
+    {
+      "src": "/works/shots/cotyphu-1.webp",
+      "caption": "A new game on the 32-tile Vietnam board",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/cotyphu-2.webp",
+      "caption": "Online lobby with four characters",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/cotyphu-3.webp",
+      "caption": "A city card during a bot turn",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/cotyphu-4.webp",
+      "caption": "Dice in the air",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "soroban-smartcontract": [
+    {
+      "src": "/works/shots/soroban-smartcontract-1.webp",
+      "caption": "Landing page on the live demo",
+      "width": 1449,
+      "height": 823
+    },
+    {
+      "src": "/works/shots/soroban-smartcontract-2.webp",
+      "caption": "Public ledger with 28 recorded actions, live demo",
+      "width": 1449,
+      "height": 823
+    },
+    {
+      "src": "/works/shots/soroban-smartcontract-3.webp",
+      "caption": "Both keys must approve the same amount",
+      "width": 1449,
+      "height": 510
+    },
+    {
+      "src": "/works/shots/soroban-smartcontract-4.webp",
+      "caption": "The contract function behind each step",
+      "width": 1449,
+      "height": 707
+    }
+  ],
+  "demouiux": [
+    {
+      "src": "/works/shots/demouiux-1.webp",
+      "caption": "Station overview for the administrator",
+      "width": 1600,
+      "height": 968
+    },
+    {
+      "src": "/works/shots/demouiux-2.webp",
+      "caption": "Household home",
+      "width": 720,
+      "height": 1558
+    },
+    {
+      "src": "/works/shots/demouiux-3.webp",
+      "caption": "Rewards",
+      "width": 720,
+      "height": 1558
+    },
+    {
+      "src": "/works/shots/demouiux-4.webp",
+      "caption": "Collector home",
+      "width": 720,
+      "height": 1558
+    },
+    {
+      "src": "/works/shots/demouiux-5.webp",
+      "caption": "Sorting guide",
+      "width": 720,
+      "height": 1558
+    },
+    {
+      "src": "/works/shots/demouiux-6.webp",
+      "caption": "Collection points above capacity",
+      "width": 1600,
+      "height": 619
+    }
+  ],
+  "end4-pc": [
+    {
+      "src": "/works/shots/end4-pc-1.webp",
+      "caption": "Display settings in the upstream shell",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "infra-sentinel": [
+    {
+      "src": "/works/shots/infra-sentinel-1.webp",
+      "caption": "SLO dashboard at 1,000 simulated users",
+      "width": 1600,
+      "height": 1833
+    },
+    {
+      "src": "/works/shots/infra-sentinel-2.webp",
+      "caption": "Headless services for client-side gRPC balancing",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/infra-sentinel-3.webp",
+      "caption": "Production architecture",
+      "width": 1302,
+      "height": 899
+    },
+    {
+      "src": "/works/shots/infra-sentinel-4.webp",
+      "caption": "Checkout trace in Jaeger",
+      "width": 1600,
+      "height": 717
+    }
+  ],
+  "capstone-phase2": [
+    {
+      "src": "/works/shots/capstone-phase2-1.webp",
+      "caption": "Karpenter controller role in Terraform",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/capstone-phase2-2.webp",
+      "caption": "EKS nodes across private subnets",
+      "width": 1600,
+      "height": 1024
+    }
+  ],
+  "sentinelops": [
+    {
+      "src": "/works/shots/sentinelops-1.webp",
+      "caption": "Operator dashboard on demo data",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/sentinelops-2.webp",
+      "caption": "Evidence and service dependency graph",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/sentinelops-3.webp",
+      "caption": "Root cause analysis with a weighted score",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/sentinelops-4.webp",
+      "caption": "Remediation waiting for approval",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/sentinelops-5.webp",
+      "caption": "AWS reference architecture",
+      "width": 1600,
+      "height": 1124
+    }
+  ],
+  "budgetbot-aws": [
+    {
+      "src": "/works/shots/budgetbot-aws-1.webp",
+      "caption": "Spending overview and budget alarm",
+      "width": 947,
+      "height": 953
+    },
+    {
+      "src": "/works/shots/budgetbot-aws-2.webp",
+      "caption": "AI coach answering from uploaded statements",
+      "width": 1138,
+      "height": 890
+    },
+    {
+      "src": "/works/shots/budgetbot-aws-3.webp",
+      "caption": "Statement upload",
+      "width": 1532,
+      "height": 686
+    }
+  ],
+  "auto-showroom": [
+    {
+      "src": "/works/shots/auto-showroom-1.webp",
+      "caption": "3D showroom on the home page",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/auto-showroom-2.webp",
+      "caption": "Vehicle page",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/auto-showroom-3.webp",
+      "caption": "Parts and accessories shop",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/auto-showroom-4.webp",
+      "caption": "Gallery section",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "sos-flow": [
+    {
+      "src": "/works/shots/sos-flow-1.webp",
+      "caption": "Dispatch overview after the 12-event drill",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/sos-flow-2.webp",
+      "caption": "Explained priority score for one report",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/sos-flow-3.webp",
+      "caption": "Citizen report form",
+      "width": 585,
+      "height": 1266
+    },
+    {
+      "src": "/works/shots/sos-flow-4.webp",
+      "caption": "Rescue teams",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "amxstore": [
+    {
+      "src": "/works/shots/amxstore-1.webp",
+      "caption": "Web storefront",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/amxstore-2.webp",
+      "caption": "Racket details using the seed catalog",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "card-lenis": [
+    {
+      "src": "/works/shots/card-lenis-1.webp",
+      "caption": "Smooth-scroll opening scene",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "pongsocket": [
+    {
+      "src": "/works/shots/pongsocket-1.webp",
+      "caption": "Main menu",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/works/shots/pongsocket-2.webp",
+      "caption": "Room waiting for a second player",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/works/shots/pongsocket-3.webp",
+      "caption": "A match between two clients over UDP",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/works/shots/pongsocket-4.webp",
+      "caption": "Lobby with an open room",
+      "width": 800,
+      "height": 600
+    }
+  ],
+  "asteroidlandingship-game": [
+    {
+      "src": "/works/shots/asteroidlandingship-game-1.webp",
+      "caption": "Scene arranged from the game sprites",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/asteroidlandingship-game-2.webp",
+      "caption": "Main menu background",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/asteroidlandingship-game-3.webp",
+      "caption": "Thrust and landing settings in Lander.cs",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "autoparts-android": [
+    {
+      "src": "/works/shots/autoparts-android-1.webp",
+      "caption": "Web administration on built-in sample data",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/autoparts-android-2.webp",
+      "caption": "Cart screen in Jetpack Compose",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "ai-resume-analysis": [
+    {
+      "src": "/works/shots/ai-resume-analysis-1.webp",
+      "caption": "Analysis of a sample resume",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/ai-resume-analysis-2.webp",
+      "caption": "Saved analyses from the sample set",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/ai-resume-analysis-3.webp",
+      "caption": "Home page",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "tourism-hue": [
+    {
+      "src": "/works/shots/tourism-hue-1.webp",
+      "caption": "Home page",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "tourism-hanoi": [
+    {
+      "src": "/works/shots/tourism-hanoi-1.webp",
+      "caption": "Home page",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "gsap": [
+    {
+      "src": "/works/shots/gsap-1.webp",
+      "caption": "Spotlight scene midway through the scroll",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/gsap-2.webp",
+      "caption": "Timeline configuration",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "studentsystem-springboot": [
+    {
+      "src": "/works/shots/studentsystem-springboot-1.webp",
+      "caption": "Student form and list",
+      "width": 1296,
+      "height": 935
+    },
+    {
+      "src": "/works/shots/studentsystem-springboot-2.webp",
+      "caption": "REST controller",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "watchstore-springboot": [
+    {
+      "src": "/works/shots/watchstore-springboot-1.webp",
+      "caption": "Home page templates",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/watchstore-springboot-2.webp",
+      "caption": "Login controller",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "soccerstore-springboot": [
+    {
+      "src": "/works/shots/soccerstore-springboot-1.webp",
+      "caption": "Administration on built-in sample data",
+      "width": 1600,
+      "height": 797
+    },
+    {
+      "src": "/works/shots/soccerstore-springboot-2.webp",
+      "caption": "Storefront",
+      "width": 1600,
+      "height": 765
+    }
+  ],
+  "fooddelivery-android": [
+    {
+      "src": "/works/shots/fooddelivery-android-1.webp",
+      "caption": "Product detail screen in Jetpack Compose",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "collect-facial-data": [
+    {
+      "src": "/works/shots/collect-facial-data-1.webp",
+      "caption": "Anonymisation step before a dataset is shared",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "datawarehouse-emotion": [
+    {
+      "src": "/works/shots/datawarehouse-emotion-1.webp",
+      "caption": "Lineage graph in dbt docs",
+      "width": 1600,
+      "height": 881
+    },
+    {
+      "src": "/works/shots/datawarehouse-emotion-2.webp",
+      "caption": "Fact table documentation",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "quizzwebsite": [
+    {
+      "src": "/works/shots/quizzwebsite-1.webp",
+      "caption": "Question screen with a sample quiz",
+      "width": 1123,
+      "height": 681
+    }
+  ],
+  "manageinternet": [
+    {
+      "src": "/works/shots/manageinternet-1.webp",
+      "caption": "Station sign-in",
+      "width": 933,
+      "height": 547
+    },
+    {
+      "src": "/works/shots/manageinternet-2.webp",
+      "caption": "Session window with orders and chat",
+      "width": 1296,
+      "height": 795
+    }
+  ],
+  "workspace": [
+    {
+      "src": "/works/shots/workspace-1.webp",
+      "caption": "Weekly planner on sample tasks",
+      "width": 1600,
+      "height": 883
+    }
+  ],
+  "jira-kanban": [
+    {
+      "src": "/works/shots/jira-kanban-1.webp",
+      "caption": "Spring Boot dependencies for the starter",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "nextjsconfig": [
+    {
+      "src": "/works/shots/nextjsconfig-1.webp",
+      "caption": "Root layout of the starter",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "lab-ex-aws-w5": [
+    {
+      "src": "/works/shots/lab-ex-aws-w5-1.webp",
+      "caption": "Lambda function behind API Gateway",
+      "width": 876,
+      "height": 308
+    }
+  ],
+  "ticketflowv2": [
+    {
+      "src": "/works/shots/ticketflowv2-1.webp",
+      "caption": "Landing page on the live demo",
+      "width": 1449,
+      "height": 823
+    },
+    {
+      "src": "/works/shots/ticketflowv2-2.webp",
+      "caption": "Booking guide on the live demo",
+      "width": 1449,
+      "height": 641
+    },
+    {
+      "src": "/works/shots/ticketflowv2-3.webp",
+      "caption": "About the team project",
+      "width": 1449,
+      "height": 641
+    }
+  ],
+  "ailsudang": [
+    {
+      "src": "/works/shots/ailsudang-1.webp",
+      "caption": "Two answers with page references",
+      "width": 1100,
+      "height": 800
+    }
+  ],
+  "chessgame": [
+    {
+      "src": "/works/shots/chessgame-1.webp",
+      "caption": "Four players on a 14 × 14 board",
+      "width": 1600,
+      "height": 836
+    },
+    {
+      "src": "/works/shots/chessgame-2.webp",
+      "caption": "Rules engine test run",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/chessgame-3.webp",
+      "caption": "Board and map themes",
+      "width": 1600,
+      "height": 836
+    }
+  ],
+  "examsaa": [
+    {
+      "src": "/works/shots/examsaa-1.webp",
+      "caption": "Access page of the private site",
+      "width": 1070,
+      "height": 602
+    }
+  ],
+  "ai-intelligent-warehouse-management": [
+    {
+      "src": "/works/shots/ai-intelligent-warehouse-management-1.webp",
+      "caption": "Milestone page in the web app",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "xbrain-phase2": [
+    {
+      "src": "/works/shots/xbrain-phase2-1.webp",
+      "caption": "A failed analysis stops the canary",
+      "width": 968,
+      "height": 681
+    },
+    {
+      "src": "/works/shots/xbrain-phase2-2.webp",
+      "caption": "Workload created by Argo CD",
+      "width": 836,
+      "height": 364
+    },
+    {
+      "src": "/works/shots/xbrain-phase2-3.webp",
+      "caption": "Success-rate rule that guards the rollout",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/xbrain-phase2-4.webp",
+      "caption": "Healthy rollout after the rollback",
+      "width": 767,
+      "height": 641
+    },
+    {
+      "src": "/works/shots/xbrain-phase2-5.webp",
+      "caption": "Image build, scan and signing workflow",
+      "width": 935,
+      "height": 741
+    }
+  ],
+  "xbrain": [
+    {
+      "src": "/works/shots/xbrain-1.webp",
+      "caption": "Orchestrator that combines retrieval and tools",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/xbrain-2.webp",
+      "caption": "Chat page prototype",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "g2-costctl": [
+    {
+      "src": "/works/shots/g2-costctl-1.webp",
+      "caption": "Test run and command list",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "solutions-allyai": [
+    {
+      "src": "/works/shots/solutions-allyai-1.webp",
+      "caption": "Home page",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/solutions-allyai-2.webp",
+      "caption": "Partners and benefits",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "gomugomu-face-stretch-full": [
+    {
+      "src": "/works/shots/gomugomu-face-stretch-full-1.webp",
+      "caption": "Local face warp module",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "multi-platform-ex": [
+    {
+      "src": "/works/shots/multi-platform-ex-1.webp",
+      "caption": "Weather lab service",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "gameprogramming-ex": [
+    {
+      "src": "/works/shots/gameprogramming-ex-1.webp",
+      "caption": "Platformer level arranged from the lab assets",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/gameprogramming-ex-2.webp",
+      "caption": "Player movement script",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "tourism-website": [
+    {
+      "src": "/works/shots/tourism-website-1.webp",
+      "caption": "Tour search",
+      "width": 1600,
+      "height": 647
+    }
+  ],
+  "ai-flash-card-learning": [
+    {
+      "src": "/works/shots/ai-flash-card-learning-1.webp",
+      "caption": "Topic prompt and suggestions",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "orderfoodwebsite": [
+    {
+      "src": "/works/shots/orderfoodwebsite-1.webp",
+      "caption": "Row-level security policies for carts and orders",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/orderfoodwebsite-2.webp",
+      "caption": "Menu page with the seeded dishes, photos not loaded",
+      "width": 1600,
+      "height": 720
+    }
+  ],
+  "pro5": [
+    {
+      "src": "/works/shots/pro5-1.webp",
+      "caption": "First personal site",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "datawarehouse-emotionanalysis": [
+    {
+      "src": "/works/shots/datawarehouse-emotionanalysis-1.webp",
+      "caption": "Fact model in dbt",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "nvtank-sentiment-analysis": [
+    {
+      "src": "/works/shots/nvtank-sentiment-analysis-1.webp",
+      "caption": "Streamlit script",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "curd-dnt": [
+    {
+      "src": "/works/shots/curd-dnt-1.webp",
+      "caption": "Product routes",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "compuer-manager-system": [
+    {
+      "src": "/works/shots/compuer-manager-system-1.webp",
+      "caption": "Dashboard controller",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "oop-ktx-2024-n1": [
+    {
+      "src": "/works/shots/oop-ktx-2024-n1-1.webp",
+      "caption": "Dormitory model",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "tank-shoes-shop": [
+    {
+      "src": "/works/shots/tank-shoes-shop-1.webp",
+      "caption": "Controller that adds a pair of shoes",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/tank-shoes-shop-2.webp",
+      "caption": "Administration shell",
+      "width": 1600,
+      "height": 404
+    }
+  ],
+  "pingponggame": [
+    {
+      "src": "/works/shots/pingponggame-1.webp",
+      "caption": "A rally with three lives each",
+      "width": 924,
+      "height": 604
+    }
+  ],
+  "advanced-java-exercises": [
+    {
+      "src": "/works/shots/advanced-java-exercises-1.webp",
+      "caption": "Interface exercise",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "shoesshop-web": [
+    {
+      "src": "/works/shots/shoesshop-web-1.webp",
+      "caption": "Landing section",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/works/shots/shoesshop-web-2.webp",
+      "caption": "Product grid",
+      "width": 1600,
+      "height": 900
+    }
+  ]
+}

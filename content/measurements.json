@@ -683,5 +683,605 @@
         "unit": ""
       }
     ]
+  },
+  "xbrainofficial": {
+    "format": "desktop",
+    "context": "Load test · 50 clients, 120 s",
+    "source": "https://github.com/nvtank/XbrainOfficial/blob/871c5e88b3d46ff4983fd4360b2ea6f4af944b53/docs/LOADTEST.md",
+    "stats": [
+      {
+        "label": "Clients joined",
+        "value": 50,
+        "unit": " / 50"
+      },
+      {
+        "label": "Downlink per client",
+        "value": 7.3,
+        "unit": " KB/s"
+      },
+      {
+        "label": "Peak memory",
+        "value": 111,
+        "unit": " MB"
+      }
+    ]
+  },
+  "cotyphu": {
+    "format": "ticket",
+    "context": "Game rules and board",
+    "source": "https://github.com/nvtank/cotyphu/blob/e39cd53f93fa406fe35f7cda9db77f80ae3a8cdc/README.md",
+    "stats": [
+      {
+        "label": "Tiles",
+        "value": 32,
+        "unit": ""
+      },
+      {
+        "label": "Players per room",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "Starting money",
+        "value": 1500,
+        "unit": "K"
+      }
+    ]
+  },
+  "soroban-smartcontract": {
+    "format": "signal",
+    "context": "Test report · local and Testnet",
+    "source": "https://github.com/nvtank/Soroban_SmartContract/blob/c1f74b617e85f33c51f3b197bb70e20fd9428e2f/docs/TEST_REPORT.md",
+    "stats": [
+      {
+        "label": "Vitest tests passed",
+        "value": 382,
+        "unit": ""
+      },
+      {
+        "label": "Browser tests passed",
+        "value": 24,
+        "unit": ""
+      },
+      {
+        "label": "Contract tests passed",
+        "value": 29,
+        "unit": ""
+      }
+    ]
+  },
+  "demouiux": {
+    "format": "studio",
+    "context": "Design map and test notes",
+    "source": "https://github.com/nvtank/demoUIUX/blob/8ad62a0d4dec36f1fcfbc5fcbef2dc4095c7f8ed/docs/TESTING.md",
+    "stats": [
+      {
+        "label": "Figma frames mapped",
+        "value": 211,
+        "unit": ""
+      },
+      {
+        "label": "Roles",
+        "value": 3,
+        "unit": ""
+      },
+      {
+        "label": "API tests",
+        "value": 15,
+        "unit": ""
+      }
+    ]
+  },
+  "ticketflowv2": {
+    "format": "cloud",
+    "context": "V2 repository",
+    "source": "https://github.com/nvtank/ticketflowv2/blob/a85ff9b4e69ceccc00901730168f8ce7009a0717/README.md",
+    "stats": [
+      {
+        "label": "Decision records",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "Database migrations",
+        "value": 13,
+        "unit": ""
+      },
+      {
+        "label": "Browser shards",
+        "value": 3,
+        "unit": ""
+      }
+    ]
+  },
+  "ailsudang": {
+    "format": "lab",
+    "context": "Benchmark · 200 questions",
+    "source": "https://github.com/nvtank/AILSUDANG/blob/6741e6b1e147de314b3058eb8ffca606ad643c57/BENCHMARK.md",
+    "stats": [
+      {
+        "label": "Correct with full index",
+        "value": 200,
+        "unit": ""
+      },
+      {
+        "label": "Correct with answers removed",
+        "value": 118,
+        "unit": ""
+      },
+      {
+        "label": "Wrong with answers removed",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  },
+  "chessgame": {
+    "format": "track",
+    "context": "Engine test run",
+    "source": "https://github.com/nvtank/chessgame/blob/156715035fca7ae47295dfa79ae6dbaa56cbfbac/README.md",
+    "stats": [
+      {
+        "label": "Engine tests passed",
+        "value": 23,
+        "unit": ""
+      },
+      {
+        "label": "Players at one board",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "Board themes",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "examsaa": {
+    "format": "ledger",
+    "context": "Next.js application",
+    "source": "https://github.com/nvtank/examSAA/blob/25ef60fef980dbfd056ba33e50a9a6cff3577e28/README.md",
+    "stats": [
+      {
+        "label": "API routes",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Mock duration",
+        "value": 160,
+        "unit": " min"
+      },
+      {
+        "label": "Session lifetime",
+        "value": 30,
+        "unit": " days"
+      }
+    ]
+  },
+  "ai-intelligent-warehouse-management": {
+    "format": "stack",
+    "context": "Foundation milestone",
+    "source": "https://github.com/nvtank/AI-Intelligent-Warehouse-Management/blob/2c0d0bb0c1563119752d0a2dabfbc5c113b66d4a/README.md",
+    "stats": [
+      {
+        "label": "Milestones planned",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Milestone delivered",
+        "value": 1,
+        "unit": ""
+      },
+      {
+        "label": "Test files",
+        "value": 5,
+        "unit": ""
+      }
+    ]
+  },
+  "xbrain-phase2": {
+    "format": "signal",
+    "context": "Lab repository",
+    "source": "https://github.com/nvtank/xbrain-phase2/tree/f8be621c25a87fe1ded986d1d99556dfea69c5ae",
+    "stats": [
+      {
+        "label": "Terraform files",
+        "value": 28,
+        "unit": ""
+      },
+      {
+        "label": "Argo CD applications",
+        "value": 21,
+        "unit": ""
+      },
+      {
+        "label": "Evidence captures",
+        "value": 41,
+        "unit": ""
+      }
+    ]
+  },
+  "xbrain": {
+    "format": "trace",
+    "context": "Agent source",
+    "source": "https://github.com/nvtank/Xbrain/blob/d23f2665cf12c45e95374aed6168a1d567cc27ea/rag_system/README.md",
+    "stats": [
+      {
+        "label": "Services covered",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Tool modules",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Team members",
+        "value": 10,
+        "unit": ""
+      }
+    ]
+  },
+  "g2-costctl": {
+    "format": "shell",
+    "context": "Local test run",
+    "source": "https://github.com/nvtank/g2-costctl/blob/d218fa5c5d8a799a9813d3350a663dceb957b655/README.md",
+    "stats": [
+      {
+        "label": "Tests passed",
+        "value": 25,
+        "unit": ""
+      },
+      {
+        "label": "Commands",
+        "value": 7,
+        "unit": ""
+      },
+      {
+        "label": "Resource types",
+        "value": 4,
+        "unit": ""
+      }
+    ]
+  },
+  "solutions-allyai": {
+    "format": "studio",
+    "context": "Next.js project tree",
+    "source": "https://github.com/nvtank/Solutions_AllyAI/tree/c2e0b51c66b4adfa35338ceda1422050911a02ed",
+    "stats": [
+      {
+        "label": "Page entries",
+        "value": 15,
+        "unit": ""
+      },
+      {
+        "label": "API routes",
+        "value": 9,
+        "unit": ""
+      },
+      {
+        "label": "Commits",
+        "value": 249,
+        "unit": ""
+      }
+    ]
+  },
+  "gomugomu-face-stretch-full": {
+    "format": "lab",
+    "context": "Effect source",
+    "source": "https://github.com/nvtank/gomugomu_face_stretch_full/blob/11a73c523ef6b9abefc489f0a8da5da997f1f00e/README.md",
+    "stats": [
+      {
+        "label": "Python modules",
+        "value": 7,
+        "unit": ""
+      },
+      {
+        "label": "Anchor regions",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "Models to train",
+        "value": 0,
+        "unit": ""
+      }
+    ]
+  },
+  "multi-platform-ex": {
+    "format": "travel",
+    "context": "Course repository",
+    "source": "https://github.com/nvtank/multi-platform-ex/tree/2400a11da581a090fc4a1e01d14d18fcc6d11585",
+    "stats": [
+      {
+        "label": "Labs",
+        "value": 9,
+        "unit": ""
+      },
+      {
+        "label": "Dart files",
+        "value": 21,
+        "unit": ""
+      }
+    ]
+  },
+  "gameprogramming-ex": {
+    "format": "ticket",
+    "context": "Course repository",
+    "source": "https://github.com/nvtank/GameProgramming_EX/tree/d6299bfde5afb516e9ceff2dab0bb876e01f5ffd",
+    "stats": [
+      {
+        "label": "Unity scenes",
+        "value": 13,
+        "unit": ""
+      },
+      {
+        "label": "C# scripts",
+        "value": 5,
+        "unit": ""
+      }
+    ]
+  },
+  "tourism-website": {
+    "format": "travel",
+    "context": "Next.js project tree",
+    "source": "https://github.com/nvtank/Tourism_Website/tree/4f575925ac4874d81f54b15fce95104317bcfb04",
+    "stats": [
+      {
+        "label": "Page entries",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Shared components",
+        "value": 5,
+        "unit": ""
+      }
+    ]
+  },
+  "ai-flash-card-learning": {
+    "format": "lab",
+    "context": "Vite application",
+    "source": "https://github.com/nvtank/AI-Flash-Card-Learning/tree/0c594682590b2650d988de0269b2483ed7197dea",
+    "stats": [
+      {
+        "label": "Study modes",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Cards by default",
+        "value": 15,
+        "unit": ""
+      }
+    ]
+  },
+  "orderfoodwebsite": {
+    "format": "ticket",
+    "context": "Vite application",
+    "source": "https://github.com/nvtank/OrderFoodWebsite/tree/dc748615b951deef3ba924161c150c9648bd11e5",
+    "stats": [
+      {
+        "label": "Pages",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Seeded dishes",
+        "value": 10,
+        "unit": ""
+      }
+    ]
+  },
+  "pro5": {
+    "format": "travel",
+    "context": "Next.js project tree",
+    "source": "https://github.com/nvtank/Pro5/tree/76517e0817fd53cf137da45bc47a4c519aa2d7dd",
+    "stats": [
+      {
+        "label": "Custom components",
+        "value": 12,
+        "unit": ""
+      },
+      {
+        "label": "Pages",
+        "value": 1,
+        "unit": ""
+      }
+    ]
+  },
+  "datawarehouse-emotionanalysis": {
+    "format": "data",
+    "context": "dbt project",
+    "source": "https://github.com/nvtank/DatawareHouse_EmotionAnalysis/blob/a4a9f89c049186d8183e1502314ebd752c3faee2/README.md",
+    "stats": [
+      {
+        "label": "Dimension models",
+        "value": 4,
+        "unit": ""
+      },
+      {
+        "label": "Fact models",
+        "value": 1,
+        "unit": ""
+      },
+      {
+        "label": "Staging models",
+        "value": 1,
+        "unit": ""
+      }
+    ]
+  },
+  "nvtank-sentiment-analysis": {
+    "format": "ledger",
+    "context": "Exercise source",
+    "source": "https://github.com/nvtank/nvtank-Sentiment-Analysis/blob/9191e5596f52077fd8969b558bc56e8d2a7cf827/README.md",
+    "stats": [
+      {
+        "label": "Sentiment labels",
+        "value": 3,
+        "unit": ""
+      },
+      {
+        "label": "Script",
+        "value": 1,
+        "unit": ""
+      }
+    ]
+  },
+  "curd-dnt": {
+    "format": "trace",
+    "context": "Express source",
+    "source": "https://github.com/nvtank/CURD_DNT/tree/aefd5168feedf1bf3b7db743fb9e41952bed86b5",
+    "stats": [
+      {
+        "label": "Route handlers",
+        "value": 7,
+        "unit": ""
+      },
+      {
+        "label": "Models",
+        "value": 2,
+        "unit": ""
+      }
+    ]
+  },
+  "compuer-manager-system": {
+    "format": "stack",
+    "context": "Java source tree",
+    "source": "https://github.com/nvtank/Compuer_Manager_System/tree/159f3e1727a0b7718036bcf38b48e5b2e3b018b8",
+    "stats": [
+      {
+        "label": "Controllers",
+        "value": 23,
+        "unit": ""
+      },
+      {
+        "label": "Data access classes",
+        "value": 11,
+        "unit": ""
+      },
+      {
+        "label": "Views",
+        "value": 26,
+        "unit": ""
+      }
+    ]
+  },
+  "oop-ktx-2024-n1": {
+    "format": "ledger",
+    "context": "Java source tree",
+    "source": "https://github.com/nvtank/OOP-KTX-2024-N1/tree/588fb45ca24281b2c5e0475b431c608ac79c3415",
+    "stats": [
+      {
+        "label": "Model classes",
+        "value": 6,
+        "unit": ""
+      },
+      {
+        "label": "Views",
+        "value": 6,
+        "unit": ""
+      }
+    ]
+  },
+  "tank-shoes-shop": {
+    "format": "studio",
+    "context": "MERN source",
+    "source": "https://github.com/nvtank/Tank-Shoes-Shop/tree/74e50e09d2354b17eb7805169869728b53602c44",
+    "stats": [
+      {
+        "label": "Admin sections",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Data models",
+        "value": 1,
+        "unit": ""
+      }
+    ]
+  },
+  "pingponggame": {
+    "format": "track",
+    "context": "Pygame source",
+    "source": "https://github.com/nvtank/PingPongGame/tree/3e78ebddcb6bd53a216f90e8f53ccc8b81fd7531",
+    "stats": [
+      {
+        "label": "Players",
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "label": "Lives each",
+        "value": 3,
+        "unit": ""
+      },
+      {
+        "label": "Python files",
+        "value": 4,
+        "unit": ""
+      }
+    ]
+  },
+  "advanced-java-exercises": {
+    "format": "trace",
+    "context": "Course repository",
+    "source": "https://github.com/nvtank/Advanced_JAVA_Exercises/tree/d4ed2d22dc2db6825f7d7cfbcbb21ef27f98ce6e",
+    "stats": [
+      {
+        "label": "Java files",
+        "value": 30,
+        "unit": ""
+      },
+      {
+        "label": "Interface methods",
+        "value": 4,
+        "unit": ""
+      }
+    ]
+  },
+  "shoesshop-web": {
+    "format": "cloud",
+    "context": "Static page",
+    "source": "https://github.com/nvtank/ShoesShop_Web/tree/096be46df67014252b1f179911acb7ce768c6fd4",
+    "stats": [
+      {
+        "label": "Lines of HTML",
+        "value": 526,
+        "unit": ""
+      },
+      {
+        "label": "Lines of CSS",
+        "value": 736,
+        "unit": ""
+      }
+    ]
+  },
+  "auto-showroom": {
+    "format": "studio",
+    "context": "Merged pull requests · 26 Dec 2026",
+    "source": "https://github.com/anvnh/auto_showroom/pulls?q=is%3Apr+author%3Anvtank+is%3Amerged",
+    "stats": [
+      {
+        "label": "Merged by nvtank",
+        "value": 154,
+        "unit": ""
+      },
+      {
+        "label": "Server controllers",
+        "value": 7,
+        "unit": ""
+      },
+      {
+        "label": "Data models",
+        "value": 6,
+        "unit": ""
+      }
+    ]
   }
 }

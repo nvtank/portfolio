@@ -17,6 +17,16 @@ export type RepositoryStudy = {
   source: string;
 };
 export const corridorRepositories: RepositoryStudy[] = data.corridor;
+export type Repository = {
+  repo: string;
+  title: string;
+  href: string;
+  language: string;
+  updatedAt: string;
+  category: string;
+  stack?: string[];
+};
+export const showcaseRepositories: Repository[] = data.showcase;
 export const reelRepositories: RepositoryStudy[] = data.reel;
-export const repositoryArchive = data.archive;
+export const repositoryArchive: Repository[] = data.archive;
 export const repositoryVerifiedAt = data.verifiedAt;

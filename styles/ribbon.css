@@ -401,7 +401,7 @@ button img {
   column-gap: 0.78em;
   max-width: min(68vw, 1250px);
   margin: auto;
-  font-size: clamp(23px, 1.95vw, 40px);
+  font-size: clamp(20px, min(1.95vw, 2.4vh), 40px);
   font-weight: 420;
   line-height: 1.58;
   letter-spacing: -0.067em;
@@ -798,6 +798,10 @@ button img {
 }
 .certificate + h3 {
   margin-top: 26px;
+}
+.oss .oss-total {
+  max-width: 46ch;
+  text-wrap: pretty;
 }
 .oss-tools,
 .oss-meta,
@@ -1388,11 +1392,9 @@ body:has(.case-modal[data-closing])
 .index-tools {
   flex-shrink: 0;
 }
-@media (min-width: 1000px) and (min-height: 820px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .catalog:not(:has(.search-tools)) .index-tools {
-    position: absolute;
-    bottom: 11vh;
-  }
+/* The complete index is taller than most screens. Search stays above it. */
+.catalog .index-tools {
+  order: -1;
 }
 @media (hover: none),
   (pointer: coarse),
@@ -1404,10 +1406,6 @@ body:has(.case-modal[data-closing])
   }
   .index-preview {
     display: none;
-  }
-  .catalog .index-tools {
-    order: -1;
-    position: static;
   }
   .catalog .work-list {
     display: grid;

@@ -1,5 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
-import { featured, archive } from "../../components/showcase/works";
+import {
+  archive,
+  entries,
+  featured,
+  screensOf,
+} from "../../components/showcase/works";
+import { mergedWork } from "../../components/showcase/contributions";
+import cases from "../../content/cases.json";
 import {
   awards,
   projects,
@@ -56,7 +63,7 @@ test("first paint, navigation, readable identity and no horizontal overflow", as
   await expect(main.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "Nguyen Van Tuan Anh — Cloud/DevOps Engineer",
   );
-  await expect(main.locator("[data-card]")).toHaveCount(8);
+  await expect(main.locator("[data-card]")).toHaveCount(featured.length);
   await expect(main.locator("[data-card]").first()).toHaveAccessibleName(
     "TF3 Self-Heal Platform",
   );
@@ -118,7 +125,12 @@ test("all project descriptions, stacks, periods, repositories and next/previous 
   const sheet = page.locator(".current-sheet");
   for (const work of featured) {
     await expect(sheet.locator("h2")).toHaveText(work.name);
-    await expect(sheet.locator(".case-summary")).toHaveText(work.description);
+    if (work.description !== cases[work.id as keyof typeof cases].pitch)
+      await expect(sheet.locator(".case-summary")).toHaveText(work.description);
+    await expect(sheet.locator(".case-live")).toHaveCount(work.live ? 1 : 0);
+    await expect(sheet.locator(".screen-row figure")).toHaveCount(
+      screensOf(work.id).length,
+    );
     await expect(sheet.locator(".case-meta")).toContainText(work.period);
     await expect(sheet.locator(".case-source")).toHaveAttribute(
       "href",
@@ -157,9 +169,7 @@ test("opening a direct project link and stepping cannot take Close off-site", as
     "https://github.com/nvtank/Cloud-Native-Self-Heal-System",
   );
   await page.keyboard.press("ArrowRight");
-  await expect(modal.locator(".current-sheet h2")).toHaveText(
-    "AI Image Detector",
-  );
+  await expect(modal.locator(".current-sheet h2")).toHaveText(featured[1].name);
   await modal.getByRole("button", { name: "Close project" }).click();
   await expect(page).toHaveURL(/\/#featured$/);
   await expect(modal).toHaveCount(0);
@@ -306,15 +316,18 @@ test("Contributions separates upstream stars, topics and merged PR links", async
   });
   await trigger.click();
   const articles = main.locator(".oss article");
-  await expect(articles).toHaveCount(5);
-  await expect(articles.first()).toContainText("4,082");
-  await expect(main.locator('.oss-links a[href*="/pull/"]')).toHaveCount(9);
+  await expect(articles).toHaveCount(mergedWork.length);
+  await expect(main.locator(".oss-total")).toContainText("394");
+  await expect(articles.first()).toContainText("4,093");
+  await expect(main.locator('.oss-links a[href*="/pull/"]')).toHaveCount(
+    mergedWork.reduce((sum, item) => sum + item.changes.length, 0),
+  );
   await expect(
     main.locator('.oss-links a[href*="author%3Anvtank"]'),
-  ).toHaveCount(5);
+  ).toHaveCount(mergedWork.length);
   await main.getByRole("button", { name: "AWS", exact: true }).click();
-  await expect(articles).toHaveCount(3);
-  await expect(articles.first()).toContainText("Karpenter");
+  await expect(articles).toHaveCount(4);
+  await expect(articles.nth(1)).toContainText("Karpenter");
   await main.getByRole("button", { name: "Linux", exact: true }).click();
   await expect(articles).toHaveCount(2);
   await expect(
@@ -331,22 +344,26 @@ test("Contributions separates upstream stars, topics and merged PR links", async
   await expect(main.locator(".work-list a")).toHaveCount(2);
 });
 
-test("Full shows 8 studies, 5 contributions and 22 archive links, search and filter reset", async ({
+test("Full lists every study, contribution and archive link, search and filter reset", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await visit(page, "#full");
   const list = page.locator(".work-list");
-  await expect(list.locator("[data-preview]")).toHaveCount(35);
+  await expect(list.locator("[data-preview]")).toHaveCount(entries.length);
   expect(
     await list
       .locator("a")
       .evaluateAll((a) => a.map((el) => el.getAttribute("href"))),
   ).toEqual(archive.map((w) => "#full/" + w.id));
-  expect(new Set([...archive, ...featured].map((x) => x.href)).size).toBe(35);
+  expect(new Set([...archive, ...featured].map((x) => x.href)).size).toBe(
+    entries.length,
+  );
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await page.getByRole("button", { name: "Mobile", exact: true }).click();
-  await expect(list.locator("a")).toHaveCount(1);
+  await expect(list.locator("a")).toHaveCount(
+    archive.filter((x) => x.category === "Mobile").length,
+  );
   await expect(list).toContainText("Food Delivery");
   const search = page.getByRole("searchbox");
   await search.fill("nixos");
@@ -354,7 +371,7 @@ test("Full shows 8 studies, 5 contributions and 22 archive links, search and fil
     "No matching repositories",
   );
   await list.getByRole("button", { name: "Reset filters" }).click();
-  await expect(list.locator("a")).toHaveCount(27);
+  await expect(list.locator("a")).toHaveCount(archive.length);
   await search.fill("nixos");
   await expect(list.locator("a")).toHaveCount(0);
   await expect(list.locator("[aria-haspopup]")).toHaveText(
@@ -405,7 +422,7 @@ test("design reference documents colour, type and responsive motion", async ({
   await ensureFits(page);
 });
 
-test("no JS still exposes the eight featured destinations", async ({
+test("no JS still exposes the featured destinations", async ({
   browser,
   baseURL,
 }) => {
@@ -413,7 +430,7 @@ test("no JS still exposes the eight featured destinations", async ({
   try {
     const page = await plain.newPage();
     await page.goto("/");
-    await expect(page.locator(".no-js a")).toHaveCount(8);
+    await expect(page.locator(".no-js a")).toHaveCount(featured.length);
     await expect(page.locator(".no-js a").last()).toBeVisible();
     expect(
       await page
@@ -423,4 +440,24 @@ test("no JS still exposes the eight featured destinations", async ({
   } finally {
     await plain.close();
   }
+});
+
+test("project screens open enlarged and arrow keys stay inside the viewer", async ({
+  page,
+}) => {
+  await page.goto("/#work/tixflow");
+  const sheet = page.locator(".current-sheet");
+  const shots = screensOf("tixflow");
+  await expect(sheet.locator(".screen-row figure")).toHaveCount(shots.length);
+  const first = sheet.locator(".screen-row button").first();
+  await first.click();
+  const viewer = page.getByRole("dialog", { name: /screens$/ });
+  await expect(viewer.locator(".photo-bar span")).toHaveText(shots[0].caption);
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer.locator(".photo-bar span")).toHaveText(shots[1].caption);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(sheet.locator("h2")).toHaveText("TixFlow Event Ticketing");
+  await expect(first).toBeFocused();
+  await ensureFits(page);
 });

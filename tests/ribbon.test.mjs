@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import {
   relativeSlot,
   wrap,
@@ -53,6 +53,33 @@ test("project measurements have sources and code walkthroughs pin their files", 
       );
     }
   }
+});
+
+test("every project is illustrated by its own local captures", () => {
+  const folder = new URL("../public", import.meta.url).href;
+  const file = (path) => existsSync(new URL(folder + path));
+  const cases = readContent("cases");
+  const screens = readContent("screens");
+  assert.deepEqual(Object.keys(screens).sort(), Object.keys(cases).sort());
+  const used = new Set();
+  for (const [id, shots] of Object.entries(screens)) {
+    assert.ok(shots.length >= 1, id);
+    for (const { src, caption, width, height } of shots) {
+      assert.ok(file(src), src);
+      assert.ok(src.startsWith("/works/shots/" + id + "-"), src);
+      assert.ok(caption.trim() && width > 0 && height > 0, src);
+      used.add(src.split("/").pop());
+    }
+    const film = file("/films/works/" + id + ".webp");
+    assert.ok(film || file("/works/covers/" + id + ".webp"), id);
+    if (film)
+      for (const end of [".mp4", "-study.mp4", "-study.webp"])
+        assert.ok(file("/films/works/" + id + end), id + end);
+  }
+  const stored = readdirSync(new URL(folder + "/works/shots"));
+  assert.deepEqual(stored.sort(), [...used].sort());
+  for (const url of Object.values(readContent("live")))
+    assert.equal(new URL(url).protocol, "https:");
 });
 
 test("both draw.io exports match the node hotspots and connector traces", () => {
@@ -188,21 +215,18 @@ test("velocities normalize across frame rates, cap and return to rest", () => {
   assert.equal(ribbonSpeed(0, 0), 0);
 });
 
-test("all assets are stored locally and have credits", () => {
-  const credits = readFileSync(
+test("every capture is stored locally and names its source", () => {
+  const sources = readFileSync(
     new URL("../docs/visual-sources.md", import.meta.url),
     "utf8",
   );
-  for (const file of "vision.png keys.png cloud.webp stratus.webp drive.webp track.webp danang.webp river.webp citrus.webp lemons.webp ice.webp peak.webp stage.webp gig.webp".split(
-    " ",
-  )) {
-    assert.ok(credits.includes(file));
-    const bytes = readFileSync(
-      new URL("../public/works/" + file, import.meta.url),
-    );
-    assert.ok(bytes.length > 2048);
-    if (file.endsWith(".webp"))
-      assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
-    else assert.equal(bytes.toString("ascii", 1, 4), "PNG");
+  for (const { src, caption } of Object.values(readContent("screens")).flat()) {
+    const row = sources
+      .split("\n")
+      .find((line) => line.includes("| " + src.split("/").pop() + " "));
+    assert.ok(row?.includes(caption), src);
+    const bytes = readFileSync(new URL("../public" + src, import.meta.url));
+    assert.ok(bytes.length > 1024, src);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", src);
   }
 });

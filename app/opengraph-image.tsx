@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default async function OpenGraphImage() {
   const data = await readFile(
-    path.join(process.cwd(), "public", "works", "vision.png"),
+    path.join(process.cwd(), "public", "works", "share.jpg"),
   );
   return new ImageResponse(
     (
@@ -35,13 +35,11 @@ export default async function OpenGraphImage() {
         <div style={{ display: "flex", justifyContent: "center" }}>
           <div
             style={{
-              width: 782,
-              height: 438,
-              borderRadius: 22,
+              width: 1088,
+              height: 466,
               backgroundImage:
-                "url(data:image/png;base64," + data.toString("base64") + ")",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
+                "url(data:image/jpeg;base64," + data.toString("base64") + ")",
+              backgroundSize: "1088px 466px",
             }}
           />
         </div>

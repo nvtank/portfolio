@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   profile,
   saa,
@@ -11,6 +11,7 @@ import {
 } from "@/content/site";
 import { career, gallery } from "@/content/gallery";
 import { Contributions } from "./OpenSource";
+import { Lightbox } from "./Lightbox";
 
 function BioLinks() {
   return (
@@ -107,78 +108,6 @@ export function Personal({ contact = false }: { contact?: boolean }) {
   );
 }
 
-function Lightbox({ index, close }: { index: number; close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [at, setAt] = useState(index);
-  const [zoom, setZoom] = useState(1);
-  const photo = gallery[at];
-  function next(step: number) {
-    setAt((i) => (i + step + gallery.length) % gallery.length);
-    setZoom(1);
-  }
-  useLayoutEffect(() => {
-    const el = dialog.current!;
-    const previous = document.activeElement as HTMLElement;
-    el.showModal();
-    return () => {
-      el.close();
-      previous?.focus({ preventScroll: true });
-    };
-  }, []);
-  return (
-    <dialog
-      className="lightbox"
-      ref={dialog}
-      aria-label="Photo archive"
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onKeyDown={(e) => {
-        if (e.target instanceof HTMLInputElement) return;
-        if (e.key === "ArrowRight") next(1);
-        if (e.key === "ArrowLeft") next(-1);
-      }}
-    >
-      <button
-        className="case-close disk"
-        onClick={close}
-        aria-label="Close photo"
-      >
-        ×
-      </button>
-      <div className="zoom-area">
-        <div style={{ width: zoom * 100 + "%", height: zoom * 100 + "%" }}>
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            unoptimized
-            fill
-            style={{ objectFit: "contain" }}
-          />
-        </div>
-      </div>
-      <div className="photo-bar">
-        <button onClick={() => next(-1)} aria-label="Previous photo">
-          ←
-        </button>
-        <span>{photo.title}</span>
-        <input
-          type="range"
-          aria-label="Photo zoom"
-          min="1"
-          max="3"
-          step=".1"
-          value={zoom}
-          onChange={(e) => setZoom(+e.target.value)}
-        />
-        <button onClick={() => next(1)} aria-label="Next photo">
-          →
-        </button>
-      </div>
-    </dialog>
-  );
-}
 export type InfoView =
   | "contributions"
   | "experience"
@@ -217,6 +146,7 @@ export function Notebook({ view }: { view: InfoView }) {
         >
           <small className="label">Certification · Amazon Web Services</small>
           <h3>{saa.title}</h3>
+          <p>Earned in {saa.earned}</p>
           <a href={saa.href} rel="noreferrer" target="_blank">
             About the SAA certification ↗
           </a>
@@ -330,11 +260,16 @@ export function Notebook({ view }: { view: InfoView }) {
           controls
           muted
           playsInline
-          aria-label="Six repository studies"
+          aria-label="Twelve projects shown through their own screens"
         />
       )}
       {photo !== null && (
-        <Lightbox index={photo} close={() => setPhoto(null)} />
+        <Lightbox
+          label="Photo archive"
+          photos={gallery}
+          index={photo}
+          close={() => setPhoto(null)}
+        />
       )}
     </section>
   );

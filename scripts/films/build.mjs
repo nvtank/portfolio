@@ -1,149 +1,87 @@
-// Usage: node scripts/films/build.mjs [vision cloud drive danang keys stage citrus peak]
-// No remote assets or external encoders. Each frame is rendered at its own timestamp.
+// Renders the gallery films from real project captures.
+//   node scripts/films/build.mjs            every film
+//   node scripts/films/build.mjs tixflow    selected projects
+//   node scripts/films/build.mjs --posters  first frames only
+// Needs Playwright's Chromium and ffmpeg with libx264.
 import { chromium } from "@playwright/test";
-import { writeFile, mkdir } from "node:fs/promises";
+import { spawn } from "node:child_process";
+import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { movie } from "./mp4.mjs";
-import { titles } from "./scenes.mjs";
+import { films } from "./scenes.mjs";
 
-const path = (file) => fileURLToPath(new URL(file, import.meta.url));
-const output = path("../../public/films/works/");
-await mkdir(output, { recursive: true });
+const at = (path) => fileURLToPath(new URL(path, import.meta.url));
+const read = (name) =>
+  JSON.parse(readFileSync(at(`../../content/${name}.json`), "utf8"));
+const screens = read("screens"),
+  cases = read("cases");
+const output = at("../../public/films/works/");
+mkdirSync(output, { recursive: true });
+const args = process.argv.slice(2);
+const posters = args.includes("--posters");
+const chosen = args.filter((x) => !x.startsWith("--"));
+const FPS = 24;
+
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-  channel: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
-    ? undefined
-    : "chrome",
-  args: ["--enable-unsafe-swiftshader"],
 });
-try {
-  const page = await browser.newPage();
-  await page.route("**/*", (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin !== "https://studio.test") return route.abort();
-    const name = url.pathname.slice(1);
-    if (!name)
-      return route.fulfill({
-        contentType: "text/html",
-        body: "<!doctype html><title>Film studio</title><canvas></canvas>",
-      });
-    if (/^[a-z]+\.(webp|png)$/.test(name))
-      return route.fulfill({ path: path("../../public/works/" + name) });
-    if (["scenes.mjs", "draw.mjs", "studies.mjs", "stage.mjs"].includes(name))
-      return route.fulfill({
-        path: path(name),
-        contentType: "text/javascript",
-      });
-    return route.abort();
+const page = await browser.newPage({ viewport: { width: 1152, height: 648 } });
+await page.route("http://film/**", (route) => {
+  const path = new URL(route.request().url()).pathname;
+  return route.fulfill({
+    path: path === "/" ? at("stage.html") : at("../../public" + path),
   });
-  await page.goto("https://studio.test/");
-  const requested = process.argv.slice(2);
-  for (const name of Object.keys(titles)) {
-    for (const type of process.env.FILM_PASS === "detail"
-      ? ["-detail"]
-      : process.env.FILM_PASS === "cover"
-        ? [""]
-        : process.env.FILM_PASS === "study"
-          ? ["-study"]
-          : ["", "-study"]) {
-      if (
-        requested.length &&
-        !requested.includes(name) &&
-        !requested.includes(name + type)
-      )
-        continue;
-      const track = await page.evaluate(
-        async ({ name, type }) => {
-          const { paint } = await import("/scenes.mjs");
-          const width = 1152,
-            height = 648,
-            fps = 24,
-            frames = type === "-study" ? 144 : 192;
-          const canvas = document.querySelector("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const render = await paint(
-            canvas,
-            name,
-            type === "-study",
-            type === "-detail",
-          );
-          const samples = [],
-            keys = [];
-          let config, problem, poster;
-          function encodeBytes(bytes) {
-            let result = "";
-            for (let i = 0; i < bytes.length; i += 16384)
-              result += String.fromCharCode(...bytes.subarray(i, i + 16384));
-            return btoa(result);
-          }
-          const encoder = new VideoEncoder({
-            output(chunk, meta) {
-              if (meta?.decoderConfig?.description)
-                config = encodeBytes(
-                  new Uint8Array(meta.decoderConfig.description),
-                );
-              if (chunk.type === "key") keys.push(samples.length + 1);
-              const bytes = new Uint8Array(chunk.byteLength);
-              chunk.copyTo(bytes);
-              if (Math.round((chunk.timestamp * fps) / 1e6) !== samples.length)
-                problem = "Reordered or dropped frame";
-              samples.push(encodeBytes(bytes));
-            },
-            error(error) {
-              problem = String(error);
-            },
-          });
-          encoder.configure({
-            codec: "avc1.42001f",
-            avc: { format: "avc" },
-            width,
-            height,
-            framerate: fps,
-            bitrate: type === "-study" ? 980000 : 1650000,
-            latencyMode: "realtime",
-            hardwareAcceleration: "prefer-software",
-          });
-          for (let i = 0; i < frames; i++) {
-            if (problem) throw Error(problem);
-            const t = Math.round((i * 1e6) / fps);
-            render(i / frames);
-            if (i === (type === "-study" ? 52 : 0))
-              poster = canvas.toDataURL("image/webp", 0.87).split(",")[1];
-            const frame = new VideoFrame(canvas, {
-              timestamp: t,
-              duration: Math.round(((i + 1) * 1e6) / fps) - t,
-            });
-            encoder.encode(frame, { keyFrame: i % 48 === 0 });
-            frame.close();
-            if (encoder.encodeQueueSize > 6)
-              await new Promise((resolve) =>
-                encoder.addEventListener("dequeue", resolve, { once: true }),
-              );
-          }
-          await encoder.flush();
-          encoder.close();
-          if (problem || samples.length !== frames)
-            throw Error(problem || "Incomplete video");
-          return { samples, config, keys, width, height, fps, poster };
-        },
-        { name, type },
-      );
-      const buffer = movie(track);
-      await writeFile(
-        output + name + type + ".webp",
-        Buffer.from(track.poster, "base64"),
-      );
-      await writeFile(output + name + type + ".mp4", buffer);
-      console.log(
-        name + type,
-        track.samples.length,
-        "frames",
-        Math.round(buffer.length / 1024),
-        "KiB",
-      );
-    }
-  }
-} finally {
-  await browser.close();
+});
+
+function ffmpeg(params) {
+  const child = spawn("ffmpeg", ["-y", "-loglevel", "error", ...params], {
+    stdio: ["pipe", "inherit", "inherit"],
+  });
+  const done = new Promise((resolve, reject) =>
+    child.on("close", (code) =>
+      code ? reject(new Error("ffmpeg exited with " + code)) : resolve(),
+    ),
+  );
+  return { child, done };
 }
+
+for (const [id, spec] of Object.entries(films)) {
+  if (chosen.length && !chosen.includes(id)) continue;
+  for (const study of [false, true]) {
+    const length = study ? 6 : 8;
+    const name = output + id + (study ? "-study" : "");
+    await page.goto("http://film/");
+    await page.evaluate((x) => window.mount(x), {
+      spec,
+      study,
+      length,
+      shots: screens[id],
+      hue: cases[id].hue,
+    });
+    const shot = (options) => page.screenshot(options);
+    const poster = ffmpeg([
+      "-i",
+      "-",
+      "-c:v",
+      "libwebp",
+      "-quality",
+      "82",
+      name + ".webp",
+    ]);
+    poster.child.stdin.end(await shot({ type: "png" }));
+    await poster.done;
+    if (posters) continue;
+    const film = ffmpeg(
+      `-f image2pipe -framerate ${FPS} -c:v mjpeg -i - -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -color_range tv -vf scale=out_range=tv -movflags +faststart -an`
+        .split(" ")
+        .concat(name + ".mp4"),
+    );
+    for (let i = 0; i < length * FPS; i++) {
+      await page.evaluate((t) => window.frame(t), i / FPS);
+      film.child.stdin.write(await shot({ type: "jpeg", quality: 93 }));
+    }
+    film.child.stdin.end();
+    await film.done;
+    console.log(id + (study ? "-study" : ""));
+  }
+}
+await browser.close();

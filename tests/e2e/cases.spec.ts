@@ -7,11 +7,12 @@ test("Each project has a readable walkthrough, editable model and working local 
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop", "Full inventory once");
-  test.setTimeout(120000);
+  test.setTimeout(240000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#full");
   const index = page.locator(".work-list [data-preview]");
-  await expect(index).toHaveCount(35);
+  await expect(index).toHaveCount(entries.length);
+  expect(entries.length).toBe(65);
   expect(Object.keys(cases).sort()).toEqual(entries.map((e) => e.id).sort());
   const sheet = page.locator(".current-sheet");
   for (const [i, entry] of entries.entries()) {
